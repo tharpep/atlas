@@ -33,4 +33,4 @@ atlas check   # validate entries, ids, dates and that the index is current
 ```
 
 `atlas check` exits 1 with one line per problem. CI runs `ruff check`, `pytest -q` and
-`atlas check` on every push.
+`atlas check` on pull requests and on pushes to `main`.
