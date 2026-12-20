@@ -8,8 +8,9 @@ from pathlib import Path
 
 import pytest
 
+from atlas import core
 from atlas.cli import main
-from tests.conftest import Repo
+from tests.conftest import CATALOG, LEARNING, LEARNING_BODY, Repo, render_learning, render_yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LLMS_LIMIT = 8192
@@ -258,6 +259,111 @@ class TestLlmsSize:
         assert (empty_repo.root / "llms.txt").stat().st_size < LLMS_LIMIT
         code, output = empty_repo.check()
         assert code == 0, output
+
+
+class TestEncoding:
+    def test_catalog_yml_with_utf8_bom_passes(self, empty_repo: Repo) -> None:
+        path = empty_repo.catalog("bommed")
+        path.write_bytes(render_yaml({**CATALOG, "id": "bommed"}).encode("utf-8-sig"))
+        assert path.read_bytes().startswith(b"\xef\xbb\xbf")
+        empty_repo.index()
+        code, output = empty_repo.check()
+        assert code == 0, output
+
+    def test_learning_with_utf8_bom_passes(self, empty_repo: Repo) -> None:
+        path = empty_repo.learning("bommed")
+        path.write_bytes(render_learning(LEARNING, LEARNING_BODY).encode("utf-8-sig"))
+        assert path.read_bytes().startswith(b"\xef\xbb\xbf")
+        empty_repo.index()
+        code, output = empty_repo.check()
+        assert code == 0, output
+        assert "bommed" in (empty_repo.root / "index.json").read_text(encoding="utf-8")
+
+    def test_learning_that_is_not_utf8_fails_without_a_traceback(self, valid_repo: Repo) -> None:
+        bad = valid_repo.write("learnings/binary.md", "")
+        bad.write_bytes(b"\xff\xfe---\ntitle: x\n---\nbody\n")
+        code, output = valid_repo.check()
+        assert code == 1
+        assert_names(output, "learnings/binary.md")
+        assert "Traceback" not in output
+
+
+class TestLearningFileNames:
+    @pytest.mark.parametrize("name", ["My Note", "UPPER", "under_score", "-leading-dash"])
+    def test_learning_file_name_that_is_not_an_id_fails(self, valid_repo: Repo, name: str) -> None:
+        bad = valid_repo.learning(name)
+        code, output = valid_repo.check()
+        assert code == 1
+        assert_names(output, bad.relative_to(valid_repo.root).as_posix())
+
+    def test_learning_file_name_that_is_an_id_passes(self, empty_repo: Repo) -> None:
+        empty_repo.learning("a-valid-id-2")
+        empty_repo.index()
+        code, output = empty_repo.check()
+        assert code == 0, output
+
+
+class TestLlmsLimitIsStrict:
+    @staticmethod
+    def _wide_repo(repo: Repo) -> int:
+        """Add entries with long summaries; return the byte size of the fullest llms.txt."""
+        for i in range(8):
+            repo.catalog(f"tool-{i}", summary="catalog words " * 12)
+            repo.reference(f"ref-{i}", take="reference words " * 12 + "end.")
+            repo.learning(f"lesson-{i}")
+        entries, problems = core.load_entries(repo.root)
+        assert not problems
+        return len(core.render_llms(entries).encode("utf-8"))
+
+    def test_render_keeps_only_a_render_strictly_below_the_limit(
+        self, empty_repo: Repo, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        fullest = self._wide_repo(empty_repo)
+        entries, _ = core.load_entries(empty_repo.root)
+        monkeypatch.setattr(core, "LLMS_LIMIT", fullest)
+        text = core.render_llms(entries)
+        assert len(text.encode("utf-8")) < fullest
+
+    def test_render_keeps_the_fullest_render_when_it_is_strictly_below(
+        self, empty_repo: Repo, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        fullest = self._wide_repo(empty_repo)
+        entries, _ = core.load_entries(empty_repo.root)
+        monkeypatch.setattr(core, "LLMS_LIMIT", fullest + 1)
+        assert len(core.render_llms(entries).encode("utf-8")) == fullest
+
+    def test_index_at_a_tight_limit_passes_check(
+        self, empty_repo: Repo, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        fullest = self._wide_repo(empty_repo)
+        monkeypatch.setattr(core, "LLMS_LIMIT", fullest)
+        empty_repo.index()
+        assert (empty_repo.root / "llms.txt").stat().st_size < fullest
+        code, output = empty_repo.check()
+        assert code == 0, output
+
+    def test_llms_txt_of_exactly_the_limit_is_reported_on_its_own(
+        self, valid_repo: Repo, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        limit = 100
+        monkeypatch.setattr(core, "LLMS_LIMIT", limit)
+        monkeypatch.setattr(core, "render_llms", lambda entries: "x" * limit)
+        entries, _ = core.load_entries(valid_repo.root)
+        core.write_index(valid_repo.root, entries)
+        assert (valid_repo.root / "llms.txt").stat().st_size == limit
+        problems = core.check(valid_repo.root)
+        assert len(problems) == 1
+        assert "llms.txt" in problems[0]
+
+    def test_llms_txt_one_byte_under_the_limit_is_not_reported(
+        self, valid_repo: Repo, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        limit = 100
+        monkeypatch.setattr(core, "LLMS_LIMIT", limit)
+        monkeypatch.setattr(core, "render_llms", lambda entries: "x" * (limit - 1))
+        entries, _ = core.load_entries(valid_repo.root)
+        core.write_index(valid_repo.root, entries)
+        assert core.check(valid_repo.root) == []
 
 
 class TestIndex:
