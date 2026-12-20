@@ -1,0 +1,11 @@
+id: infrastructure-noise
+title: Infrastructure noise in agentic coding evals
+url: https://www.anthropic.com/research/infrastructure-noise
+kind: post
+topics: [evals, agents]
+status: reference
+checked: 2026-11-16
+take: >-
+  Anthropic's analysis showing that infrastructure configuration, such as resource limits, moves
+  agent benchmark scores. Unchecked against the source.
+applies_to: [agent-stack]

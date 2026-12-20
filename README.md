@@ -1,3 +1,36 @@
 # Atlas
 
-One repo that maps what I look up to build the next thing.
+One repo that maps everything I look up to build the next thing: my own tools, other people's
+work, starting points and what I learned. Agents read a small generated index before they build.
+
+## The four parts
+
+| Part | Folder | The rule |
+|---|---|---|
+| Catalog | `catalog/` | One entry per tool I built. It links to the docs, which stay in the tool's own repo. |
+| References | `references/<topic>/` | One entry per outside source, with what to take from it. The folder is the entry's first topic. |
+| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn. None yet. |
+| Learnings | `learnings/` | Findings that hold beyond one project, one Markdown file each, with `status: trying`, `adopted` or `rejected`. |
+
+Entry shapes live in `schemas/`.
+
+## Rules
+
+- **No inbox.** Raw capture goes elsewhere. An entry lands here once it is worth finding again.
+- **Entries are data.** `index.json` and `llms.txt` are generated from them and never edited by
+  hand. `llms.txt` stays under 8192 bytes, so it drops long descriptions before it grows.
+- **A learning earns its place by generalising.** A note about one project stays in that project.
+- **Only my own stack.** Entries come from what I build and use on my own time. Nothing measured
+  on, or written about, an employer's code, accounts or tools.
+- **A rejected idea stays**, with its reason, so it is not re-derived later.
+
+## Commands
+
+```sh
+pip install -e ".[dev]"
+atlas index   # write index.json and llms.txt from the entries
+atlas check   # validate entries, ids, dates and that the index is current
+```
+
+`atlas check` exits 1 with one line per problem. CI runs `ruff check`, `pytest -q` and
+`atlas check` on every push.

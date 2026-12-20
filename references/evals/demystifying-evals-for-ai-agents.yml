@@ -1,0 +1,11 @@
+id: demystifying-evals-for-ai-agents
+title: Demystifying evals for AI agents
+url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+kind: post
+topics: [evals, agents]
+status: bookmark
+checked: 2026-11-16
+take: >-
+  Anthropic's guidance on designing rigorous evals for agents across architectures and
+  deployments. The cookbooks' cost notebook defers to it. Not yet read.
+applies_to: [agent-stack]

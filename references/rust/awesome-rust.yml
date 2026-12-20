@@ -1,0 +1,11 @@
+id: awesome-rust
+title: awesome-rust
+url: https://github.com/rust-unofficial/awesome-rust
+kind: list
+topics: [rust]
+status: reference
+checked: 2026-11-20
+take: >-
+  Rust crates and resources by category. For this stack: tokio, axum, reqwest, sqlx, serde_json,
+  tracing, ratatui, and the GUI toolkits.
+applies_to: [learning, console]

@@ -1,0 +1,10 @@
+id: open-meteo
+title: Open-Meteo
+url: https://open-meteo.com
+kind: api
+topics: [weather]
+status: reference
+checked: 2026-11-20
+take: >-
+  Weather forecasts with no key, for a morning briefing.
+applies_to: [sazed-chat]

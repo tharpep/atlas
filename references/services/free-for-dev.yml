@@ -1,0 +1,11 @@
+id: free-for-dev
+title: free-for-dev
+url: https://github.com/ripienaar/free-for-dev
+kind: list
+topics: [services, homelab]
+status: reference
+checked: 2026-11-20
+take: >-
+  Free tiers of developer services by category. Caps change often, so check the vendor page. An
+  uptime monitor outside the homelab fits the whole-homelab outage alert.
+applies_to: [homelab-services, agent-stack]

@@ -1,0 +1,11 @@
+id: frugalgpt
+title: 'FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance'
+url: https://arxiv.org/abs/2305.05176
+kind: paper
+topics: [agents]
+status: reference
+checked: 2026-11-16
+take: >-
+  The LLM cascade paper, and later cascade work follows it. A cascade is as good as its escalation
+  judge. Unchecked against the source.
+applies_to: [agent-stack]

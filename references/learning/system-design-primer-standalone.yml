@@ -1,0 +1,11 @@
+id: system-design-primer-standalone
+title: system-design-primer, standalone edition
+url: https://github.com/mujtbabbas/system-design-primer
+kind: course
+topics: [learning, system-design]
+status: skip
+checked: 2026-11-20
+take: >-
+  A copy of the primer frozen at one commit. It adds repo hygiene and no content.
+applies_to: [learning]
+superseded_by: system-design-primer

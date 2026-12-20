@@ -1,0 +1,11 @@
+id: developer-roadmap
+title: roadmap.sh
+url: https://github.com/nilbuild/developer-roadmap
+kind: course
+topics: [learning, backend, agents]
+status: reference
+checked: 2026-11-20
+take: >-
+  About 100 roadmaps, one markdown file per node with a stable id. The ai-agents, system-design,
+  postgresql-dba and rust roadmaps match this stack. There is no standalone MCP roadmap.
+applies_to: [learning, sazed-chat, knowledge-base]

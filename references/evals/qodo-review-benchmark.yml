@@ -1,0 +1,11 @@
+id: qodo-review-benchmark
+title: How Qodo Built a Real-World Benchmark for AI Code Review
+url: https://www.qodo.ai/blog/how-we-built-a-real-world-benchmark-for-ai-code-review/
+kind: post
+topics: [evals, verification]
+status: borrowing
+checked: 2026-11-16
+take: >-
+  A code-review benchmark built from merged PRs with injected bugs. Taken: the planted-bug design
+  for a review benchmark. Unchecked against the source.
+applies_to: [agent-stack]

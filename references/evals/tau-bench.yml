@@ -1,0 +1,11 @@
+id: tau-bench
+title: tau-bench
+url: https://arxiv.org/abs/2406.12045
+kind: paper
+topics: [evals, agents]
+status: reference
+checked: 2026-11-16
+take: >-
+  A benchmark of tool-using agents in simulated user conversations. Read for pass^k, a reliability
+  metric over repeated trials. Unchecked against the source.
+applies_to: [agent-stack]

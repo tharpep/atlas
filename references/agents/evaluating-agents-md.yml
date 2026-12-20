@@ -1,0 +1,11 @@
+id: evaluating-agents-md
+title: 'Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?'
+url: https://arxiv.org/abs/2602.11988
+kind: paper
+topics: [agents, evals]
+status: reference
+checked: 2026-11-16
+take: >-
+  Tests what instruction files change in coding-agent success, steps and cost. It finds no general
+  gain in success and a cost rise of over 20 percent. Read, nothing taken yet.
+applies_to: [agent-config]

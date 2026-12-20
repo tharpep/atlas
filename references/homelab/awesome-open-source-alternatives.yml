@@ -1,0 +1,11 @@
+id: awesome-open-source-alternatives
+title: awesome-open-source-alternatives
+url: https://github.com/diegoleme/awesome-open-source-alternatives
+kind: list
+topics: [homelab, self-hosting]
+status: reference
+checked: 2026-11-20
+take: >-
+  Maps SaaS products to open-source replacements. Look up the product name, then check the
+  replacement's own repo for activity.
+applies_to: [homelab-services, finance]

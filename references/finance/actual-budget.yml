@@ -1,0 +1,10 @@
+id: actual-budget
+title: Actual Budget
+url: https://github.com/actualbudget/actual
+kind: repo
+topics: [finance]
+status: reference
+checked: 2026-11-20
+take: >-
+  Open-source budgeting app. A reference for the finance app's model and screens.
+applies_to: [finance]

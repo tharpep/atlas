@@ -1,0 +1,11 @@
+id: the-advisor-strategy
+title: 'The advisor strategy: Give Sonnet an intelligence boost with Opus'
+url: https://claude.com/resources/articles/the-advisor-strategy
+kind: post
+topics: [agents]
+status: reference
+checked: 2026-11-16
+take: >-
+  A small model consults a stronger one mid-task, with the stronger model as advisor and the
+  smaller as executor. Unchecked against the source.
+applies_to: [agent-stack]

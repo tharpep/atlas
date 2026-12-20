@@ -1,0 +1,10 @@
+id: superpowers
+title: superpowers
+url: https://github.com/obra/superpowers
+kind: skill-pack
+topics: [agents, skills]
+status: reference
+checked: 2026-11-20
+take: >-
+  The closest match to pstack: brainstorm, plan, subagent-driven development and TDD skills.
+applies_to: [agent-config]

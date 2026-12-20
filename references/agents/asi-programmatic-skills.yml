@@ -1,0 +1,11 @@
+id: asi-programmatic-skills
+title: Inducing Programmatic Skills for Agentic Tasks
+url: https://arxiv.org/abs/2504.06821
+kind: paper
+topics: [agents]
+status: reference
+checked: 2026-11-16
+take: >-
+  ASI induces, verifies and reuses program-based skills. Read with Agent Workflow Memory for
+  verified routines turned into programs. Unchecked against the source.
+applies_to: [agent-stack]

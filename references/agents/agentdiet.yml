@@ -1,0 +1,11 @@
+id: agentdiet
+title: Reducing Cost of LLM Agents with Trajectory Reduction
+url: https://arxiv.org/abs/2509.23586
+kind: paper
+topics: [agents]
+status: borrowing
+checked: 2026-11-16
+take: >-
+  AgentDiet removes waste from an agent's trajectory during the run. Taken: useless, redundant and
+  expired as labels for context in a trajectory. Unchecked against the source.
+applies_to: [agent-stack, agent-config]

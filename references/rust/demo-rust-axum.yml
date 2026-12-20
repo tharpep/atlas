@@ -1,0 +1,12 @@
+id: demo-rust-axum
+title: demo-rust-axum
+url: https://github.com/joelparkerhenderson/demo-rust-axum
+kind: course
+topics: [rust, backend]
+status: reference
+license: GPL-2.0-or-later
+checked: 2026-11-20
+take: >-
+  Step-by-step axum 0.8 lessons from hello world to CRUD. Routers, extractors, state and Tower
+  layers map closely to FastAPI's routers, parameters, dependencies and middleware.
+applies_to: [learning]

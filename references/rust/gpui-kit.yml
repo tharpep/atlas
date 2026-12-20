@@ -1,0 +1,12 @@
+id: gpui-kit
+title: gpui-kit
+url: https://github.com/longbridge/gpui-kit
+kind: repo
+topics: [rust, desktop]
+status: reference
+license: Apache-2.0
+checked: 2026-11-20
+take: >-
+  More than 75 GPUI components, including virtualized lists, markdown and dock layout. The option
+  to spike for a native chat and board client.
+applies_to: [console]

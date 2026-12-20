@@ -1,0 +1,19 @@
+id: claude-cookbooks
+title: claude-cookbooks
+url: https://github.com/anthropics/claude-cookbooks
+kind: repo
+topics: [agents, evals]
+status: borrowing
+license: MIT
+checked: 2026-11-16
+take: >-
+  Anthropic's API recipes as notebooks. registry.yaml is the index and the README lists a
+  fraction. Taken from claude_agent_sdk/08_Dynamic_workflows: a script holds the plan and merges
+  in code, plus its table of subagents against workflows. Read, nothing taken yet:
+  cost_optimization, which orders the levers as cache, input, loop, output, batch and model last
+  and names what breaks a cache; managed_agents/CMA_plan_big_execute_small, which holds the solo
+  control to the team's verification standard; and managed_agents/CMA_verify_with_outcome_grader,
+  which gives rubric rules for a grader that has to show evidence. Still to read:
+  latency_optimization, the section on limiting the longest task; tool_evaluation and
+  misc/building_evals, for the shape of an eval harness.
+applies_to: [agent-stack, agent-config]

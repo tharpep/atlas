@@ -1,0 +1,11 @@
+id: same-model-different-harness
+title: 'Same Model, Different Harness: Different Coding-Agent Results'
+url: https://arxiv.org/abs/2608.26218
+kind: paper
+topics: [agents, evals]
+status: reference
+checked: 2026-11-16
+take: >-
+  Holds the model fixed and changes the harness. The treatment trims stale tool results as context
+  fills and reacts to stalled work. Measured on a small-window model. Read, nothing taken yet.
+applies_to: [agent-stack]

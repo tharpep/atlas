@@ -1,0 +1,10 @@
+id: artificial-analysis
+title: Artificial Analysis
+url: https://artificialanalysis.ai
+kind: service
+topics: [evals, services]
+status: reference
+checked: 2026-11-16
+take: >-
+  Third-party model benchmarks and prices. Unchecked against the source.
+applies_to: [agent-stack]

@@ -1,0 +1,10 @@
+id: claude-api-docs
+title: Claude API docs
+url: https://platform.claude.com/docs/en
+kind: api
+topics: [agents, apis]
+status: reference
+checked: 2026-11-16
+take: >-
+  Official API docs. The reference for effort levels, prompt caching and list prices.
+applies_to: [agent-stack]

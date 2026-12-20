@@ -1,0 +1,10 @@
+id: frankfurter
+title: Frankfurter
+url: https://frankfurter.dev
+kind: api
+topics: [finance]
+status: reference
+checked: 2026-11-20
+take: >-
+  Exchange rates and time series with no key.
+applies_to: [finance]

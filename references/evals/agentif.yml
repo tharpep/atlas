@@ -1,0 +1,11 @@
+id: agentif
+title: 'AGENTIF: Benchmarking Instruction Following of Large Language Models in Agentic Scenarios'
+url: https://arxiv.org/abs/2505.16944
+kind: paper
+topics: [evals, agents]
+status: reference
+checked: 2026-11-16
+take: >-
+  A benchmark of long, constraint-heavy instructions from real agent applications. Read for which
+  instruction kinds agents fail most. Unchecked against the source.
+applies_to: [agent-config]

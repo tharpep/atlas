@@ -1,0 +1,11 @@
+id: skillsbench
+title: 'SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks'
+url: https://arxiv.org/abs/2602.12670
+kind: paper
+topics: [evals, skills]
+status: reference
+checked: 2026-11-16
+take: >-
+  A benchmark that pairs tasks with and without curated skills. Read for what curated skills do to
+  pass rate. Unchecked against the source.
+applies_to: [agent-config]

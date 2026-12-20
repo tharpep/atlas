@@ -1,0 +1,14 @@
+id: pstack
+title: pstack
+url: https://github.com/cursor/plugins/tree/main/pstack
+kind: skill-pack
+topics: [agents, skills, verification]
+status: borrowing
+license: MIT
+checked: 2026-11-20
+take: >-
+  A router skill with playbooks loaded on demand. A finding counts only with the command and
+  output that prove it, and only a verdict from an agent that did not write the code counts. A
+  repeated mistake is fixed at the highest tier that holds: architecture, types, lint, test, then
+  docs.
+applies_to: [agent-config, agent-stack, project-planning]

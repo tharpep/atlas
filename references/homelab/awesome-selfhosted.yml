@@ -1,0 +1,10 @@
+id: awesome-selfhosted
+title: awesome-selfhosted
+url: https://github.com/awesome-selfhosted/awesome-selfhosted
+kind: list
+topics: [homelab, self-hosting]
+status: reference
+checked: 2026-11-20
+take: >-
+  The catalogue of services to run on the homelab.
+applies_to: [homelab-services]

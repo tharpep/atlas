@@ -1,0 +1,11 @@
+id: swe-smith
+title: 'SWE-smith: Scaling Data for Software Engineering Agents'
+url: https://arxiv.org/abs/2504.21798
+kind: paper
+topics: [evals, agents]
+status: borrowing
+checked: 2026-11-16
+take: >-
+  A pipeline that builds software-engineering agent tasks from a codebase at scale. Taken:
+  building tasks from repo history, the origin of history replay. Unchecked against the source.
+applies_to: [agent-stack]

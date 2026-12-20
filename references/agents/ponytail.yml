@@ -1,0 +1,13 @@
+id: ponytail
+title: Ponytail
+url: https://github.com/DietrichGebert/ponytail
+kind: skill-pack
+topics: [agents, skills, hooks]
+status: borrowing
+license: MIT
+checked: 2026-11-20
+take: >-
+  One "least code that fully works" ruleset. A SubagentStart hook injects the rules into every
+  subagent. An ordered ladder picks the first option that works. Review findings carry What,
+  Problem, Fix and If we skip, and each rule change was measured in paired headless runs.
+applies_to: [agent-config]
