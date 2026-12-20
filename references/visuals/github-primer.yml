@@ -1,0 +1,11 @@
+id: github-primer
+title: Primer
+url: https://primer.style
+kind: service
+topics: [visuals]
+status: reference
+checked: 2026-11-16
+take: >-
+  GitHub's design system. Read for page header, navigation and width guidance. Unchecked against
+  the source.
+applies_to: [console]

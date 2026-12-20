@@ -1,0 +1,11 @@
+id: baymard-line-length
+title: Baymard line length and readability research
+url: https://baymard.com/research-articles/line-length-readability
+kind: post
+topics: [visuals]
+status: reference
+checked: 2026-11-16
+take: >-
+  Baymard's research on body-text line length. Read for the 50 to 75 character guideline.
+  Unchecked against the source.
+applies_to: [console]

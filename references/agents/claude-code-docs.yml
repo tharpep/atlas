@@ -1,0 +1,11 @@
+id: claude-code-docs
+title: Claude Code docs
+url: https://code.claude.com/docs/en
+kind: service
+topics: [agents, hooks]
+status: reference
+checked: 2026-11-16
+take: >-
+  Official docs for Claude Code, covering subagents, hooks and workflows. The reference for the
+  agent surface in daily use.
+applies_to: [agent-config, agent-stack]

@@ -1,0 +1,11 @@
+id: on-randomness-in-agentic-evals
+title: On Randomness in Agentic Evals
+url: https://arxiv.org/abs/2602.07150
+kind: paper
+topics: [evals]
+status: borrowing
+checked: 2026-11-16
+take: >-
+  Measures single-run variance in agent evals and how many runs a comparison needs for power.
+  Taken: the variance figures and the runs-needed calculation. It assumes hundreds of tasks.
+applies_to: [agent-stack]

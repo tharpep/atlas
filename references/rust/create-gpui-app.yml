@@ -1,0 +1,10 @@
+id: create-gpui-app
+title: create-gpui-app
+url: https://github.com/zed-industries/create-gpui-app
+kind: repo
+topics: [rust, desktop]
+status: bookmark
+checked: 2026-11-20
+take: >-
+  Scaffolds a GPUI app. No commits since 2025-04; pair it with gpui-kit for components.
+applies_to: [console]

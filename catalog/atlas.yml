@@ -1,0 +1,10 @@
+id: atlas
+title: Atlas
+kind: tool
+summary: Maps my own tools, outside references and learnings, with a generated index agents read first.
+repo: https://github.com/tharpep/atlas
+docs: README.md
+lifecycle: active
+checked: 2026-12-20
+used_by: []
+tags: [reference, index, agents]

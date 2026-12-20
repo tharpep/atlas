@@ -1,0 +1,10 @@
+id: langfuse
+title: Langfuse
+url: https://langfuse.com
+kind: service
+topics: [agents, tracing]
+status: reference
+checked: 2026-11-20
+take: >-
+  LLM tracing with a free tier. A comparison point for the agent-run trace pipeline.
+applies_to: [agent-stack]

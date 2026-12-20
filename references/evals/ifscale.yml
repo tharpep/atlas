@@ -1,0 +1,11 @@
+id: ifscale
+title: How Many Instructions Can LLMs Follow at Once?
+url: https://arxiv.org/abs/2507.11538
+kind: paper
+topics: [evals]
+status: reference
+checked: 2026-11-16
+take: >-
+  IFScale measures instruction following as the instruction count grows. Its task is keyword
+  inclusion. Read, nothing taken yet.
+applies_to: [agent-config]

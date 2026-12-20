@@ -1,0 +1,13 @@
+id: learnharness
+title: LearnHarness
+url: https://github.com/amosblomqvist/learnharness
+kind: repo
+topics: [learning, agents]
+status: borrowing
+license: AGPL-3.0
+checked: 2026-11-20
+take: >-
+  A desktop tutoring app. It probes for a floor and a ceiling per strand, plans a dependency tree
+  that skips what the learner holds, and asks for confidence on every answer. It stores no learner
+  model. Borrow the ideas, not the prompt text.
+applies_to: [agent-config]

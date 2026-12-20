@@ -1,0 +1,12 @@
+id: system-design-primer
+title: The System Design Primer
+url: https://github.com/donnemartin/system-design-primer
+kind: course
+topics: [learning, system-design]
+status: reference
+license: CC-BY-4.0
+checked: 2026-11-20
+take: >-
+  Caching, queues, consistency and database scaling, with worked design exercises that include a
+  personal-finance app. Ships three Anki decks.
+applies_to: [learning, finance]

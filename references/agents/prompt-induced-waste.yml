@@ -1,0 +1,11 @@
+id: prompt-induced-waste
+title: 'Prompt-Induced Waste in Coding Agents: Reasoning, Effort, Harness Design, and End-to-End Cost'
+url: https://arxiv.org/abs/2608.01347
+kind: paper
+topics: [agents, evals]
+status: reference
+checked: 2026-11-16
+take: >-
+  Controlled experiments on prompt wording, inference effort and harness policy in coding agents.
+  Read for a model by effort sweep on 25 tasks. Nothing taken yet. Unchecked against the source.
+applies_to: [agent-stack]

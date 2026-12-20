@@ -1,0 +1,10 @@
+id: awesome-mcp-servers
+title: awesome-mcp-servers
+url: https://github.com/punkpeye/awesome-mcp-servers
+kind: list
+topics: [mcp, agents]
+status: reference
+checked: 2026-11-20
+take: >-
+  MCP servers by category. Not linked from the awesome index.
+applies_to: [agent-stack]

@@ -1,0 +1,11 @@
+id: terminal-bench
+title: Terminal-Bench 2.0
+url: https://arxiv.org/abs/2601.11868
+kind: paper
+topics: [evals, agents]
+status: borrowing
+checked: 2026-11-16
+take: >-
+  A hard benchmark of terminal tasks. Taken: comparing models against scaffolds, and the failure
+  taxonomy.
+applies_to: [agent-stack]

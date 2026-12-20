@@ -1,0 +1,12 @@
+id: yylo
+title: YYLO
+url: https://github.com/yylo-dev/yylo
+kind: repo
+topics: [agents]
+status: reference
+license: MIT
+checked: 2026-11-16
+take: >-
+  A command-line orchestrator for coding agents with receipt-backed repository changes. Read for
+  its frozen target SHA, an integration-owner worktree and compare-and-swap. Nothing taken yet.
+applies_to: [agent-stack]

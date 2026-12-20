@@ -1,0 +1,11 @@
+id: tnt-llm
+title: 'TnT-LLM: Text Mining at Scale with Large Language Models'
+url: https://arxiv.org/abs/2403.12173
+kind: paper
+topics: [evals]
+status: reference
+checked: 2026-11-16
+take: >-
+  Builds a label taxonomy from unstructured text with LLMs. Read for building and clustering a
+  taxonomy from text. Unchecked against the source.
+applies_to: [agent-stack]

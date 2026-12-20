@@ -1,0 +1,11 @@
+id: awesome
+title: awesome
+url: https://github.com/sindresorhus/awesome
+kind: list
+topics: [reference]
+status: reference
+checked: 2026-11-20
+take: >-
+  An index of about 800 topic lists. Search it for a topic, then open that list. It has no MCP,
+  Tauri, Obsidian or Claude lists.
+applies_to: [learning]

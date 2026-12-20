@@ -1,0 +1,11 @@
+id: agent-workflow-memory
+title: Agent Workflow Memory
+url: https://arxiv.org/abs/2409.07429
+kind: paper
+topics: [agents]
+status: reference
+checked: 2026-11-16
+take: >-
+  AWM induces reusable routines from past runs and supplies them to guide later ones. Read with
+  ASI for verified routines turned into programs. Unchecked against the source.
+applies_to: [agent-stack]

@@ -1,0 +1,13 @@
+id: understand-anything
+title: Understand-Anything
+url: https://github.com/Egonex-AI/Understand-Anything
+kind: repo
+topics: [code-graphs, learning, visuals]
+status: borrowing
+license: MIT
+checked: 2026-11-20
+take: >-
+  Turns a repo into a graph with layers and a guided tour. Scripts do the scan, the batching and
+  the merge; models write summaries, layers and the tour. Borrow typed id prefixes, ELK layout and
+  merged edges between containers. Its edges do not say whether a script or a model produced them.
+applies_to: [agent-stack, portfolio, agent-config]

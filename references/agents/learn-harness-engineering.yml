@@ -1,0 +1,12 @@
+id: learn-harness-engineering
+title: learn-harness-engineering
+url: https://github.com/walkinglabs/learn-harness-engineering
+kind: course
+topics: [agents, learning]
+status: reference
+license: MIT
+checked: 2026-11-20
+take: >-
+  A project course on the environment around a coding agent. Each lecture answers one question and
+  each project is a measured with-and-without experiment.
+applies_to: [learning, agent-stack]

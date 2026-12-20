@@ -1,0 +1,12 @@
+id: learn-claude-code
+title: learn-claude-code
+url: https://github.com/shareAI-lab/learn-claude-code
+kind: course
+topics: [agents, learning]
+status: reference
+license: MIT
+checked: 2026-11-20
+take: >-
+  Builds an agent harness one mechanism per lesson, each with runnable code and a step-through of
+  the message list.
+applies_to: [learning, agent-config]

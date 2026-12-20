@@ -1,0 +1,12 @@
+id: the-algorithms
+title: TheAlgorithms
+url: https://github.com/TheAlgorithms
+kind: repo
+topics: [learning, algorithms, rust]
+status: reference
+checked: 2026-11-20
+take: >-
+  One algorithm per file in about 60 languages. The Python and Rust repos are active and the
+  TypeScript repo is dormant. It has topological sort, LRU cache, tries and heaps. It has no BM25
+  and no rate limiter.
+applies_to: [learning, agent-stack]

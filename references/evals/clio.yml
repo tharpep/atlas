@@ -1,0 +1,11 @@
+id: clio
+title: 'Clio: Privacy-preserving insights into AI use'
+url: https://www.anthropic.com/research/clio
+kind: post
+topics: [evals]
+status: reference
+checked: 2026-11-16
+take: >-
+  Anthropic's system for analyzing how people use AI while keeping their data private. Read with
+  TnT-LLM for clustering a taxonomy from text. Unchecked against the source.
+applies_to: [agent-stack]
