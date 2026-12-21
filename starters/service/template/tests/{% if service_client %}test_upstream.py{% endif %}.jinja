@@ -1,0 +1,169 @@
+"""call_upstream: URL and key handling, retry on connection errors, and the error mapping."""
+
+from typing import Any
+
+import httpx
+import pytest
+
+from app import upstream
+from app.config import settings
+from app.upstream import (
+    FIRST_DELAY_S,
+    MAX_DELAY_S,
+    RECONNECT_WINDOW_S,
+    UpstreamError,
+    call_upstream,
+)
+
+
+class FakeClock:
+    """A clock that only moves when the fake sleep is called."""
+
+    def __init__(self) -> None:
+        self.now = 1000.0
+        self.sleeps: list[float] = []
+
+    def __call__(self) -> float:
+        return self.now
+
+    async def sleep(self, seconds: float) -> None:
+        self.sleeps.append(seconds)
+        self.now += seconds
+
+
+class FakeClient:
+    """Plays back outcomes in order: an exception is raised, a response is returned."""
+
+    def __init__(self, *outcomes: Exception | httpx.Response) -> None:
+        self.outcomes = list(outcomes)
+        self.requests: list[tuple[str, str, dict[str, Any]]] = []
+
+    async def request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
+        self.requests.append((method, url, kwargs))
+        outcome = self.outcomes.pop(0) if len(self.outcomes) > 1 else self.outcomes[0]
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+
+@pytest.fixture
+def clock(monkeypatch: pytest.MonkeyPatch) -> FakeClock:
+    fake = FakeClock()
+    monkeypatch.setattr(upstream, "_clock", fake)
+    monkeypatch.setattr(upstream, "_sleep", fake.sleep)
+    return fake
+
+
+@pytest.fixture
+def configured(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(settings, "upstream_url", "http://upstream.test:9000/")
+    monkeypatch.setattr(settings, "upstream_api_key", "up-key")
+
+
+@pytest.fixture
+def use_client(monkeypatch: pytest.MonkeyPatch):
+    def install(*outcomes: Exception | httpx.Response) -> FakeClient:
+        client = FakeClient(*outcomes)
+        monkeypatch.setattr(upstream, "get_client", lambda: client)
+        return client
+
+    return install
+
+
+async def test_a_call_returns_the_json_and_sends_the_key(clock, configured, use_client):
+    client = use_client(httpx.Response(200, json={"ok": True}))
+
+    result = await call_upstream("POST", "/things", {"a": 1})
+
+    assert result == {"ok": True}
+    ((method, url, kwargs),) = client.requests
+    assert (method, url) == ("POST", "http://upstream.test:9000/things")
+    assert kwargs["json"] == {"a": 1}
+    assert kwargs["headers"] == {"X-API-Key": "up-key"}
+    assert kwargs["timeout"] == upstream.REQUEST_TIMEOUT_S
+    assert clock.sleeps == []
+
+
+async def test_an_unconfigured_upstream_raises_without_calling(clock, use_client):
+    client = use_client(httpx.Response(200, json={}))
+
+    with pytest.raises(UpstreamError, match="not configured"):
+        await call_upstream("GET", "/x")
+
+    assert client.requests == []
+
+
+async def test_connection_errors_are_retried_with_doubling_delays(clock, configured, use_client):
+    client = use_client(
+        httpx.ConnectError("down"),
+        httpx.ConnectError("down"),
+        httpx.ConnectError("down"),
+        httpx.Response(200, json={"back": True}),
+    )
+
+    assert await call_upstream("GET", "/x") == {"back": True}
+
+    assert len(client.requests) == 4
+    assert clock.sleeps == [FIRST_DELAY_S, FIRST_DELAY_S * 2, FIRST_DELAY_S * 4]
+
+
+async def test_the_delay_is_capped(clock, configured, use_client):
+    use_client(*[httpx.ConnectError("down")] * 6, httpx.Response(200, json={}))
+
+    await call_upstream("GET", "/x")
+
+    assert max(clock.sleeps) == MAX_DELAY_S
+    assert clock.sleeps[:3] == [0.5, 1.0, 2.0]
+    assert all(s <= MAX_DELAY_S for s in clock.sleeps)
+
+
+async def test_it_gives_up_when_the_window_ends(clock, configured, use_client):
+    client = use_client(httpx.ConnectError("refused"))
+    start = clock.now
+
+    with pytest.raises(UpstreamError, match="unreachable"):
+        await call_upstream("GET", "/x")
+
+    assert clock.now - start == pytest.approx(RECONNECT_WINDOW_S)
+    assert sum(clock.sleeps) == pytest.approx(RECONNECT_WINDOW_S)
+    assert len(client.requests) == len(clock.sleeps) + 1
+
+
+async def test_other_transport_errors_are_not_retried(clock, configured, use_client):
+    client = use_client(httpx.ReadTimeout("slow"))
+
+    with pytest.raises(UpstreamError, match="unreachable"):
+        await call_upstream("GET", "/x")
+
+    assert len(client.requests) == 1
+    assert clock.sleeps == []
+
+
+async def test_an_error_status_raises_with_the_detail_from_the_body(clock, configured, use_client):
+    use_client(httpx.Response(404, json={"detail": "no such thing"}))
+
+    with pytest.raises(UpstreamError, match="no such thing"):
+        await call_upstream("GET", "/x")
+
+
+async def test_an_error_status_with_a_text_body_raises_the_text(clock, configured, use_client):
+    use_client(httpx.Response(500, text="boom"))
+
+    with pytest.raises(UpstreamError, match="boom"):
+        await call_upstream("GET", "/x")
+
+
+async def test_an_error_status_with_no_body_still_says_what_happened(clock, configured, use_client):
+    use_client(httpx.Response(502))
+
+    with pytest.raises(UpstreamError, match="502"):
+        await call_upstream("GET", "/x")
+
+
+async def test_a_status_error_is_not_retried(clock, configured, use_client):
+    client = use_client(httpx.Response(503, json={"detail": "busy"}))
+
+    with pytest.raises(UpstreamError):
+        await call_upstream("GET", "/x")
+
+    assert len(client.requests) == 1

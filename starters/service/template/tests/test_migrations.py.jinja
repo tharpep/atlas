@@ -1,0 +1,231 @@
+"""The migration runner against a recording fake connection: lock, order, tracking, skips."""
+
+import re
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from app import migrations
+from app.migrations import FILENAME_RE, LOCK_KEY, TRACKER, discover, run_migrations
+
+DSN = "postgresql://fake-user@fake-host/fake-db"
+
+
+class FakeMigrationConn:
+    """Logs execute, fetch, transaction and close as events, in the order they happen."""
+
+    def __init__(self, applied: tuple[int, ...] = (), fail_on: str | None = None) -> None:
+        self.events: list[tuple[Any, ...]] = []
+        self.applied = applied
+        self.fail_on = fail_on
+        self.in_transaction = False
+
+    async def execute(self, sql: str, *args: Any) -> str:
+        self.events.append(("execute", sql, args, self.in_transaction))
+        if self.fail_on and self.fail_on in sql:
+            raise RuntimeError("migration failed")
+        return "OK"
+
+    async def fetch(self, sql: str, *args: Any) -> list[dict[str, int]]:
+        self.events.append(("fetch", sql, args))
+        return [{"version": v} for v in self.applied]
+
+    def transaction(self) -> "FakeMigrationConn":
+        return self
+
+    async def __aenter__(self) -> None:
+        self.in_transaction = True
+        self.events.append(("begin",))
+
+    async def __aexit__(self, exc_type: object, *rest: object) -> bool:
+        self.in_transaction = False
+        self.events.append(("rollback" if exc_type else "commit",))
+        return False
+
+    async def close(self) -> None:
+        self.events.append(("close",))
+
+    def executed(self) -> list[str]:
+        return [e[1] for e in self.events if e[0] == "execute"]
+
+    def index(self, fragment: str) -> int:
+        return next(i for i, e in enumerate(self.events) if e[0] == "execute" and fragment in e[1])
+
+
+@pytest.fixture
+def migration_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    (tmp_path / "001_first.sql").write_text("CREATE TABLE first_table (id int);")
+    (tmp_path / "002_second.sql").write_text("CREATE TABLE second_table (id int);")
+    (tmp_path / "003_third.sql").write_text("CREATE TABLE third_table (id int);")
+    monkeypatch.setattr(migrations, "MIGRATIONS_DIR", tmp_path)
+    return tmp_path
+
+
+@pytest.fixture
+def connect(monkeypatch: pytest.MonkeyPatch):
+    """Patch asyncpg.connect to hand out one FakeMigrationConn; the fixture returns a factory."""
+
+    def install(conn: FakeMigrationConn) -> FakeMigrationConn:
+        async def fake_connect(dsn: str, *args: Any, **kwargs: Any) -> FakeMigrationConn:
+            conn.events.append(("connect", dsn))
+            return conn
+
+        monkeypatch.setattr(migrations.asyncpg, "connect", fake_connect)
+        return conn
+
+    return install
+
+
+async def test_the_lock_is_taken_before_bootstrap_and_released_at_the_end(migration_dir, connect):
+    conn = connect(FakeMigrationConn())
+
+    await run_migrations(DSN)
+
+    lock = conn.index("pg_advisory_lock")
+    bootstrap = conn.index(f"CREATE TABLE IF NOT EXISTS {TRACKER}")
+    unlock = conn.index("pg_advisory_unlock")
+    first_fetch = next(i for i, e in enumerate(conn.events) if e[0] == "fetch")
+    assert lock < bootstrap < first_fetch < unlock
+    assert conn.events[0] == ("connect", DSN)
+    assert conn.events[lock][2] == (LOCK_KEY,)
+    assert conn.events[unlock][2] == (LOCK_KEY,)
+    assert conn.events[-2] == conn.events[unlock]
+    assert conn.events[-1] == ("close",)
+    assert all(
+        i < unlock for i, e in enumerate(conn.events) if e[0] == "execute" and "_table (" in e[1]
+    )
+
+
+async def test_files_apply_in_order_and_each_is_recorded_in_the_tracker(migration_dir, connect):
+    conn = connect(FakeMigrationConn())
+
+    await run_migrations(DSN)
+
+    applied = [e for e in conn.events if e[0] == "execute" and e[3]]
+    assert [e[1] for e in applied if "CREATE TABLE" in e[1]] == [
+        "CREATE TABLE first_table (id int);",
+        "CREATE TABLE second_table (id int);",
+        "CREATE TABLE third_table (id int);",
+    ]
+    inserts = [e for e in applied if f"INSERT INTO {TRACKER}" in e[1]]
+    assert [e[2] for e in inserts] == [(1, "first"), (2, "second"), (3, "third")]
+    assert [e[0] for e in conn.events if e[0] in ("begin", "commit")] == ["begin", "commit"] * 3
+
+
+async def test_each_file_and_its_record_share_one_transaction(migration_dir, connect):
+    conn = connect(FakeMigrationConn())
+
+    await run_migrations(DSN)
+
+    kinds = [e[0] if e[0] != "execute" else e[1].split()[0] for e in conn.events]
+    window = kinds[kinds.index("begin") : kinds.index("commit") + 1]
+    assert window == ["begin", "CREATE", "INSERT", "commit"]
+
+
+async def test_already_applied_files_are_skipped(migration_dir, connect):
+    conn = connect(FakeMigrationConn(applied=(1, 2)))
+
+    await run_migrations(DSN)
+
+    sql = conn.executed()
+    assert "CREATE TABLE third_table (id int);" in sql
+    assert not any("first_table" in s or "second_table" in s for s in sql)
+    inserts = [e for e in conn.events if e[0] == "execute" and f"INSERT INTO {TRACKER}" in e[1]]
+    assert [e[2] for e in inserts] == [(3, "third")]
+
+
+async def test_nothing_runs_when_everything_is_applied_but_the_lock_is_still_released(
+    migration_dir, connect
+):
+    conn = connect(FakeMigrationConn(applied=(1, 2, 3)))
+
+    await run_migrations(DSN)
+
+    assert not any("_table (" in s for s in conn.executed())
+    assert not any(e[0] == "begin" for e in conn.events)
+    assert conn.index("pg_advisory_unlock") > conn.index(f"CREATE TABLE IF NOT EXISTS {TRACKER}")
+    assert conn.events[-1] == ("close",)
+
+
+async def test_a_failed_migration_is_not_recorded_and_the_lock_is_still_released(
+    migration_dir, connect
+):
+    conn = connect(FakeMigrationConn(fail_on="second_table"))
+
+    with pytest.raises(RuntimeError, match="migration failed"):
+        await run_migrations(DSN)
+
+    inserts = [e for e in conn.events if e[0] == "execute" and f"INSERT INTO {TRACKER}" in e[1]]
+    assert [e[2] for e in inserts] == [(1, "first")]
+    assert ("rollback",) in conn.events
+    assert not any("third_table" in s for s in conn.executed())
+    assert any("pg_advisory_unlock" in s for s in conn.executed())
+    assert conn.events[-1] == ("close",)
+
+
+@pytest.mark.parametrize(
+    "name", ["001_init.sql", "002_add_users.sql", "010_a_b_c.sql", "999_x.sql"]
+)
+def test_filename_re_accepts_numbered_names(name):
+    assert FILENAME_RE.match(name)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "1_init.sql",
+        "01_init.sql",
+        "0001_init.sql",
+        "001-init.sql",
+        "001init.sql",
+        "001_.sql",
+        "001_init.txt",
+        "001_init.sql.bak",
+        "001_in it.sql",
+        "init.sql",
+        "x001_init.sql",
+    ],
+)
+def test_filename_re_rejects_bad_names(name):
+    assert not FILENAME_RE.match(name)
+
+
+def test_filename_re_captures_version_and_name():
+    match = FILENAME_RE.match("012_add_widgets.sql")
+    assert match
+    assert match.groups() == ("012", "add_widgets")
+
+
+def test_discover_returns_good_files_in_order_and_ignores_bad_names(tmp_path, monkeypatch, caplog):
+    good = ("010_ten.sql", "002_two.sql", "001_one.sql")
+    bad = ("3_bad.sql", "004-bad.sql", "notes.sql")
+    for name in (*good, *bad):
+        (tmp_path / name).write_text("SELECT 1;")
+    (tmp_path / "005_not_sql.txt").write_text("SELECT 1;")
+    monkeypatch.setattr(migrations, "MIGRATIONS_DIR", tmp_path)
+
+    found = discover()
+
+    assert [(v, n, p.name) for v, n, p in found] == [
+        (1, "one", "001_one.sql"),
+        (2, "two", "002_two.sql"),
+        (10, "ten", "010_ten.sql"),
+    ]
+    assert "3_bad.sql" in caplog.text
+
+
+def test_shipped_migrations_are_well_named_and_have_unique_versions():
+    files = sorted(migrations.MIGRATIONS_DIR.glob("*.sql"))
+    assert files
+    assert [p.name for p in files if not FILENAME_RE.match(p.name)] == []
+    versions = [v for v, _, _ in discover()]
+    assert len(versions) == len(set(versions)) == len(files)
+    assert versions[0] == 1
+
+
+def test_the_tracker_and_lock_key_are_the_answers_given_at_generation():
+    assert TRACKER == "[[ migration_table ]]"
+    assert LOCK_KEY == [[ migration_lock_key ]]
+    assert re.fullmatch(r"[a-z_][a-z0-9_]{0,62}", TRACKER)
+    assert 1 <= LOCK_KEY <= 2147483647

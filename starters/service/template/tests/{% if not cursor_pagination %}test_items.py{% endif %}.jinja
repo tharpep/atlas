@@ -1,0 +1,36 @@
+"""The example items route without pagination: authenticated, JSON-safe rows."""
+
+import uuid
+from datetime import UTC, datetime
+
+from app.config import settings
+
+ITEM_ID = uuid.UUID("12345678-1234-5678-1234-567812345678")
+CREATED = datetime(2026, 12, 20, 8, 30, tzinfo=UTC)
+
+
+def test_lists_rows_as_json_safe_dicts(client, fake_pool):
+    fake_pool.conn.responses["fetch"].append(
+        [{"id": ITEM_ID, "name": "widget", "created_at": CREATED}]
+    )
+
+    resp = client.get("/items")
+
+    assert resp.status_code == 200
+    assert resp.json() == [
+        {"id": str(ITEM_ID), "name": "widget", "created_at": "2026-12-20T08:30:00+00:00"}
+    ]
+    method, sql, _ = fake_pool.conn.calls[0]
+    assert method == "fetch"
+    assert "FROM items" in sql
+
+
+def test_an_empty_table_gives_an_empty_list(client, fake_pool):
+    assert client.get("/items").json() == []
+
+
+def test_the_route_is_behind_the_key(client, fake_pool, monkeypatch):
+    monkeypatch.setattr(settings, "api_key", "k")
+    assert client.get("/items").status_code == 401
+    assert client.get("/items", headers={"X-API-Key": "k"}).status_code == 200
+    assert len(fake_pool.conn.calls) == 1

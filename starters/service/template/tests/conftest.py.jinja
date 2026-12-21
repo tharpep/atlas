@@ -1,0 +1,119 @@
+"""Shared fixtures: no database and no network. Tests inject FakePool where a route needs a pool."""
+
+from typing import Any, ClassVar
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import db
+from app.config import settings
+from app.main import create_app
+
+NEUTRAL_SETTINGS: dict[str, Any] = {
+    "api_key": "",
+    "database_url": "",
+    "sentry_dsn": "",
+{% if service_client %}
+    "upstream_url": "",
+    "upstream_api_key": "",
+{% endif %}
+}
+
+FAKE_DATABASE_URL = "postgresql://fake-user@fake-host/fake-db"
+
+
+class FakeConn:
+    """Records each query as (method, sql, args) in `calls`; queue results in `responses`.
+
+    Unqueued calls return: fetch [], fetchrow None, fetchval None, execute "OK 0".
+    Set `error` to make every call raise it.
+    """
+
+    _defaults: ClassVar[dict[str, Any]] = {"fetchrow": None, "fetchval": None, "execute": "OK 0"}
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, str, tuple[Any, ...]]] = []
+        self.responses: dict[str, list[Any]] = {m: [] for m in ("fetch", *self._defaults)}
+        self.error: Exception | None = None
+
+    async def _call(self, method: str, sql: str, args: tuple[Any, ...]) -> Any:
+        self.calls.append((method, sql, args))
+        if self.error is not None:
+            raise self.error
+        queued = self.responses[method]
+        if queued:
+            return queued.pop(0)
+        return [] if method == "fetch" else self._defaults[method]
+
+    async def fetch(self, sql: str, *args: Any) -> Any:
+        return await self._call("fetch", sql, args)
+
+    async def fetchrow(self, sql: str, *args: Any) -> Any:
+        return await self._call("fetchrow", sql, args)
+
+    async def fetchval(self, sql: str, *args: Any) -> Any:
+        return await self._call("fetchval", sql, args)
+
+    async def execute(self, sql: str, *args: Any) -> Any:
+        return await self._call("execute", sql, args)
+
+
+class _Acquired:
+    def __init__(self, conn: FakeConn) -> None:
+        self.conn = conn
+
+    async def __aenter__(self) -> FakeConn:
+        return self.conn
+
+    async def __aexit__(self, *exc: object) -> bool:
+        return False
+
+
+class FakePool:
+    """One shared FakeConn behind acquire(); pool-level queries go to the same conn."""
+
+    def __init__(self) -> None:
+        self.conn = FakeConn()
+
+    def acquire(self) -> _Acquired:
+        return _Acquired(self.conn)
+
+    async def fetch(self, sql: str, *args: Any) -> Any:
+        return await self.conn.fetch(sql, *args)
+
+    async def fetchrow(self, sql: str, *args: Any) -> Any:
+        return await self.conn.fetchrow(sql, *args)
+
+    async def fetchval(self, sql: str, *args: Any) -> Any:
+        return await self.conn.fetchval(sql, *args)
+
+    async def execute(self, sql: str, *args: Any) -> Any:
+        return await self.conn.execute(sql, *args)
+
+
+@pytest.fixture(autouse=True)
+def neutral_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Start every test with auth off, no database and no Sentry, whatever the environment says."""
+    for name, value in NEUTRAL_SETTINGS.items():
+        monkeypatch.setattr(settings, name, value)
+
+
+@pytest.fixture
+def fake_pool(monkeypatch: pytest.MonkeyPatch) -> FakePool:
+    """A FakePool that app.db.get_pool() returns."""
+    pool = FakePool()
+    monkeypatch.setattr(db, "_pool", pool)
+    return pool
+
+
+@pytest.fixture
+def database_configured(monkeypatch: pytest.MonkeyPatch) -> str:
+    """Set settings.database_url so the health route pings the pool instead of skipping it."""
+    monkeypatch.setattr(settings, "database_url", FAKE_DATABASE_URL)
+    return FAKE_DATABASE_URL
+
+
+@pytest.fixture
+def client() -> TestClient:
+    """A client on a fresh app. No `with` block, so the lifespan (pool, Sentry) does not run."""
+    return TestClient(create_app())

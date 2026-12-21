@@ -1,0 +1,93 @@
+name: Service starter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "starters/service/**"
+      - ".github/workflows/service-starter.yml"
+  pull_request:
+    paths:
+      - "starters/service/**"
+      - ".github/workflows/service-starter.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: defaults
+            copier_data: ""
+            test_database_url: ""
+          - name: all opt-ins
+            copier_data: >-
+              -d test_database_fixture=true
+              -d rate_limiting=true
+              -d cursor_pagination=true
+              -d service_client=true
+            test_database_url: postgresql://postgres:ci-only-password@localhost:5432/postgres
+    services:
+      postgres:
+        image: postgres:16.4
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install copier and poetry
+        run: pip install "copier>=9,<10" poetry==2.1.4
+
+      - name: Generate the service
+        env:
+          COPIER_DATA: ${{ matrix.copier_data }}
+        run: copier copy --defaults --trust $COPIER_DATA starters/service "$RUNNER_TEMP/service"
+
+      - name: Install
+        working-directory: ${{ runner.temp }}/service
+        run: poetry install --no-interaction
+
+      - name: Lint
+        working-directory: ${{ runner.temp }}/service
+        run: poetry run ruff check .
+
+      - name: Format
+        working-directory: ${{ runner.temp }}/service
+        run: poetry run ruff format --check .
+
+      - name: Tests
+        working-directory: ${{ runner.temp }}/service
+        env:
+          TEST_DATABASE_URL: ${{ matrix.test_database_url }}
+        run: poetry run pytest -q
+
+      - name: The database tests ran and did not skip
+        if: matrix.test_database_url != ''
+        working-directory: ${{ runner.temp }}/service
+        env:
+          TEST_DATABASE_URL: ${{ matrix.test_database_url }}
+        run: |
+          poetry run pytest -q -m db -rs | tee "$RUNNER_TEMP/db-run.txt"
+          if grep -q -i skipped "$RUNNER_TEMP/db-run.txt"; then
+            echo "The db tests skipped; TEST_DATABASE_URL did not reach them." >&2
+            exit 1
+          fi
