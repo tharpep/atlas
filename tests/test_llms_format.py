@@ -15,6 +15,7 @@ ENTRY_LINE = re.compile(r"^[a-z0-9][a-z0-9-]*(: .+)?$")
 FIVE_FIELDS = {"kind", "id", "title", "summary", "path"}
 ELLIPSIS = "..."
 CAP_STEPS = (200, 120, 80, 40)
+RESERVED_TOPICS = ["catalog", "learnings", "learning"]
 
 
 def parse_llms(text: str) -> tuple[list[str], list[tuple[str, str, str | None]]]:
@@ -117,10 +118,14 @@ class TestRepoItself:
             s for _, _, s in rows if s is not None
         )
 
-    def test_headings_are_catalog_then_each_topic_once_in_order(self) -> None:
+    def test_headings_are_catalog_then_learnings_then_each_topic_once_in_order(self) -> None:
         found = headings((REPO_ROOT / "llms.txt").read_text(encoding="utf-8"))
-        assert found[0] == "catalog"
-        assert found[1:] == sorted(set(found[1:]))
+        fixed = [h for h in ("catalog", "learnings") if h in found]
+        assert found[: len(fixed)] == fixed
+        topics = found[len(fixed) :]
+        assert "catalog" not in topics
+        assert "learnings" not in topics
+        assert topics == sorted(set(topics))
 
     def test_ids_within_a_heading_are_sorted(self) -> None:
         _, rows = parse_llms((REPO_ROOT / "llms.txt").read_text(encoding="utf-8"))
@@ -408,7 +413,7 @@ class TestIndexJson:
 
 
 class TestReservedTopicNames:
-    @pytest.mark.parametrize("name", ["catalog", "learnings"])
+    @pytest.mark.parametrize("name", RESERVED_TOPICS)
     def test_a_first_topic_that_is_a_heading_name_is_rejected(
         self, valid_repo: Repo, name: str
     ) -> None:
@@ -417,7 +422,7 @@ class TestReservedTopicNames:
         assert code == 1
         assert f"references/{name}/{bad.name}: topics.0: " in output.replace("\\", "/")
 
-    @pytest.mark.parametrize("name", ["catalog", "learnings"])
+    @pytest.mark.parametrize("name", RESERVED_TOPICS)
     def test_a_secondary_topic_that_is_a_heading_name_is_rejected(
         self, valid_repo: Repo, name: str
     ) -> None:
@@ -431,3 +436,51 @@ class TestReservedTopicNames:
         valid_repo.index()
         code, output = valid_repo.check()
         assert code == 0, output
+
+
+class TestSummaryWhitespace:
+    @staticmethod
+    def _block_summary(repo: Repo, name: str, summary_yaml: str) -> None:
+        repo.write(
+            f"catalog/{name}.yml",
+            f"id: {name}\ntitle: Block\nkind: tool\n{summary_yaml}"
+            "repo: https://example.com/block\ndocs: README.md\nlifecycle: active\n"
+            "checked: 2026-12-01\nused_by: []\ntags: []\n",
+        )
+
+    @pytest.mark.parametrize(
+        "summary_yaml",
+        [
+            "summary: |\n  A block summary.\n",
+            "summary: >\n  A block\n  summary.\n",
+        ],
+        ids=["literal-trailing-newline", "folded-trailing-newline"],
+    )
+    def test_a_summary_with_only_a_trailing_newline_is_one_line_in_both_files(
+        self, empty_repo: Repo, summary_yaml: str
+    ) -> None:
+        self._block_summary(empty_repo, "block", summary_yaml)
+        empty_repo.index()
+        code, output = empty_repo.check()
+        assert code == 0, output
+        llms = (empty_repo.root / "llms.txt").read_text(encoding="utf-8")
+        lines = [line for line in llms.splitlines() if line.startswith("block: ")]
+        assert len(lines) == 1
+        assert lines[0] == "block: A block summary"
+        index = (empty_repo.root / "index.json").read_text(encoding="utf-8")
+        (row,) = index_rows(index)
+        assert row["summary"] == "A block summary."
+        assert "\n" not in row["summary"]
+        assert len(index.splitlines()) == 3
+
+    def test_a_summary_with_an_embedded_newline_is_rejected(self, empty_repo: Repo) -> None:
+        self._block_summary(empty_repo, "block", "summary: |\n  A block\n  summary.\n")
+        code, output = empty_repo.check()
+        assert code == 1
+        assert "catalog/block.yml: summary: " in output.replace("\\", "/")
+        assert "does not match" in output
+
+    def test_the_real_summaries_are_single_lines_without_edge_whitespace(self) -> None:
+        index = index_rows((REPO_ROOT / "index.json").read_text(encoding="utf-8"))
+        for row in index:
+            assert row["summary"] == " ".join(row["summary"].split()), row["id"]
