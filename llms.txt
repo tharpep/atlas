@@ -1,6 +1,7 @@
 # Atlas
 > My own tools, other people's work worth borrowing from, and what I learned. Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml.
 ## catalog
+app-starter: Copier template for a Vite, React 19 and Tailwind 4 app on the Pryce UI kit, with a typed API client and opt-in phone shell, Tauri, widgets, charts and graph
 atlas: Maps my own tools, outside references and learnings, with a generated index agents read first
 pryce-registry: My UI kit as a shadcn registry with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add
 service-starter: Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back

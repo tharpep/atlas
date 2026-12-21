@@ -20,8 +20,15 @@ under `starters/registry/src/` in the layout they land in.
 
 `gallery/` is a Vite app that demos every item from the item sources, in light and dark. Run it with
 `pnpm install && pnpm dev` in that folder. `scripts/fresh-install.sh` adds every item to a fresh
-Vite app and builds it, as CI does.
+Vite app and builds it, as CI does. `scripts/serve-registry.mjs` builds the registry from these
+files and serves it on localhost, so an app can run `ATLAS_REGISTRY=http://127.0.0.1:8765 pnpm kit`
+against the files in a pull request.
 
 ## service/
 
 A Copier template for a FastAPI and Postgres service. See its README.
+
+## app/
+
+A Copier template for a Vite, React 19 and Tailwind 4 app on the kit: a typed API client, the
+frontend gate, a Kit page, and opt-in phone shell, Tauri, widgets, charts and graph. See its README.

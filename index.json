@@ -1,4 +1,5 @@
 {"entries":[
+{"id":"app-starter","kind":"catalog","path":"catalog/app-starter.yml","summary":"Copier template for a Vite, React 19 and Tailwind 4 app on the Pryce UI kit, with a typed API client and opt-in phone shell, Tauri, widgets, charts and graph.","title":"App starter"},
 {"id":"atlas","kind":"catalog","path":"catalog/atlas.yml","summary":"Maps my own tools, outside references and learnings, with a generated index agents read first.","title":"Atlas"},
 {"id":"pryce-registry","kind":"catalog","path":"catalog/pryce-registry.yml","summary":"My UI kit as a shadcn registry with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add.","title":"Pryce registry"},
 {"id":"service-starter","kind":"catalog","path":"catalog/service-starter.yml","summary":"Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back.","title":"Service starter"},
