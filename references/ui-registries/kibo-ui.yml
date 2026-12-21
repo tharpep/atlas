@@ -9,4 +9,4 @@ take: >-
   Kanban, Gantt, table and tree components for shadcn. It lists 41 components and 28 blocks on
   React, Tailwind and Radix, installed with the shadcn or its own CLI, and it has an MCP server
   page. The license is not named on the page, so check the repo before copying.
-applies_to: []
+applies_to: [console]

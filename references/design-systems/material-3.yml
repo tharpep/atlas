@@ -10,4 +10,4 @@ take: >-
   medium 600 to 840 and expanded 840 and up; list-detail shows one pane on compact and two on
   expanded. Borrow the breakpoints and the list-detail, supporting-pane and feed layouts for a
   phone-first console.
-applies_to: []
+applies_to: [console]

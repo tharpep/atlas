@@ -9,4 +9,4 @@ take: >-
   Screen and flow library for web and iOS products, with an MCP server. The MCP covers four layers,
   sites and apps, styles, screens and flows, and works with Claude Code. It needs a paid Pro, Team
   or Lifetime plan with 8,000 tool calls a month; the pricing page did not render at check time.
-applies_to: []
+applies_to: [console]

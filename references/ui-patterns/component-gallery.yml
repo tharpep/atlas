@@ -9,4 +9,4 @@ take: >-
   Interface components compared across 91 design systems. It lists 60 components with alternative
   names and 2,563 examples, which settles what to call a pattern and how others build it. Free to
   browse; the page states no license.
-applies_to: []
+applies_to: [console]

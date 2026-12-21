@@ -62,7 +62,6 @@ actual-budget: Open-source budgeting app
 frankfurter: Exchange rates and time series with no key
 ## game-ui
 game-ui-database: Searchable library of game interface screenshots and videos
-interface-in-game: Game UI screenshots sorted by genre, theme and UI element
 ## homelab
 awesome-open-source-alternatives: Maps SaaS products to open-source replacements
 awesome-selfhosted: The catalogue of services to run on the homelab
@@ -86,7 +85,6 @@ system-design-primer-standalone: A copy of the primer frozen at one commit
 the-algorithms: One algorithm per file in about 60 languages
 ## ui-patterns
 component-gallery: Interface components compared across 91 design systems
-dashboard-design-patterns: Research-backed dashboard design patterns with downloadable cheatsheets
 mobbin: Searchable library of real app screens and flows
 page-flows: Recorded user flows from iOS, Android and web products
 refero: Screen and flow library for web and iOS products, with an MCP server

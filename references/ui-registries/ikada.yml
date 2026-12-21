@@ -11,4 +11,4 @@ take: >-
   OKLCH tokens and 11 dashboard blocks such as a metric row, a log tail and a settings page, each
   added by URL with the shadcn CLI. It is version 0.3.0 and the page mentions no density setting, so
   borrow patterns more than the package.
-applies_to: []
+applies_to: [console]
