@@ -1,0 +1,10 @@
+id: sazed-worker
+title: Sazed worker
+kind: service
+summary: Runs Sazed's research, review and code-change jobs on an isolated homelab container with agent CLIs, standard library only, while Sazed owns the queue and approvals.
+repo: https://github.com/tharpep/sazed-worker
+docs: README.md
+lifecycle: active
+checked: 2026-12-21
+used_by: [sazed]
+tags: [worker, jobs, agents, homelab, python]

@@ -1,0 +1,10 @@
+id: kelsier
+title: Kelsier
+kind: tool
+summary: Parked terminal workspace for running several coding agents at once, where tmux does the multiplexing and the kel command tracks which agent is where and what it is doing.
+repo: https://github.com/tharpep/kelsier
+docs: README.md
+lifecycle: dormant
+checked: 2026-12-21
+used_by: []
+tags: [terminal, tmux, agents, go, cli]

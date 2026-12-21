@@ -1,0 +1,10 @@
+id: sazed
+title: Sazed
+kind: service
+summary: My personal AI agent, running a chat loop with tools, memory, sessions, a work board, plans and job queue, reaching every outside service through my gateway.
+repo: https://github.com/tharpep/sazed
+docs: README.md
+lifecycle: active
+checked: 2026-12-21
+used_by: [sazed-frontend, sazed-mcp, sazed-worker]
+tags: [agent, fastapi, memory, board, homelab]

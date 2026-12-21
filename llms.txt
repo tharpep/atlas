@@ -1,9 +1,16 @@
 # Atlas
 > My own tools, other people's work worth borrowing from, and what I learned. Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml.
 ## catalog
+api-gateway: My single front for Google APIs, GitHub, search, finance, notifications, my vault and knowledge base, plus the MCP endpoint that coding agents connect to
 app-starter: Copier template for a Vite, React 19 and Tailwind 4 app on the Pryce UI kit, with a typed API client and opt-in phone shell, Tauri, widgets, charts and graph
 atlas: Maps my own tools, outside references and learnings, with a generated index agents read first
+automations: My scheduled, triggered and manual Python scripts with a runner and management API; every script reaches outside services through my API gateway
+knowledge-base: My searchable notes store, which ingests uploads, pasted text and URLs, embeds them into Postgres with pgvector, and answers with hybrid dense and full-text search
 pryce-registry: My UI kit as a shadcn registry with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add
+sazed: My personal AI agent, running a chat loop with tools, memory, sessions, a work board, plans and job queue, reaching every outside service through my gateway
+sazed-frontend: My phone-first console for the Sazed agent, with chat, board, plans and homelab views, built in React 19 and Vite with a Tauri desktop shell
+sazed-mcp: Older MCP bridge that exposes Sazed to Claude Desktop as one ask_sazed tool; coding agents now use the gateway's MCP endpoint instead
+sazed-worker: Runs Sazed's research, review and code-change jobs on an isolated homelab container with agent CLIs, standard library only, while Sazed owns the queue and approvals
 service-starter: Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back
 ## agents
 agent-workflow-memory: AWM induces reusable routines from past runs and supplies them to guide later ones

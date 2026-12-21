@@ -1,0 +1,10 @@
+id: automations
+title: Automations
+kind: tool
+summary: My scheduled, triggered and manual Python scripts with a runner and management API; every script reaches outside services through my API gateway.
+repo: https://github.com/tharpep/automations
+docs: README.md
+lifecycle: active
+checked: 2026-12-21
+used_by: []
+tags: [automation, scheduler, python, cron]

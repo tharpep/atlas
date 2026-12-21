@@ -1,0 +1,10 @@
+id: api-gateway
+title: API gateway
+kind: service
+summary: My single front for Google APIs, GitHub, search, finance, notifications, my vault and knowledge base, plus the MCP endpoint that coding agents connect to.
+repo: https://github.com/tharpep/api-gateway
+docs: README.md
+lifecycle: active
+checked: 2026-12-21
+used_by: [sazed, knowledge-base, automations]
+tags: [fastapi, gateway, mcp, google, proxy]
