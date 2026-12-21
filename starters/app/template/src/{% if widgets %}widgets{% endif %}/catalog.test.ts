@@ -2,14 +2,14 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createCatalog, defineWidget } from "./catalog";
 
-const isNumber = (data: unknown): boolean => typeof data === "number";
-const isString = (data: unknown): boolean => typeof data === "string";
+const isNumber = (data: unknown): data is number => typeof data === "number";
+const isString = (data: unknown): data is string => typeof data === "string";
 
-function numberWidget(render = (data: unknown) => `number:${String(data)}`) {
+function numberWidget(render: (n: number) => string = (n) => `number:${n}`) {
   return defineWidget({ type: "number", accepts: isNumber, render });
 }
 
-function stringWidget(render = (data: unknown) => `string:${String(data)}`) {
+function stringWidget(render: (s: string) => string = (s) => `string:${s}`) {
   return defineWidget({ type: "string", accepts: isString, render });
 }
 
@@ -21,7 +21,11 @@ describe("defineWidget", () => {
 
 describe("createCatalog", () => {
   it("lists the types in definition order", () => {
-    const flag = defineWidget({ type: "flag", accepts: () => true, render: () => "f" });
+    const flag = defineWidget({
+      type: "flag",
+      accepts: (_data: unknown): _data is true => true,
+      render: () => "f",
+    });
     const catalog = createCatalog([stringWidget(), numberWidget(), flag]);
     expect([...catalog.types]).toEqual(["string", "number", "flag"]);
   });
@@ -43,9 +47,12 @@ describe("resolve", () => {
   });
 
   it("passes the data to accepts and render", () => {
-    const accepts = vi.fn(() => true);
-    const render = vi.fn(() => "out");
-    const catalog = createCatalog([defineWidget({ type: "t", accepts, render })]);
+    type Data = { a: number };
+    const accepts = vi.fn((_data: unknown) => true);
+    const render = vi.fn((_data: Data) => "out");
+    const catalog = createCatalog([
+      defineWidget({ type: "t", accepts: (data: unknown): data is Data => accepts(data), render }),
+    ]);
     const data = { a: 1 };
     expect(catalog.resolve("t", data)).toBe("out");
     expect(accepts).toHaveBeenCalledWith(data);
@@ -58,14 +65,14 @@ describe("resolve", () => {
   });
 
   it("returns null for an unknown type without calling any render", () => {
-    const render = vi.fn(() => "x");
+    const render = vi.fn((_n: number) => "x");
     const catalog = createCatalog([numberWidget(render)]);
     expect(catalog.resolve("missing", 1)).toBeNull();
     expect(render).not.toHaveBeenCalled();
   });
 
   it("returns null when accepts is false, without calling render", () => {
-    const render = vi.fn(() => "x");
+    const render = vi.fn((_n: number) => "x");
     const catalog = createCatalog([numberWidget(render)]);
     expect(catalog.resolve("number", "not a number")).toBeNull();
     expect(render).not.toHaveBeenCalled();
