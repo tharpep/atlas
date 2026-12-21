@@ -58,16 +58,23 @@ export default defineConfig({
 });
 CONFIG
 printf '@import "tailwindcss";\n' > src/index.css
-node -e '
+set_paths() {
+  node -e '
 const fs = require("fs");
 for (const file of ["tsconfig.json", "tsconfig.app.json"]) {
   const json = JSON.parse(fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""));
-  json.compilerOptions = { ...json.compilerOptions, paths: { "@/*": ["./src/*"] } };
+  const { baseUrl, ...rest } = json.compilerOptions ?? {};
+  json.compilerOptions = { ...rest, paths: { "@/*": ["./src/*"] } };
   fs.writeFileSync(file, JSON.stringify(json, null, 2));
 }
 '
+}
+set_paths
 
 pnpm dlx shadcn@latest init --template vite --base base --defaults --yes
+
+# TypeScript 7 removed baseUrl, and shadcn init still writes it.
+set_paths
 
 if [ -z "${REGISTRY_REF:-}" ]; then
   urls=$(cd "$work/r" && for f in *.json; do [ "$f" = registry.json ] || echo "http://127.0.0.1:$port/$f"; done)
