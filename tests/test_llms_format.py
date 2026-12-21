@@ -405,3 +405,29 @@ class TestIndexJson:
         empty_repo.index()
         text = (empty_repo.root / "index.json").read_text(encoding="utf-8")
         assert json.loads(text) == {"entries": []}
+
+
+class TestReservedTopicNames:
+    @pytest.mark.parametrize("name", ["catalog", "learnings"])
+    def test_a_first_topic_that_is_a_heading_name_is_rejected(
+        self, valid_repo: Repo, name: str
+    ) -> None:
+        bad = valid_repo.reference("clash", topics=[name, "agents"])
+        code, output = valid_repo.check()
+        assert code == 1
+        assert f"references/{name}/{bad.name}: topics.0: " in output.replace("\\", "/")
+
+    @pytest.mark.parametrize("name", ["catalog", "learnings"])
+    def test_a_secondary_topic_that_is_a_heading_name_is_rejected(
+        self, valid_repo: Repo, name: str
+    ) -> None:
+        bad = valid_repo.reference("clash", topics=["agents", name])
+        code, output = valid_repo.check()
+        assert code == 1
+        assert f"references/agents/{bad.name}: topics.1: " in output.replace("\\", "/")
+
+    def test_a_topic_that_only_contains_a_heading_name_passes(self, valid_repo: Repo) -> None:
+        valid_repo.reference("fine", topics=["catalogs", "learnings-notes", "my-catalog"])
+        valid_repo.index()
+        code, output = valid_repo.check()
+        assert code == 0, output
