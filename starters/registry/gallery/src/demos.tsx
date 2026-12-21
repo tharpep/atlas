@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/system/empty-state";
 import { Facts } from "@/components/system/facts";
 import { Fold } from "@/components/system/fold";
 import { ListMore, ListRow, ListSection, SectionHead } from "@/components/system/list";
+import { ErrorBoundary } from "@/components/system/error-boundary";
 import { Note } from "@/components/system/note";
 import { Page, PageBody } from "@/components/system/page";
 import { Segmented } from "@/components/system/segmented";
@@ -36,18 +37,25 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ColorPicker } from "@/components/ui/color-picker";
+import { ConfirmProvider, useConfirm } from "@/components/ui/confirm-dialog";
+import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { toast, Toaster } from "@/components/ui/toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { PHONE_QUERY, useIsMobile } from "@/hooks/use-is-mobile";
 import { useVisiblePoll } from "@/hooks/use-visible-poll";
+import { hexToHsl, hslToHex, isHex, normalizeHex } from "@/lib/color";
+import { filterRows, sortRows } from "@/lib/data-table";
 import { cn } from "@/lib/utils";
 
 const BUTTON_VARIANTS = ["default", "outline", "ghost", "secondary", "destructive", "link"] as const;
@@ -85,6 +93,38 @@ const JOBS = [
   { name: "Nightly backup", owner: "Grace", cost: "$0.31", took: "2m 4s" },
   { name: "Inbox triage", owner: "Linus", cost: "$0.01", took: "6s" },
 ];
+interface Run {
+  id: string;
+  job: string;
+  owner: string;
+  runs: number;
+  cost: number;
+  lastRun: Date | null;
+}
+const RUNS: Run[] = [
+  { id: "1", job: "Weekly report", owner: "Ada", runs: 52, cost: 0.04, lastRun: new Date("2026-12-14T07:00:00Z") },
+  { id: "2", job: "Nightly backup", owner: "Grace", runs: 365, cost: 0.31, lastRun: new Date("2026-12-19T03:30:00Z") },
+  { id: "3", job: "Inbox triage", owner: "Linus", runs: 1204, cost: 0.01, lastRun: new Date("2026-12-20T06:10:00Z") },
+  { id: "4", job: "Invoice export", owner: "Margaret", runs: 12, cost: 1.2, lastRun: new Date("2026-12-01T09:00:00Z") },
+  { id: "5", job: "Job 10 cleanup", owner: "Ada", runs: 30, cost: 0.09, lastRun: new Date("2026-12-18T22:00:00Z") },
+  { id: "6", job: "Job 2 cleanup", owner: "Grace", runs: 30, cost: 0.08, lastRun: null },
+  { id: "7", job: "Price check", owner: "Linus", runs: 720, cost: 0.02, lastRun: new Date("2026-12-20T05:00:00Z") },
+  { id: "8", job: "Calendar sync", owner: "Margaret", runs: 2160, cost: 0.0, lastRun: new Date("2026-12-20T07:00:00Z") },
+];
+const RUN_COLUMNS: DataTableColumn<Run>[] = [
+  { key: "job", header: "Job", sortable: true },
+  { key: "owner", header: "Owner", sortable: true },
+  { key: "runs", header: "Runs", sortable: true, align: "end" },
+  { key: "cost", header: "Cost", sortable: true, align: "end", cell: (row) => <span className="font-mono">${row.cost.toFixed(2)}</span> },
+  {
+    key: "lastRun",
+    header: "Last run",
+    sortable: true,
+    cell: (row) => (row.lastRun ? row.lastRun.toISOString().slice(0, 10) : <span className="text-muted-foreground">never</span>),
+  },
+];
+const NOTES = ["Plan the week", "Renew the domain", "Call the dentist"];
+const COLOR_SWATCHES = ["#2563eb", "#16a34a", "#d97706", "#dc2626", "#9333ea", "#0f172a"];
 const SPEND = [
   { day: "Mon", cost: 0.42 },
   { day: "Tue", cost: 0.61 },
@@ -266,6 +306,219 @@ function ThemeDemo() {
   );
 }
 
+function ToastDemo() {
+  const [notes, setNotes] = useState(NOTES);
+  function remove(note: string) {
+    const index = notes.indexOf(note);
+    setNotes(notes.filter((n) => n !== note));
+    toast({
+      title: "Note deleted",
+      description: note,
+      action: {
+        label: "Undo",
+        onClick: () =>
+          setNotes((current) => {
+            const next = current.filter((n) => n !== note);
+            next.splice(index, 0, note);
+            return next;
+          }),
+      },
+    });
+  }
+  return (
+    <div className="flex max-w-md flex-col gap-3">
+      <Toaster />
+      <ListSection>
+        {notes.map((note) => (
+          <ListRow
+            key={note}
+            flush
+            title={note}
+            action={
+              <Button variant="ghost" size="xs" onClick={() => remove(note)}>
+                Delete
+              </Button>
+            }
+          />
+        ))}
+        {notes.length === 0 && <p className="px-1 py-2 text-meta text-muted-foreground">All deleted. Undo from the toast.</p>}
+      </ListSection>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" size="sm" onClick={() => toast({ title: "Saved", tone: "ok" })}>
+          Saved
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => toast({ title: "Sync failed", description: "The service did not answer.", tone: "err" })}
+        >
+          Failed
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function ConfirmDemo() {
+  return (
+    <ConfirmProvider>
+      <ConfirmButtons />
+    </ConfirmProvider>
+  );
+}
+
+function ConfirmButtons() {
+  const confirm = useConfirm();
+  const [answer, setAnswer] = useState<boolean | null>(null);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="destructive"
+          onClick={async () =>
+            setAnswer(
+              await confirm({
+                title: "Delete this entry?",
+                description: "It leaves the journal and cannot be brought back.",
+                confirmLabel: "Delete",
+                destructive: true,
+              })
+            )
+          }
+        >
+          Delete entry
+        </Button>
+        <Button
+          variant="outline"
+          onClick={async () => setAnswer(await confirm({ title: "Publish the weekly report?", confirmLabel: "Publish" }))}
+        >
+          Publish
+        </Button>
+      </div>
+      <p className="text-meta text-ink-2">
+        confirm() resolved <span className="font-mono text-ink">{answer === null ? "nothing yet" : String(answer)}</span>
+      </p>
+    </div>
+  );
+}
+
+function Bomb() {
+  const [broken, setBroken] = useState(false);
+  if (broken) throw new Error("This panel broke");
+  return (
+    <div className="flex items-center gap-3 rounded-lg border border-line px-4 py-6">
+      <Button variant="outline" onClick={() => setBroken(true)}>
+        Break this panel
+      </Button>
+      <span className="text-meta text-ink-2">It throws on click.</span>
+    </div>
+  );
+}
+
+function ErrorBoundaryDemo() {
+  const [caught, setCaught] = useState(0);
+  return (
+    <div className="flex max-w-md flex-col gap-2">
+      <ErrorBoundary onError={() => setCaught((n) => n + 1)}>
+        <Bomb />
+      </ErrorBoundary>
+      <p className="text-caption text-muted-foreground">onError has run {caught} times.</p>
+    </div>
+  );
+}
+
+function DataTableDemo() {
+  return (
+    <DataTable
+      rows={RUNS}
+      columns={RUN_COLUMNS}
+      rowKey={(row) => row.id}
+      filterKeys={["job", "owner"]}
+      empty="No job matches that filter."
+    />
+  );
+}
+
+function SliderDemo() {
+  const [volume, setVolume] = useState(40);
+  const [range, setRange] = useState<readonly number[]>([20, 65]);
+  return (
+    <div className="flex max-w-sm flex-col gap-5">
+      <div className="flex flex-col gap-1">
+        <p className="flex justify-between text-meta text-ink-2">
+          <span>Volume</span>
+          <span className="font-mono text-caption text-muted-foreground">{volume}</span>
+        </p>
+        <Slider value={volume} onValueChange={setVolume} getAriaLabel={() => "Volume"} />
+      </div>
+      <div className="flex flex-col gap-1">
+        <p className="flex justify-between text-meta text-ink-2">
+          <span>Budget range</span>
+          <span className="font-mono text-caption text-muted-foreground">
+            {range[0]} to {range[1]}
+          </span>
+        </p>
+        <Slider value={range} onValueChange={setRange} getAriaLabel={(i) => (i === 0 ? "Minimum" : "Maximum")} />
+      </div>
+      <Slider defaultValue={30} disabled getAriaLabel={() => "Disabled"} />
+    </div>
+  );
+}
+
+function ColorPickerDemo() {
+  const [color, setColor] = useState("#2563eb");
+  return (
+    <div className="flex flex-col gap-3">
+      <ColorPicker value={color} onChange={setColor} swatches={COLOR_SWATCHES} />
+      <p className="text-meta text-ink-2">
+        onChange last gave <span className="font-mono text-ink">{color}</span>
+      </p>
+    </div>
+  );
+}
+
+function ColorLibDemo() {
+  const hex = normalizeHex("#2AF") ?? "";
+  const hsl = hexToHsl(hex);
+  const lines = [
+    ["isHex(\"#2af\")", String(isHex("#2af"))],
+    ["normalizeHex(\"#2AF\")", hex],
+    ["hexToHsl(\"" + hex + "\")", `${hsl.h}, ${hsl.s}%, ${hsl.l}%`],
+    ["hslToHex(...)", hslToHex(hsl)],
+  ];
+  return (
+    <div className="flex flex-col gap-1 text-meta text-ink-2">
+      {lines.map(([call, result]) => (
+        <p key={call} className="flex flex-wrap gap-x-2 font-mono">
+          <span>{call}</span>
+          <span className="text-ink">{result}</span>
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function DataTableLibDemo() {
+  const cheapest = sortRows(RUNS, "cost", "asc").slice(0, 3).map((r) => r.job);
+  const newest = sortRows(RUNS, "lastRun", "desc").slice(0, 3).map((r) => r.job);
+  const matches = filterRows(RUNS, " ADA ", ["owner"]).map((r) => r.job);
+  const lines = [
+    ['sortRows(runs, "cost", "asc")', cheapest.join(", ")],
+    ['sortRows(runs, "lastRun", "desc")', newest.join(", ")],
+    ['filterRows(runs, " ADA ", ["owner"])', matches.join(", ")],
+  ];
+  return (
+    <div className="flex flex-col gap-1.5 text-meta text-ink-2">
+      {lines.map(([call, result]) => (
+        <p key={call} className="flex flex-col gap-0.5">
+          <span className="font-mono">{call}</span>
+          <span className="text-ink">{result}</span>
+        </p>
+      ))}
+    </div>
+  );
+}
+
 function FieldDemo() {
   const id = useId();
   return (
@@ -378,6 +631,11 @@ export const demos: Record<string, () => ReactNode> = {
       </DialogContent>
     </Dialog>
   ),
+  "color-lib": () => <ColorLibDemo />,
+  "color-picker": () => <ColorPickerDemo />,
+  "confirm-dialog": () => <ConfirmDemo />,
+  "data-table": () => <DataTableDemo />,
+  "data-table-lib": () => <DataTableLibDemo />,
   "dropdown-menu": () => (
     <DropdownMenu>
       <DropdownMenuTrigger className={buttonVariants({ variant: "outline" })}>
@@ -432,6 +690,7 @@ export const demos: Record<string, () => ReactNode> = {
       </SheetContent>
     </Sheet>
   ),
+  slider: () => <SliderDemo />,
   switch: () => (
     <div className="flex items-center gap-3">
       <Switch defaultChecked aria-label="On" />
@@ -470,6 +729,7 @@ export const demos: Record<string, () => ReactNode> = {
       <TooltipContent>Notifications</TooltipContent>
     </Tooltip>
   ),
+  toast: () => <ToastDemo />,
   tone: () => (
     <div className="flex flex-col gap-1.5 text-meta">
       {TONES.map((tone) => (
@@ -493,6 +753,7 @@ export const demos: Record<string, () => ReactNode> = {
       Jobs you create show up here with their schedule and last run.
     </EmptyState>
   ),
+  "error-boundary": () => <ErrorBoundaryDemo />,
   facts: () => (
     <div className="max-w-sm">
       <Facts

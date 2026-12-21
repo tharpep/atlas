@@ -1,7 +1,7 @@
 id: pryce-registry
 title: Pryce registry
 kind: library
-summary: My UI kit as a shadcn registry with design tokens, 18 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add.
+summary: My UI kit as a shadcn registry with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add.
 repo: https://github.com/tharpep/atlas
 docs: starters/README.md
 lifecycle: active

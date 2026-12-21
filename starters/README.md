@@ -12,8 +12,9 @@ under `starters/registry/src/` in the layout they land in.
 |---|---|
 | `pryce-base` | OKLCH tokens in light and dark, the five UI type sizes, fonts, `phone` and `desk` variants, z-index scale, `--tap-min`, reduced motion |
 | `utils` | `cn` with the type scale taught to tailwind-merge |
-| 18 UI primitives | `badge`, `button`, `card`, `chart`, `checkbox`, `collapsible`, `dialog`, `dropdown-menu`, `field`, `input`, `label`, `select`, `separator`, `sheet`, `switch`, `table`, `textarea`, `tooltip` |
-| System patterns | `chip`, `empty-state`, `facts`, `fold`, `list`, `note`, `page`, `segmented`, `status-pill`, and `tone` for the state colours |
+| 23 UI primitives | `badge`, `button`, `card`, `chart`, `checkbox`, `collapsible`, `color-picker`, `confirm-dialog`, `data-table`, `dialog`, `dropdown-menu`, `field`, `input`, `label`, `select`, `separator`, `sheet`, `slider`, `switch`, `table`, `textarea`, `toast`, `tooltip` |
+| Pure libs | `color-lib` (hex and HSL helpers, behind `color-picker`) and `data-table-lib` (stable sort and filter, behind `data-table`) |
+| System patterns | `chip`, `empty-state`, `error-boundary`, `facts`, `fold`, `list`, `note`, `page`, `segmented`, `status-pill`, and `tone` for the state colours |
 | Hooks | `use-visible-poll`, `use-is-mobile` |
 | `theme` | `ThemeProvider` and `ThemeToggle`, stored under the `theme` key |
 
