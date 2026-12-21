@@ -29,10 +29,10 @@ async def list_items(
     cursor: str | None = Query(default=None, description="Opaque cursor from a previous page."),
 ) -> dict:
     """Return one page of items, newest first."""
+    after = decode_cursor(cursor) if cursor else None
     pool = get_pool()
-    if cursor:
-        created_at, item_id = decode_cursor(cursor)
-        records = await pool.fetch(NEXT_PAGE_SQL, created_at, item_id, limit + 1)
+    if after:
+        records = await pool.fetch(NEXT_PAGE_SQL, *after, limit + 1)
     else:
         records = await pool.fetch(FIRST_PAGE_SQL, limit + 1)
     return paginate(records, limit)
