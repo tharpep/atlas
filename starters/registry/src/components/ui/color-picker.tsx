@@ -69,7 +69,7 @@ function ColorPicker({ value, onChange, swatches, className }: ColorPickerProps)
 
   function commitHex() {
     const valid = normalizeHex(draft)
-    if (valid) onChange(valid)
+    if (valid && valid !== hex) onChange(valid)
     setDraft(valid ?? hex)
   }
 

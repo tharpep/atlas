@@ -197,7 +197,7 @@
       "name": "data-table-lib",
       "type": "registry:lib",
       "title": "Data table lib",
-      "description": "Pure row helpers: sortRows is a stable sort that puts empty values last, and filterRows is a case-insensitive substring match.",
+      "description": "Pure row helpers: sortRows is a stable sort that puts null, undefined, NaN and invalid dates last, and filterRows is a case- and accent-insensitive substring match that reads dates as their ISO day and skips other objects.",
       "files": [
         {
           "path": "src/lib/data-table.ts",
