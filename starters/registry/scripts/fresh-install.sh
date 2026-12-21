@@ -9,6 +9,7 @@ work=$(cd "$work" && pwd)
 
 (cd "$root" && pnpm dlx shadcn@latest build ./registry.json -o "$work/r")
 
+if [ -z "${REGISTRY_REF:-}" ]; then
 node - "$work/r" "$port" <<'NODE'
 const fs = require("fs");
 const path = require("path");
@@ -37,6 +38,7 @@ http.createServer((req, res) => {
 ' "$work/r" "$port" &
 server=$!
 trap 'kill $server 2>/dev/null || true' EXIT
+fi
 
 cd "$work"
 pnpm create vite@latest app --template react-ts --no-interactive
@@ -67,16 +69,20 @@ for (const file of ["tsconfig.json", "tsconfig.app.json"]) {
 
 pnpm dlx shadcn@latest init --template vite --base base --defaults --yes
 
-urls=$(cd "$work/r" && for f in *.json; do [ "$f" = registry.json ] || echo "http://127.0.0.1:$port/$f"; done)
+if [ -z "${REGISTRY_REF:-}" ]; then
+  urls=$(cd "$work/r" && for f in *.json; do [ "$f" = registry.json ] || echo "http://127.0.0.1:$port/$f"; done)
+else
+  urls=$(for item in ${REGISTRY_ITEMS:?set REGISTRY_ITEMS with REGISTRY_REF}; do echo "tharpep/atlas/$item#$REGISTRY_REF"; done)
+fi
 pnpm dlx shadcn@latest add $urls --yes --overwrite
 
-node - "$work/r" <<'NODE'
+node - "$work/r" "${REGISTRY_REF:-}" <<'NODE'
 const fs = require("fs");
 const path = require("path");
-const dir = process.argv[2];
+const [dir, ref] = process.argv.slice(2);
 const missing = [];
 const modules = [];
-for (const name of fs.readdirSync(dir)) {
+for (const name of ref ? [] : fs.readdirSync(dir)) {
   if (name === "registry.json") continue;
   const item = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
   for (const file of item.files ?? []) {
@@ -87,6 +93,15 @@ for (const name of fs.readdirSync(dir)) {
     if (!fs.existsSync(rel)) missing.push(`${item.name}: ${rel}`);
     else modules.push(rel.replace(/^src\//, "@/").replace(/\.tsx?$/, ""));
   }
+}
+if (ref) {
+  const walk = (d) =>
+    fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.tsx?$/.test(e.name)) modules.push(p.replace(/\\/g, "/").replace(/^src\//, "@/").replace(/\.tsx?$/, ""));
+    });
+  for (const d of ["src/components", "src/hooks", "src/lib"]) walk(d);
 }
 if (missing.length) {
   console.error("items that did not install:\n" + missing.join("\n"));
