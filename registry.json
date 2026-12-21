@@ -1,0 +1,8 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "pryce",
+  "homepage": "https://github.com/tharpep/atlas",
+  "include": [
+    "starters/registry/registry.json"
+  ]
+}

@@ -1,0 +1,739 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "pryce-base",
+      "type": "registry:style",
+      "title": "Pryce base",
+      "description": "Pryce design tokens: warm OKLCH palette in light and dark, five UI type sizes, fonts, phone and desk variants, z-index scale and tap size.",
+      "dependencies": [
+        "tw-animate-css",
+        "@fontsource-variable/fraunces",
+        "@fontsource-variable/geist",
+        "@fontsource-variable/geist-mono"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-display": "\"Fraunces Variable\", Georgia, \"Times New Roman\", serif",
+          "font-sans": "\"Geist Variable\", -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-mono": "\"Geist Mono Variable\", ui-monospace, \"SF Mono\", monospace",
+          "color-bg": "var(--bg)",
+          "color-surface": "var(--surface)",
+          "color-raised": "var(--raised)",
+          "color-line": "var(--line)",
+          "color-ink": "var(--ink)",
+          "color-ink-2": "var(--ink-2)",
+          "color-ok": "var(--ok)",
+          "color-warn": "var(--warn)",
+          "color-err": "var(--err)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "text-caption": "0.75rem",
+          "text-caption--line-height": "1rem",
+          "text-meta": "0.8125rem",
+          "text-meta--line-height": "1.125rem",
+          "text-body": "0.875rem",
+          "text-body--line-height": "1.25rem",
+          "text-title": "0.9375rem",
+          "text-title--line-height": "1.375rem",
+          "text-heading": "1.375rem",
+          "text-heading--line-height": "1.75rem",
+          "shadow-floating": "0 8px 24px oklch(0 0 0 / 0.16)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/fraunces\"": {},
+        "@import \"@fontsource-variable/geist\"": {},
+        "@import \"@fontsource-variable/geist-mono\"": {},
+        "@custom-variant phone": {
+          "@media (max-width: 639px), (max-height: 500px) and (pointer: coarse) and (orientation: landscape)": {
+            "@slot": {}
+          }
+        },
+        "@custom-variant desk": {
+          "@media (min-width: 640px)": {
+            "@media not all and (max-height: 500px) and (pointer: coarse) and (orientation: landscape)": {
+              "@slot": {}
+            }
+          }
+        },
+        ":root": {
+          "--bg": "oklch(0.972 0.007 85)",
+          "--surface": "oklch(0.988 0.004 85)",
+          "--raised": "oklch(0.950 0.008 85)",
+          "--line": "oklch(0.895 0.010 85)",
+          "--ink": "oklch(0.235 0.012 70)",
+          "--ink-2": "oklch(0.440 0.014 70)",
+          "--muted": "oklch(0.520 0.014 70)",
+          "--primary": "oklch(0.520 0.150 258)",
+          "--ok": "oklch(0.560 0.140 155)",
+          "--warn": "oklch(0.620 0.140 70)",
+          "--err": "oklch(0.550 0.190 27)",
+          "--shell": "oklch(0.935 0.008 85)",
+          "--background": "var(--bg)",
+          "--foreground": "var(--ink)",
+          "--card": "var(--surface)",
+          "--card-foreground": "var(--ink)",
+          "--popover": "var(--surface)",
+          "--popover-foreground": "var(--ink)",
+          "--primary-foreground": "oklch(1 0 0)",
+          "--secondary": "var(--surface)",
+          "--secondary-foreground": "var(--ink)",
+          "--muted-foreground": "var(--muted)",
+          "--accent": "var(--surface)",
+          "--accent-foreground": "var(--ink)",
+          "--destructive": "var(--err)",
+          "--destructive-foreground": "oklch(1 0 0)",
+          "--border": "var(--line)",
+          "--input": "var(--line)",
+          "--ring": "var(--primary)",
+          "--sidebar": "var(--shell)",
+          "--sidebar-foreground": "var(--ink)",
+          "--sidebar-primary": "var(--primary)",
+          "--sidebar-primary-foreground": "oklch(1 0 0)",
+          "--sidebar-accent": "var(--surface)",
+          "--sidebar-accent-foreground": "var(--ink)",
+          "--sidebar-border": "var(--line)",
+          "--sidebar-ring": "var(--primary)",
+          "--radius": "0.625rem",
+          "--tap-min": "44px",
+          "--z-bar": "25",
+          "--z-panel": "30",
+          "--z-reader": "45",
+          "--z-sheet": "50",
+          "--z-palette": "60",
+          "--z-toast": "70"
+        },
+        ".dark": {
+          "--bg": "oklch(0.185 0.007 70)",
+          "--surface": "oklch(0.225 0.008 70)",
+          "--raised": "oklch(0.265 0.009 70)",
+          "--line": "oklch(0.310 0.010 70)",
+          "--ink": "oklch(0.945 0.006 85)",
+          "--ink-2": "oklch(0.760 0.010 80)",
+          "--muted": "oklch(0.640 0.010 75)",
+          "--primary": "oklch(0.720 0.120 255)",
+          "--ok": "oklch(0.740 0.140 155)",
+          "--warn": "oklch(0.800 0.130 80)",
+          "--err": "oklch(0.700 0.170 25)",
+          "--shell": "oklch(0.150 0.006 70)",
+          "--background": "var(--bg)",
+          "--foreground": "var(--ink)",
+          "--card": "var(--surface)",
+          "--card-foreground": "var(--ink)",
+          "--popover": "var(--surface)",
+          "--popover-foreground": "var(--ink)",
+          "--primary-foreground": "var(--bg)",
+          "--secondary": "var(--surface)",
+          "--secondary-foreground": "var(--ink)",
+          "--muted-foreground": "var(--muted)",
+          "--accent": "var(--surface)",
+          "--accent-foreground": "var(--ink)",
+          "--destructive": "var(--err)",
+          "--destructive-foreground": "var(--bg)",
+          "--border": "var(--line)",
+          "--input": "var(--line)",
+          "--ring": "var(--primary)",
+          "--sidebar": "var(--shell)",
+          "--sidebar-foreground": "var(--ink)",
+          "--sidebar-primary": "var(--primary)",
+          "--sidebar-primary-foreground": "var(--bg)",
+          "--sidebar-accent": "var(--surface)",
+          "--sidebar-accent-foreground": "var(--ink)",
+          "--sidebar-border": "var(--line)",
+          "--sidebar-ring": "var(--primary)"
+        },
+        "@layer base": {
+          ":focus-visible": {
+            "outline": "2px solid var(--color-primary)",
+            "outline-offset": "2px",
+            "border-radius": "6px"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*, *::before, *::after": {
+            "animation-duration": "0.01ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.01ms !important",
+            "scroll-behavior": "auto !important"
+          }
+        }
+      }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn() with the Pryce type scale taught to tailwind-merge, so text-meta survives a following color class.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small status or tag label with default, secondary, destructive, outline, ghost, tag and link variants.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button with six variants and sizes down to a 44px tap target on phones.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card with header, title, description, action, content and footer.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts container, tooltip and legend themed through a chart config.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox on Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Collapsible trigger and content on Base UI.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal dialog with header, footer, title and description.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Dropdown menu with items, checkbox and radio items, groups and submenus.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Form field layout: label, description, error, group, set and legend.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/label",
+        "tharpep/atlas/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input on Base UI.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Form label.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Select with trigger, content, items, groups and scroll buttons.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Horizontal or vertical separator.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Side or bottom sheet built on the dialog primitive.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Switch in default and small sizes.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table with header, body, footer, row, head, cell and caption.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text input.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Tooltip with provider, trigger and content.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tone",
+      "type": "registry:component",
+      "title": "Tone",
+      "description": "The Tone type and the toneText and toneDot class maps: the one place state colours are named.",
+      "files": [
+        {
+          "path": "src/components/system/tone.ts",
+          "type": "registry:component",
+          "target": "@components/system/tone.ts"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:component",
+      "title": "Chip",
+      "description": "A short tappable fact above a list, with a 44px tap area on phones.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/chip.tsx",
+          "type": "registry:component",
+          "target": "@components/system/chip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "What a list says when it has nothing: what would appear and how to get some.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/empty-state.tsx",
+          "type": "registry:component",
+          "target": "@components/system/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "facts",
+      "type": "registry:component",
+      "title": "Facts",
+      "description": "Label and value pairs, one line each.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/facts.tsx",
+          "type": "registry:component",
+          "target": "@components/system/facts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fold",
+      "type": "registry:component",
+      "title": "Fold",
+      "description": "A secondary section that folds down to its title and a count or total.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/collapsible"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/fold.tsx",
+          "type": "registry:component",
+          "target": "@components/system/fold.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:component",
+      "title": "List",
+      "description": "Titled list section with rows, a section head and a more row.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/list.tsx",
+          "type": "registry:component",
+          "target": "@components/system/list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "note",
+      "type": "registry:component",
+      "title": "Note",
+      "description": "A short bordered note: something is stale, missing or failed.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/note.tsx",
+          "type": "registry:component",
+          "target": "@components/system/note.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page",
+      "type": "registry:component",
+      "title": "Page",
+      "description": "Full-height page frame with a scrolling, width-limited body.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/page.tsx",
+          "type": "registry:component",
+          "target": "@components/system/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:component",
+      "title": "Segmented",
+      "description": "The one control for switching between views or filters of the same content.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/segmented.tsx",
+          "type": "registry:component",
+          "target": "@components/system/segmented.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:component",
+      "title": "Status Pill",
+      "description": "Small pill with a tone dot for state.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/tone"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/status-pill.tsx",
+          "type": "registry:component",
+          "target": "@components/system/status-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-visible-poll",
+      "type": "registry:hook",
+      "title": "Use visible poll",
+      "description": "Runs a loader now, on an interval while the page is visible, and when it becomes visible again.",
+      "files": [
+        {
+          "path": "src/hooks/use-visible-poll.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-is-mobile",
+      "type": "registry:hook",
+      "title": "Use is mobile",
+      "description": "True on a phone: narrow, or a touch screen turned landscape. PHONE_QUERY matches the phone and desk variants in pryce-base.",
+      "files": [
+        {
+          "path": "src/hooks/use-is-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:component",
+      "title": "Theme",
+      "description": "ThemeProvider and ThemeToggle: light, dark or system, stored under the theme key and applied as the dark class on html.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/theme/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "@components/theme/theme-provider.tsx"
+        },
+        {
+          "path": "src/components/theme/theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/theme/theme-toggle.tsx"
+        }
+      ]
+    }
+  ]
+}
