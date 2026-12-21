@@ -1,0 +1,10 @@
+id: sazed-frontend
+title: Sazed frontend
+kind: app
+summary: My phone-first console for the Sazed agent, with chat, board, plans and homelab views, built in React 19 and Vite with a Tauri desktop shell.
+repo: https://github.com/tharpep/sazed-frontend
+docs: README.md
+lifecycle: active
+checked: 2026-12-21
+used_by: []
+tags: [react, vite, tauri, console, pwa]

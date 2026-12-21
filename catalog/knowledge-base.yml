@@ -1,0 +1,10 @@
+id: knowledge-base
+title: Knowledge base
+kind: service
+summary: My searchable notes store, which ingests uploads, pasted text and URLs, embeds them into Postgres with pgvector, and answers with hybrid dense and full-text search.
+repo: https://github.com/tharpep/knowledge-base
+docs: README.md
+lifecycle: active
+checked: 2026-12-21
+used_by: [sazed, api-gateway]
+tags: [rag, pgvector, search, fastapi, ingest]

@@ -1,0 +1,10 @@
+id: sazed-mcp
+title: Sazed MCP
+kind: tool
+summary: Older MCP bridge that exposes Sazed to Claude Desktop as one ask_sazed tool; coding agents now use the gateway's MCP endpoint instead.
+repo: https://github.com/tharpep/sazed-mcp
+docs: README.md
+lifecycle: active
+checked: 2026-12-21
+used_by: []
+tags: [mcp, claude-desktop, bridge, python]

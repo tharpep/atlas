@@ -1,0 +1,10 @@
+id: portfolio
+title: Portfolio
+kind: app
+summary: Parked personal portfolio site on Next.js 15, TypeScript and Tailwind, with a live music-listening feed and a project showcase.
+repo: https://github.com/tharpep/portfolio
+docs: README.md
+lifecycle: dormant
+checked: 2026-12-21
+used_by: []
+tags: [nextjs, portfolio, typescript, tailwind, vercel]
