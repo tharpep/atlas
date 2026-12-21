@@ -1,0 +1,136 @@
+name: App starter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "copier.yml"
+      - "starters/app/**"
+      - "starters/registry/**"
+      - "registry.json"
+      - ".github/workflows/app-starter.yml"
+  pull_request:
+    paths:
+      - "copier.yml"
+      - "starters/app/**"
+      - "starters/registry/**"
+      - "registry.json"
+      - ".github/workflows/app-starter.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: core
+            copier_data: ""
+            cargo: false
+          - name: pwa
+            copier_data: "-d pwa=true"
+            cargo: false
+          - name: tauri
+            copier_data: "-d tauri=true"
+            cargo: true
+          - name: widgets
+            copier_data: "-d widgets=true"
+            cargo: false
+          - name: charts
+            copier_data: "-d charts=true"
+            cargo: false
+          - name: graph
+            copier_data: "-d graph=true"
+            cargo: false
+          - name: all pieces
+            copier_data: >-
+              -d pwa=true
+              -d tauri=true
+              -d widgets=true
+              -d charts=true
+              -d graph=true
+            cargo: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install copier and pnpm
+        run: |
+          pip install "copier>=9,<10"
+          npm install --global pnpm@10
+
+      - name: Generate the app
+        env:
+          COPIER_DATA: ${{ matrix.copier_data }}
+        run: |
+          copier copy --defaults --vcs-ref HEAD --data starter=app $COPIER_DATA \
+            "$GITHUB_WORKSPACE" "$RUNNER_TEMP/app"
+
+      - name: Update the app with no template change
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          git init -q
+          git config user.email ci@example.com
+          git config user.name ci
+          git add -A
+          git commit -q -m "chore: generate"
+          copier update --defaults --vcs-ref HEAD
+          test -z "$(git status --porcelain)"
+
+      - name: Serve this branch's registry files
+        run: |
+          node starters/registry/scripts/serve-registry.mjs "$RUNNER_TEMP/registry" 8765 > "$RUNNER_TEMP/registry.log" 2>&1 &
+          for _ in $(seq 1 120); do
+            curl -fs http://127.0.0.1:8765/button.json > /dev/null && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/registry.log"
+          exit 1
+
+      - name: Install
+        working-directory: ${{ runner.temp }}/app
+        run: pnpm install
+
+      - name: Add the kit
+        working-directory: ${{ runner.temp }}/app
+        env:
+          ATLAS_REGISTRY: http://127.0.0.1:8765
+        run: pnpm kit
+
+      - name: Lint
+        working-directory: ${{ runner.temp }}/app
+        run: pnpm lint
+
+      - name: Test
+        working-directory: ${{ runner.temp }}/app
+        run: pnpm test
+
+      - name: Build
+        working-directory: ${{ runner.temp }}/app
+        run: pnpm build
+
+      - name: Install the Tauri system libraries
+        if: matrix.cargo
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libssl-dev
+
+      - name: Cargo check
+        if: matrix.cargo
+        working-directory: ${{ runner.temp }}/app/src-tauri
+        run: cargo check
