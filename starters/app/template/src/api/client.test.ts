@@ -221,6 +221,18 @@ describe("API key scope", () => {
     expect(await keyHeaderFor("https://api.example.com.evil.test/v1/x")).toBeNull();
   });
 
+  it("sends no key to a URL that climbs out of the base path with dot segments", async () => {
+    expect(await keyHeaderFor("https://api.example.com/v1/../admin")).toBeNull();
+  });
+
+  it("sends no key to a relative path that climbs out of the base path", async () => {
+    expect(await keyHeaderFor("../admin")).toBeNull();
+  });
+
+  it("sends the key when dot segments stay inside the base path", async () => {
+    expect(await keyHeaderFor("https://api.example.com/v1/a/../b")).toBe("secret");
+  });
+
   it("sends no key to the same host over another scheme or port", async () => {
     expect(await keyHeaderFor("http://api.example.com/v1/x")).toBeNull();
     expect(await keyHeaderFor("https://api.example.com:8443/v1/x")).toBeNull();
