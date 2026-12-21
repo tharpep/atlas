@@ -1,0 +1,49 @@
+"""Example authenticated route: list rows from the items table."""
+
+{% if cursor_pagination %}
+from fastapi import APIRouter, Depends, Query
+
+from app.db import get_pool
+from app.dependencies import verify_api_key
+from app.pagination import decode_cursor, paginate
+{% else %}
+from fastapi import APIRouter, Depends
+
+from app.db import get_pool, row
+from app.dependencies import verify_api_key
+{% endif %}
+
+router = APIRouter(prefix="/items", tags=["items"], dependencies=[Depends(verify_api_key)])
+{% if cursor_pagination %}
+
+FIRST_PAGE_SQL = "SELECT * FROM items ORDER BY created_at DESC, id DESC LIMIT $1"
+NEXT_PAGE_SQL = (
+    "SELECT * FROM items WHERE (created_at, id) < ($1, $2) "
+    "ORDER BY created_at DESC, id DESC LIMIT $3"
+)
+
+
+@router.get("")
+async def list_items(
+    limit: int = Query(default=30, ge=1, le=200),
+    cursor: str | None = Query(default=None, description="Opaque cursor from a previous page."),
+) -> dict:
+    """Return one page of items, newest first."""
+    pool = get_pool()
+    if cursor:
+        created_at, item_id = decode_cursor(cursor)
+        records = await pool.fetch(NEXT_PAGE_SQL, created_at, item_id, limit + 1)
+    else:
+        records = await pool.fetch(FIRST_PAGE_SQL, limit + 1)
+    return paginate(records, limit)
+{% else %}
+
+
+@router.get("")
+async def list_items() -> list[dict]:
+    """Return the newest items."""
+    records = await get_pool().fetch(
+        "SELECT * FROM items ORDER BY created_at DESC, id DESC LIMIT 100"
+    )
+    return [row(r) for r in records]
+{% endif %}

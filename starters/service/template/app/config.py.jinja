@@ -1,0 +1,23 @@
+"""Application configuration via pydantic-settings."""
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Settings read from the environment and an optional .env file."""
+
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    debug: bool = False
+    allowed_origins: list[str] = ["http://localhost:3000"]
+    api_key: str = ""
+    database_url: str = ""
+    sentry_dsn: str = ""
+    sentry_traces_sample_rate: float = 0.1
+{% if service_client %}
+    upstream_url: str = ""
+    upstream_api_key: str = ""
+{% endif %}
+
+
+settings = Settings()

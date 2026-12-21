@@ -1,0 +1,26 @@
+"""One pooled httpx client per process, opened and closed by the app lifespan."""
+
+import httpx
+
+_client: httpx.AsyncClient | None = None
+
+
+async def startup() -> None:
+    """Open the shared client."""
+    global _client
+    _client = httpx.AsyncClient(timeout=30.0)
+
+
+async def shutdown() -> None:
+    """Close the shared client."""
+    global _client
+    if _client is not None:
+        await _client.aclose()
+        _client = None
+
+
+def get_client() -> httpx.AsyncClient:
+    """Return the shared client. Only valid while the app lifespan is active."""
+    if _client is None:
+        raise RuntimeError("HTTP client not initialized: the app lifespan startup() has not run")
+    return _client

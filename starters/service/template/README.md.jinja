@@ -1,0 +1,87 @@
+# [[ project_name ]]
+
+[[ package_description ]]
+
+FastAPI on Postgres (asyncpg), deployed to a homelab host by a self-hosted GitHub runner.
+
+## Run locally
+
+```sh
+poetry install
+poetry run uvicorn app.main:app --reload --port [[ port ]]
+```
+
+Every setting has a default. Without `DATABASE_URL` the service starts, skips migrations and
+reports `db: not_configured` on `[[ health_path ]]`.
+
+## Settings
+
+Read from the environment, or from `.env` in the working directory.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DEBUG` | `false` | Debug logging. |
+| `ALLOWED_ORIGINS` | `["http://localhost:3000"]` | CORS origins, as a JSON list. |
+| `API_KEY` | empty | Key every route except `[[ health_path ]]` requires, sent as `X-API-Key` or `Authorization: Bearer`. Empty turns auth off. |
+| `DATABASE_URL` | empty | `postgresql://` or `postgresql+asyncpg://` DSN. |
+| `SENTRY_DSN` | empty | Turns on Sentry when set. |
+| `SENTRY_TRACES_SAMPLE_RATE` | `0.1` | Sentry trace sampling. |
+{% if service_client %}
+| `UPSTREAM_URL` | empty | Base URL of the service `app/upstream.py` calls. |
+| `UPSTREAM_API_KEY` | empty | Key sent to it as `X-API-Key`. |
+{% endif %}
+
+## Layout
+
+| Path | Role |
+|---|---|
+| `app/main.py` | `create_app()`, the lifespan, logging, Sentry and CORS. |
+| `app/config.py` | Settings on pydantic-settings. |
+| `app/db.py` | The asyncpg pool, `normalise_dsn()` and `row()`, which makes a Record JSON-safe. |
+| `app/migrations/` | The runner and `NNN_name.sql` files. |
+| `app/dependencies.py` | `verify_api_key`, a constant-time key check. |
+| `app/http_client.py` | One pooled httpx client for outbound calls. |
+| `app/routers/health.py` | `[[ health_path ]]`, public, runs `SELECT 1`. |
+| `app/routers/items.py` | An authenticated example route over the `items` table. Replace it. |
+{% if rate_limiting %}
+| `app/rate_limit.py` | The slowapi `limiter`. Decorate a route with `@limiter.limit("60/minute")` and give it a `request: Request` parameter. |
+{% endif %}
+{% if cursor_pagination %}
+| `app/pagination.py` | `encode_cursor()`, `decode_cursor()` and `paginate()` for keyset pages. |
+{% endif %}
+{% if service_client %}
+| `app/upstream.py` | `call_upstream()`, which retries connection errors for 15 s so a restarting upstream does not fail the call. |
+{% endif %}
+
+## Migrations
+
+Add `app/migrations/NNN_name.sql` with the next three-digit number. Each file runs once, in a
+transaction, at startup, and applied versions are recorded in `[[ migration_table ]]`. A failed
+migration stops startup, so the previous release keeps serving. Concurrent starts wait on
+Postgres advisory lock `[[ migration_lock_key ]]`; give each service sharing a database its own key.
+
+## Deploy
+
+A push to `main` runs `.github/workflows/deploy-homelab.yml` on a runner labelled
+`[[ runner_label ]]`. It installs the main dependencies, restarts the `[[ unit_name ]]` systemd
+unit and waits up to 90 s for `http://127.0.0.1:[[ port ]][[ health_path ]]` to answer 200. If it
+doesn't, the job returns to the previous commit and fails.
+
+One-time host setup:
+
+1. Install a runner in the repository's checkout directory with the label `[[ runner_label ]]`.
+2. Install Poetry for the runner's user, and let it run `sudo systemctl restart [[ unit_name ]]`.
+3. Create `[[ unit_name ]].service` to run
+   `poetry run uvicorn app.main:app --host 127.0.0.1 --port [[ port ]]` from the checkout, with
+   the settings above in its environment.
+
+## Checks
+
+CI runs on Python 3.11: `compileall`, `ruff check`, `ruff format --check`, an import of the app
+with no configuration, and `pytest -q`.
+{% if test_database_fixture %}
+
+Tests marked `db` need Postgres. Set `TEST_DATABASE_URL`; CI starts a Postgres service and sets it.
+{% endif %}
+
+Commit `poetry.lock` after the first `poetry install`.

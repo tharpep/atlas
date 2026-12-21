@@ -1,0 +1,31 @@
+# CLAUDE.md
+
+[[ project_name ]]: [[ package_description ]] FastAPI on Postgres (asyncpg), poetry, Python 3.11.
+`README.md` has the layout, settings and deploy.
+
+## Commands
+
+- `poetry run pytest -q`
+- `poetry run ruff check .` and `poetry run ruff format .`
+- `poetry run uvicorn app.main:app --reload --port [[ port ]]`
+
+## Rules
+
+- Compare keys with `hmac.compare_digest`, as `verify_api_key` does. Never `==` or `!=`.
+- Schema changes are new `app/migrations/NNN_name.sql` files. Never edit one that has shipped.
+  Write each migration so a replay is harmless.
+- Reach Postgres through `app.db.get_pool()` and turn records into JSON with `app.db.row()`.
+- Make outbound HTTP calls with `app.http_client.get_client()`, never a new client per call.
+  httpx logs stay at WARNING because request URLs can carry keys.
+- `[[ health_path ]]` stays public, with no trailing slash. The deploy health check calls it.
+- Put every other route behind `verify_api_key`.
+- A change to the migration table or lock key needs a plan for the database it already ran on.
+{% if rate_limiting %}
+- Rate-limit a route with `@limiter.limit(...)` from `app.rate_limit`; the route needs a
+  `request: Request` parameter.
+{% endif %}
+{% if service_client %}
+- Call the other service through `app.upstream.call_upstream()`, not a bare httpx call.
+{% endif %}
+- If this repository is public, keep private host names, addresses, container ids and
+  credentials out of code, docs, commits and PR text.

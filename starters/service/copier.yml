@@ -1,0 +1,113 @@
+_min_copier_version: "9.0.0"
+_subdirectory: template
+_envops:
+  variable_start_string: "[["
+  variable_end_string: "]]"
+  trim_blocks: true
+  lstrip_blocks: true
+  keep_trailing_newline: true
+_message_after_copy: |
+  Created [[ project_name ]] in [[ _copier_conf.dst_path ]].
+
+  Next:
+    1. cd into it, then run: poetry install
+    2. Run: poetry run pytest -q
+    3. Commit poetry.lock with the rest.
+    4. Read README.md for the runner, systemd unit and database setup.
+
+project_name:
+  type: str
+  help: Service name, lowercase with hyphens. Used for the package name and defaults below.
+  default: example-service
+  validator: >-
+    {% if not (project_name | regex_search('^[a-z][a-z0-9-]{0,40}$')) %}
+    Use lowercase letters, digits and hyphens, starting with a letter.
+    {% endif %}
+
+package_description:
+  type: str
+  help: One line describing the service, 80 characters at most, without quotes or backslashes.
+  default: An example FastAPI service on the homelab.
+  validator: >-
+    {% if not (package_description | regex_search('^[^"\\\\\n]{1,80}$')) %}
+    Use 1 to 80 characters on one line, without quotes or backslashes.
+    {% endif %}
+
+port:
+  type: int
+  help: Port uvicorn listens on. The deploy health check calls it on 127.0.0.1.
+  default: 8000
+  validator: >-
+    {% if port < 1 or port > 65535 %}
+    Use a port from 1 to 65535.
+    {% endif %}
+
+migration_table:
+  type: str
+  help: Table that records applied migrations. Keep it unique per service when services share a database.
+  default: "[[ project_name | replace('-', '_') ]]_schema_migrations"
+  validator: >-
+    {% if not (migration_table | regex_search('^[a-z_][a-z0-9_]{0,62}$')) %}
+    Use a lowercase SQL identifier of letters, digits and underscores.
+    {% endif %}
+
+migration_lock_key:
+  type: int
+  help: Postgres advisory lock key for the migration runner. Must differ between services sharing a database.
+  default: >-
+    {% set ns = namespace(h=7) %}
+    {% for c in project_name %}
+    {% set ns.h = (ns.h * 31 + 'abcdefghijklmnopqrstuvwxyz0123456789-'.index(c) + 1) % 2147483647 %}
+    {% endfor %}
+    [[ ns.h ]]
+  validator: >-
+    {% if migration_lock_key < 1 or migration_lock_key > 2147483647 %}
+    Use an integer from 1 to 2147483647.
+    {% endif %}
+
+runner_label:
+  type: str
+  help: Label of the self-hosted GitHub runner that deploys this service.
+  default: "[[ project_name ]]"
+  validator: >-
+    {% if not (runner_label | regex_search('^[A-Za-z0-9][A-Za-z0-9._-]*$')) %}
+    Use letters, digits, dots, underscores and hyphens.
+    {% endif %}
+
+unit_name:
+  type: str
+  help: systemd unit the deploy restarts, without the .service suffix.
+  default: "[[ project_name ]]"
+  validator: >-
+    {% if not (unit_name | regex_search('^[A-Za-z0-9][A-Za-z0-9@._-]*$')) %}
+    Use letters, digits and . _ @ - only.
+    {% endif %}
+
+health_path:
+  type: str
+  help: Path of the public health route, with a leading slash and no trailing slash.
+  default: /health
+  validator: >-
+    {% if not (health_path | regex_search('^/[A-Za-z0-9_/-]*[A-Za-z0-9_-]$')) %}
+    Start with a slash, end without one.
+    {% endif %}
+
+test_database_fixture:
+  type: bool
+  help: Add a pytest fixture that runs the tests against a real Postgres (TEST_DATABASE_URL)?
+  default: false
+
+rate_limiting:
+  type: bool
+  help: Add per-client rate limiting with slowapi?
+  default: false
+
+cursor_pagination:
+  type: bool
+  help: Add a cursor pagination helper and use it in the example route?
+  default: false
+
+service_client:
+  type: bool
+  help: Add a client for calling another service, retrying while it restarts?
+  default: false
