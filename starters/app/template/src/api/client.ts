@@ -23,9 +23,20 @@ export interface ClientOptions {
 
 const ABSOLUTE = /^https?:\/\//;
 
+function resolve(url: string): URL | null {
+  try {
+    return new URL(url, globalThis.location?.href);
+  } catch {
+    return null;
+  }
+}
+
 function isUnder(baseUrl: string, url: string): boolean {
-  const base = baseUrl.replace(/\/+$/, "");
-  return url === base || url.startsWith(`${base}/`) || url.startsWith(`${base}?`);
+  const base = resolve(baseUrl);
+  const target = resolve(url);
+  if (!base || !target || base.origin !== target.origin) return false;
+  const prefix = base.pathname.replace(/\/+$/, "");
+  return target.pathname === prefix || target.pathname.startsWith(`${prefix}/`);
 }
 
 function joinUrl(baseUrl: string, path: string): string {
