@@ -22,7 +22,7 @@ pnpm dev
 | `src/pages/Home.tsx` | Polls the API's `/health` with `useVisiblePoll` |
 | `src/pages/Kit.tsx` | The installed kit items, in light and dark. Toggle the theme in the header |
 | `src/components/shell/` | The app shell |
-| `frontend-gate.json`, `eslint.config.js` | The frontend gate: `pnpm lint` rejects off-scale type sizes, `text-muted` and raw form elements |
+| `frontend-gate.json`, `eslint.config.js` | The frontend gate: `pnpm lint` rejects off-scale type sizes, `text-muted` for text and raw form elements. It skips the kit folders |
 {% if pwa %}
 | `src/components/shell/PhoneShell.tsx` | Bottom bar on `phone:` and side rail on `desk:`, with safe-area insets |
 | `public/manifest.webmanifest` | The web app manifest. There is no service worker |
