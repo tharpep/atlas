@@ -1,0 +1,13 @@
+id: reui
+title: ReUI
+url: https://reui.io
+kind: registry
+topics: [ui-registries]
+status: reference
+license: MIT, free tier
+checked: 2026-12-21
+take: >-
+  Large shadcn registry with a free data grid and paid Pro blocks. The free tier is MIT: 1,265
+  components and 27 primitives, including a TanStack Table data grid, plus an MCP server. Pro blocks
+  (charts, dashboards, kanban, CRM) cost $249 once.
+applies_to: [console]

@@ -1,0 +1,13 @@
+id: material-3
+title: Material 3 adaptive layout
+url: https://m3.material.io
+kind: design-system
+topics: [design-systems]
+status: reference
+checked: 2026-12-21
+take: >-
+  Material 3 adaptive layout: window size classes and canonical layouts. Compact is under 600dp,
+  medium 600 to 840 and expanded 840 and up; list-detail shows one pane on compact and two on
+  expanded. Borrow the breakpoints and the list-detail, supporting-pane and feed layouts for a
+  phone-first console.
+applies_to: [console]

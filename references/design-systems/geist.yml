@@ -1,0 +1,12 @@
+id: geist
+title: Geist
+url: https://vercel.com/geist/introduction
+kind: design-system
+topics: [design-systems]
+status: reference
+checked: 2026-12-21
+take: >-
+  Vercel's design system: colors, typography and React components. It covers a high-contrast color
+  system, Geist Sans, Mono and Pixel type, and an icon set. The font license is not stated on the
+  page, so confirm it before bundling.
+applies_to: []

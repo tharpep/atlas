@@ -1,0 +1,13 @@
+id: critui
+title: CritUI
+url: https://critui.com
+kind: registry
+topics: [ui-registries, game-ui]
+status: reference
+license: MIT
+checked: 2026-12-21
+take: >-
+  Game HUD components for shadcn, in eight switchable styles. It has 33 free components such as an
+  XP bar, inventory grid and scoreboard, and a style is chosen with one data-style attribute. CritUI
+  Pro adds six full screens for 99 euros once.
+applies_to: []

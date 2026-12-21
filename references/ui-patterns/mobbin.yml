@@ -1,0 +1,12 @@
+id: mobbin
+title: Mobbin
+url: https://mobbin.com
+kind: gallery
+topics: [ui-patterns]
+status: reference
+checked: 2026-12-21
+take: >-
+  Searchable library of real app screens and flows. It holds over 600,000 screens across mobile, web
+  and site sections, with flows, search by screen text and an MCP endpoint. The free plan omits
+  flows, search and MCP; Pro is $10 a month billed yearly and adds MCP.
+applies_to: [console]
