@@ -75,13 +75,24 @@ One-time host setup:
    `poetry run uvicorn app.main:app --host 127.0.0.1 --port [[ port ]]` from the checkout, with
    the settings above in its environment.
 
+## Tests
+
+`tests/` runs against a fake pool, so no database is needed:
+
+```sh
+poetry run pytest -q
+```
+{% if test_database_fixture %}
+
+`tests/db/` runs against a real Postgres and carries the `db` mark. Set `TEST_DATABASE_URL` to an
+admin DSN; each session creates a fresh migrated database and drops it at the end. Without the
+variable those tests skip. Run only them with `poetry run pytest -q -m db`, or leave them out with
+`-m "not db"`. CI starts a Postgres service and sets the variable.
+{% endif %}
+
 ## Checks
 
 CI runs on Python 3.11: `compileall`, `ruff check`, `ruff format --check`, an import of the app
 with no configuration, and `pytest -q`.
-{% if test_database_fixture %}
-
-Tests marked `db` need Postgres. Set `TEST_DATABASE_URL`; CI starts a Postgres service and sets it.
-{% endif %}
 
 Commit `poetry.lock` after the first `poetry install`.
