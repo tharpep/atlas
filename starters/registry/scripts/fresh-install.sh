@@ -89,7 +89,8 @@ const path = require("path");
 const [dir, ref] = process.argv.slice(2);
 const missing = [];
 const modules = [];
-for (const name of ref ? [] : fs.readdirSync(dir)) {
+const named = (process.env.REGISTRY_ITEMS ?? "").split(/\s+/).filter(Boolean).map((n) => `${n}.json`);
+for (const name of ref ? named : fs.readdirSync(dir)) {
   if (name === "registry.json") continue;
   const item = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
   for (const file of item.files ?? []) {
@@ -98,7 +99,7 @@ for (const name of ref ? [] : fs.readdirSync(dir)) {
       ? file.target.replace("@components/", "src/components/")
       : { "registry:ui": `src/components/ui/${base}`, "registry:hook": `src/hooks/${base}`, "registry:lib": `src/lib/${base}` }[file.type];
     if (!fs.existsSync(rel)) missing.push(`${item.name}: ${rel}`);
-    else modules.push(rel.replace(/^src\//, "@/").replace(/\.tsx?$/, ""));
+    else if (!ref) modules.push(rel.replace(/^src\//, "@/").replace(/\.tsx?$/, ""));
   }
 }
 if (ref) {
