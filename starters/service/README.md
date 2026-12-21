@@ -7,12 +7,18 @@ Sentry, CORS, CI and the deploy workflow with its rollback.
 
 ```sh
 pip install "copier>=9,<10"
-copier copy path/to/atlas/starters/service ./my-service
+copier copy gh:tharpep/atlas ./my-service
 ```
 
-Pass `--defaults` to take every default, or `-d name=value` to set an answer. Copier cannot
-update a project from this folder, because the template is a subfolder of the Atlas repository.
-To take a template change, copy into a scratch folder and diff.
+The first question picks the starter; choose `service`. Pass `--defaults` to take every default,
+or `-d name=value` to set an answer (`-d starter=service` skips the first question).
+
+To take later template changes, commit the project and run `copier update` inside it. Copier
+reads `.copier-answers.yml`, so keep that file.
+
+The questions live in `copier.yml` at the repository root, because Copier updates only from a
+template whose configuration sits at the repository root. `_subdirectory` points at
+`starters/<starter>/template`, so nothing else in Atlas is copied.
 
 ## Questions
 
@@ -31,5 +37,5 @@ To take a template change, copy into a scratch folder and diff.
 | `cursor_pagination` | no | Keyset pagination helpers, used by the example route. |
 | `service_client` | no | `call_upstream()`, an HTTP client that retries while the upstream restarts. |
 
-Sources are `.jinja` files in `template/`. Variables use `[[ name ]]` and blocks use
+Sources are `.jinja` files in `template/`, with the tests in `template/tests/`. Variables use `[[ name ]]` and blocks use
 `{% if %}`, so GitHub's `${{ }}` passes through untouched.

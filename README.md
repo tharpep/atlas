@@ -53,9 +53,11 @@ atlas check   # validate entries, ids, dates and that the index is current
 ## Service starter
 
 `starters/service/` is a Copier template for a new FastAPI and Postgres homelab service. It
-generates the app factory, settings, asyncpg pool, migration runner, API-key auth, `/health`, CI
-and the deploy workflow with rollback, and four opt-in pieces. Its README lists every question.
+generates the app factory, settings, asyncpg pool, migration runner, API-key auth, `/health`, CI,
+tests and the deploy workflow with rollback, and four opt-in pieces. Its README lists every
+question.
 
 ```sh
-copier copy path/to/atlas/starters/service ./my-service
+copier copy gh:tharpep/atlas ./my-service   # pick "service"
+cd my-service && copier update              # later, to take template changes
 ```
