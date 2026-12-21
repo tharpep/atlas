@@ -4,10 +4,12 @@ on:
   push:
     branches: [main]
     paths:
+      - "copier.yml"
       - "starters/service/**"
       - ".github/workflows/service-starter.yml"
   pull_request:
     paths:
+      - "copier.yml"
       - "starters/service/**"
       - ".github/workflows/service-starter.yml"
 
@@ -60,7 +62,20 @@ jobs:
       - name: Generate the service
         env:
           COPIER_DATA: ${{ matrix.copier_data }}
-        run: copier copy --defaults --trust $COPIER_DATA starters/service "$RUNNER_TEMP/service"
+        run: |
+          copier copy --defaults --trust --vcs-ref HEAD --data starter=service $COPIER_DATA \
+            "$GITHUB_WORKSPACE" "$RUNNER_TEMP/service"
+
+      - name: Update the service with no template change
+        working-directory: ${{ runner.temp }}/service
+        run: |
+          git init -q
+          git config user.email ci@example.com
+          git config user.name ci
+          git add -A
+          git commit -q -m "chore: generate"
+          copier update --defaults --trust --vcs-ref HEAD
+          test -z "$(git status --porcelain)"
 
       - name: Install
         working-directory: ${{ runner.temp }}/service
