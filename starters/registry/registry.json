@@ -182,6 +182,30 @@
       ]
     },
     {
+      "name": "color-lib",
+      "type": "registry:lib",
+      "title": "Color lib",
+      "description": "Pure hex and HSL helpers: isHex, normalizeHex, hexToHsl and hslToHex.",
+      "files": [
+        {
+          "path": "src/lib/color.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-table-lib",
+      "type": "registry:lib",
+      "title": "Data table lib",
+      "description": "Pure row helpers: sortRows is a stable sort that puts null, undefined, NaN and invalid dates last, and filterRows is a case- and accent-insensitive substring match that reads dates as their ISO day and skips other objects.",
+      "files": [
+        {
+          "path": "src/lib/data-table.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -277,6 +301,25 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Hex colour picker with hue, saturation and lightness sliders, a hex input that commits only valid values, swatches and a preview chip.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/slider",
+        "tharpep/atlas/input",
+        "tharpep/atlas/color-lib"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
@@ -290,6 +333,47 @@
       "files": [
         {
           "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:ui",
+      "title": "Confirm Dialog",
+      "description": "Promise-based confirm on Base UI AlertDialog: await the function from useConfirm(), which resolves true on confirm and false on cancel or Escape. A second confirm() while one is open resolves the first false.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/confirm-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Table with click-to-sort headers, an optional filter input and an empty state; it scrolls sideways inside its own container.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/table",
+        "tharpep/atlas/input",
+        "tharpep/atlas/data-table-lib"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -452,6 +536,25 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Slider on Base UI with one thumb per value and a 44px thumb hit area.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
@@ -522,6 +625,27 @@
       ]
     },
     {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Toaster and toast() on Base UI, with a tone dot and an optional action such as Undo; bottom-centred on phones, bottom-right on desktop.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/tone"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tone",
       "type": "registry:component",
       "title": "Tone",
@@ -569,6 +693,23 @@
           "path": "src/components/system/empty-state.tsx",
           "type": "registry:component",
           "target": "@components/system/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-boundary",
+      "type": "registry:component",
+      "title": "Error Boundary",
+      "description": "React error boundary with a Try again button by default, a custom fallback, resetKeys and onError.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/system/error-boundary.tsx",
+          "type": "registry:component",
+          "target": "@components/system/error-boundary.tsx"
         }
       ]
     },
