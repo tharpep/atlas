@@ -9,7 +9,7 @@ work, starting points and what I learned. Agents read a small generated index be
 |---|---|---|
 | Catalog | `catalog/` | One entry per tool I built. It links to the docs, which stay in the tool's own repo. |
 | References | `references/<topic>/` | One entry per outside source, with what to take from it. The folder is the entry's first topic. |
-| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn. The first is the Pryce UI kit, a shadcn registry. |
+| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn: the Pryce UI kit as a shadcn registry, and `service`, a FastAPI and Postgres homelab service. |
 | Learnings | `learnings/` | Findings that hold beyond one project, one Markdown file each, with `status: trying`, `adopted` or `rejected`. |
 
 Entry shapes live in `schemas/`.
