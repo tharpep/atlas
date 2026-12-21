@@ -1,68 +1,75 @@
 # Atlas
-
-> My own tools, other people's work worth borrowing from, and what I learned.
-
-## Catalog
-
-- [Atlas](catalog/atlas.yml): Maps my own tools, outside references and learnings, with a generated index agents read first.
-- [Pryce registry](catalog/pryce-registry.yml): My UI kit as a shadcn registry with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add.
-- [Service starter](catalog/service-starter.yml): Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back.
-
-## References
-
-- [Actual Budget](references/finance/actual-budget.yml): Open-source budgeting app.
-- [Agent Workflow Memory](references/agents/agent-workflow-memory.yml): AWM induces reusable routines from past runs and supplies them to guide...
-- [Reducing Cost of LLM Agents with Trajectory Reduction](references/agents/agentdiet.yml): AgentDiet removes waste from an agent's trajectory during the run.
-- [AGENTIF: Benchmarking Instruction Following of Large Language Models in Agentic Scenarios](references/evals/agentif.yml): A benchmark of long, constraint-heavy instructions from real agent applications.
-- [On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents](references/agents/agents-md-efficiency.yml): Studies instruction files against agent runtime and token use.
-- [Artificial Analysis](references/evals/artificial-analysis.yml): Third-party model benchmarks and prices.
-- [Inducing Programmatic Skills for Agentic Tasks](references/agents/asi-programmatic-skills.yml): ASI induces, verifies and reuses program-based skills.
-- [awesome](references/reference/awesome.yml): An index of about 800 topic lists.
-- [awesome-claude-code](references/agents/awesome-claude-code.yml): Skills, hooks, commands and workflows for Claude Code.
-- [awesome-mcp-servers](references/mcp/awesome-mcp-servers.yml): MCP servers by category.
-- [awesome-open-source-alternatives](references/homelab/awesome-open-source-alternatives.yml): Maps SaaS products to open-source replacements.
-- [awesome-rust](references/rust/awesome-rust.yml): Rust crates and resources by category.
-- [awesome-selfhosted](references/homelab/awesome-selfhosted.yml): The catalogue of services to run on the homelab.
-- [Baymard line length and readability research](references/visuals/baymard-line-length.yml): Baymard's research on body-text line length.
-- [Best websites a programmer should visit](references/learning/best-websites.yml): Archived link list.
-- [Claude API docs](references/agents/claude-api-docs.yml): Official API docs.
-- [Claude Code docs](references/agents/claude-code-docs.yml): Official docs for Claude Code, covering subagents, hooks and workflows.
-- [claude-cookbooks](references/agents/claude-cookbooks.yml): Anthropic's API recipes as notebooks.
-- [Clio: Privacy-preserving insights into AI use](references/evals/clio.yml): Anthropic's system for analyzing how people use AI while keeping their data...
-- [create-gpui-app](references/rust/create-gpui-app.yml): Scaffolds a GPUI app.
-- [demo-rust-axum](references/rust/demo-rust-axum.yml): Step-by-step axum 0.8 lessons from hello world to CRUD.
-- [Demystifying evals for AI agents](references/evals/demystifying-evals-for-ai-agents.yml): Anthropic's guidance on designing rigorous evals for agents across...
-- [roadmap.sh](references/learning/developer-roadmap.yml): About 100 roadmaps, one markdown file per node with a stable id.
-- [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](references/agents/evaluating-agents-md.yml): Tests what instruction files change in coding-agent success, steps and cost.
-- [Frankfurter](references/finance/frankfurter.yml): Exchange rates and time series with no key.
-- [free-for-dev](references/services/free-for-dev.yml): Free tiers of developer services by category.
-- [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](references/agents/frugalgpt.yml): The LLM cascade paper, and later cascade work follows it.
-- [Primer](references/visuals/github-primer.yml): GitHub's design system.
-- [gpui-kit](references/rust/gpui-kit.yml): More than 75 GPUI components, including virtualized lists, markdown and dock...
-- [How Many Instructions Can LLMs Follow at Once?](references/evals/ifscale.yml): IFScale measures instruction following as the instruction count grows.
-- [Infrastructure noise in agentic coding evals](references/evals/infrastructure-noise.yml): Anthropic's analysis showing that infrastructure configuration, such as...
-- [Langfuse](references/agents/langfuse.yml): LLM tracing with a free tier.
-- [learn-claude-code](references/agents/learn-claude-code.yml): Builds an agent harness one mechanism per lesson, each with runnable code...
-- [learn-harness-engineering](references/agents/learn-harness-engineering.yml): A project course on the environment around a coding agent.
-- [LearnHarness](references/learning/learnharness.yml): A desktop tutoring app.
-- [How we built our multi-agent research system](references/agents/multi-agent-research-system.yml): Anthropic's account of building a multi-agent research system.
-- [On Randomness in Agentic Evals](references/evals/on-randomness-in-agentic-evals.yml): Measures single-run variance in agent evals and how many runs a comparison...
-- [Open-Meteo](references/weather/open-meteo.yml): Weather forecasts with no key, for a morning briefing.
-- [Ponytail](references/agents/ponytail.yml): One "least code that fully works" ruleset.
-- [Prompt-Induced Waste in Coding Agents: Reasoning, Effort, Harness Design, and End-to-End Cost](references/agents/prompt-induced-waste.yml): Controlled experiments on prompt wording, inference effort and harness...
-- [pstack](references/agents/pstack.yml): A router skill with playbooks loaded on demand.
-- [public-apis](references/apis/public-apis.yml): Free APIs in tables with auth, HTTPS and CORS columns.
-- [How Qodo Built a Real-World Benchmark for AI Code Review](references/evals/qodo-review-benchmark.yml): A code-review benchmark built from merged PRs with injected bugs.
-- [Same Model, Different Harness: Different Coding-Agent Results](references/agents/same-model-different-harness.yml): Holds the model fixed and changes the harness.
-- [SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks](references/evals/skillsbench.yml): A benchmark that pairs tasks with and without curated skills.
-- [superpowers](references/agents/superpowers.yml): The closest match to pstack: brainstorm, plan, subagent-driven development...
-- [SWE-smith: Scaling Data for Software Engineering Agents](references/evals/swe-smith.yml): A pipeline that builds software-engineering agent tasks from a codebase at...
-- [The System Design Primer](references/learning/system-design-primer.yml): Caching, queues, consistency and database scaling, with worked design...
-- [system-design-primer, standalone edition](references/learning/system-design-primer-standalone.yml): A copy of the primer frozen at one commit.
-- [tau-bench](references/evals/tau-bench.yml): A benchmark of tool-using agents in simulated user conversations.
-- [Terminal-Bench 2.0](references/evals/terminal-bench.yml): A hard benchmark of terminal tasks.
-- [The advisor strategy: Give Sonnet an intelligence boost with Opus](references/agents/the-advisor-strategy.yml): A small model consults a stronger one mid-task, with the stronger model as...
-- [TheAlgorithms](references/learning/the-algorithms.yml): One algorithm per file in about 60 languages.
-- [TnT-LLM: Text Mining at Scale with Large Language Models](references/evals/tnt-llm.yml): Builds a label taxonomy from unstructured text with LLMs.
-- [Understand-Anything](references/code-graphs/understand-anything.yml): Turns a repo into a graph with layers and a guided tour.
-- [YYLO](references/agents/yylo.yml): A command-line orchestrator for coding agents with receipt-backed repository...
+> My own tools, other people's work worth borrowing from, and what I learned. Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml.
+## catalog
+atlas: Maps my own tools, outside references and learnings, with a generated index agents read first
+pryce-registry: My UI kit as a shadcn registry with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add
+service-starter: Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back
+## agents
+agent-workflow-memory: AWM induces reusable routines from past runs and supplies them to guide later ones
+agentdiet: AgentDiet removes waste from an agent's trajectory during the run
+agents-md-efficiency: Studies instruction files against agent runtime and token use
+asi-programmatic-skills: ASI induces, verifies and reuses program-based skills
+awesome-claude-code: Skills, hooks, commands and workflows for Claude Code
+claude-api-docs: Official API docs
+claude-code-docs: Official docs for Claude Code, covering subagents, hooks and workflows
+claude-cookbooks: Anthropic's API recipes as notebooks
+evaluating-agents-md: Tests what instruction files change in coding-agent success, steps and cost
+frugalgpt: The LLM cascade paper, and later cascade work follows it
+langfuse: LLM tracing with a free tier
+learn-claude-code: Builds an agent harness one mechanism per lesson, each with runnable code and a step-through of the message list
+learn-harness-engineering: A project course on the environment around a coding agent
+multi-agent-research-system: Anthropic's account of building a multi-agent research system
+ponytail: One "least code that fully works" ruleset
+prompt-induced-waste: Controlled experiments on prompt wording, inference effort and harness policy in coding agents
+pstack: A router skill with playbooks loaded on demand
+same-model-different-harness: Holds the model fixed and changes the harness
+superpowers: The closest match to pstack: brainstorm, plan, subagent-driven development and TDD skills
+the-advisor-strategy: A small model consults a stronger one mid-task, with the stronger model as advisor and the smaller as executor
+yylo: A command-line orchestrator for coding agents with receipt-backed repository changes
+## apis
+public-apis: Free APIs in tables with auth, HTTPS and CORS columns
+## code-graphs
+understand-anything: Turns a repo into a graph with layers and a guided tour
+## evals
+agentif: A benchmark of long, constraint-heavy instructions from real agent applications
+artificial-analysis: Third-party model benchmarks and prices
+clio: Anthropic's system for analyzing how people use AI while keeping their data private
+demystifying-evals-for-ai-agents: Anthropic's guidance on designing rigorous evals for agents across architectures and deployments
+ifscale: IFScale measures instruction following as the instruction count grows
+infrastructure-noise: Anthropic's analysis showing that infrastructure configuration, such as resource limits, moves agent benchmark scores
+on-randomness-in-agentic-evals: Measures single-run variance in agent evals and how many runs a comparison needs for power
+qodo-review-benchmark: A code-review benchmark built from merged PRs with injected bugs
+skillsbench: A benchmark that pairs tasks with and without curated skills
+swe-smith: A pipeline that builds software-engineering agent tasks from a codebase at scale
+tau-bench: A benchmark of tool-using agents in simulated user conversations
+terminal-bench: A hard benchmark of terminal tasks
+tnt-llm: Builds a label taxonomy from unstructured text with LLMs
+## finance
+actual-budget: Open-source budgeting app
+frankfurter: Exchange rates and time series with no key
+## homelab
+awesome-open-source-alternatives: Maps SaaS products to open-source replacements
+awesome-selfhosted: The catalogue of services to run on the homelab
+## mcp
+awesome-mcp-servers: MCP servers by category
+## reference
+awesome: An index of about 800 topic lists
+## rust
+awesome-rust: Rust crates and resources by category
+create-gpui-app: Scaffolds a GPUI app
+demo-rust-axum: Step-by-step axum 0.8 lessons from hello world to CRUD
+gpui-kit: More than 75 GPUI components, including virtualized lists, markdown and dock layout
+## services
+free-for-dev: Free tiers of developer services by category
+## study
+best-websites: Archived link list
+developer-roadmap: About 100 roadmaps, one markdown file per node with a stable id
+learnharness: A desktop tutoring app
+system-design-primer: Caching, queues, consistency and database scaling, with worked design exercises that include a personal-finance app
+system-design-primer-standalone: A copy of the primer frozen at one commit
+the-algorithms: One algorithm per file in about 60 languages
+## visuals
+baymard-line-length: Baymard's research on body-text line length
+github-primer: GitHub's design system
+## weather
+open-meteo: Weather forecasts with no key, for a morning briefing

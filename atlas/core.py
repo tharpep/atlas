@@ -4,6 +4,7 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import date
+from itertools import groupby
 from pathlib import Path
 
 import yaml
@@ -14,18 +15,12 @@ LLMS_LIMIT = 8192
 KINDS = ("catalog", "reference", "learning")
 HIDDEN_LIFECYCLES = ("dormant", "retired")
 SUMMARY_MAX = 200
-LLMS_CAPS = (
-    {"catalog": 200, "learning": 200, "reference": 120},
-    {"catalog": 200, "learning": 200, "reference": 80},
-    {"catalog": 200, "learning": 200, "reference": 0},
-    {"catalog": 200, "learning": 120, "reference": 0},
-    {"catalog": 200, "learning": 60, "reference": 0},
-    {"catalog": 200, "learning": 0, "reference": 0},
-    {"catalog": 0, "learning": 0, "reference": 0},
-)
+LLMS_CAPS = (SUMMARY_MAX, 120, 80, 40, 0)
 LLMS_SUMMARY = "My own tools, other people's work worth borrowing from, and what I learned."
+LLMS_PATHS = "Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml."
 TIMESTAMP_TAG = "tag:yaml.org,2002:timestamp"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+FINAL_DOT_RE = re.compile(r"(?<!\.)\.$")
 
 
 class _Loader(yaml.SafeLoader):
@@ -62,7 +57,7 @@ class Entry:
     def summary(self) -> str:
         """One-line summary for the index."""
         if self.kind == "catalog":
-            return self.data["summary"]
+            return " ".join(self.data["summary"].split())
         if self.kind == "reference":
             return shorten(first_sentence(self.data["take"]), SUMMARY_MAX)
         return shorten(first_sentence(_first_paragraph(self.body)), SUMMARY_MAX)
@@ -232,34 +227,48 @@ def _listed(entries: list[Entry]) -> list[Entry]:
 
 
 def render_index(entries: list[Entry]) -> str:
-    """Return the text of index.json for these entries."""
+    """Return the text of index.json for these entries, one entry per line."""
     rows = [
-        {"kind": e.kind, "id": e.id, "title": e.title, "summary": e.summary, "path": e.path}
+        json.dumps(
+            {"kind": e.kind, "id": e.id, "title": e.title, "summary": e.summary, "path": e.path},
+            sort_keys=True,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
         for e in _listed(entries)
     ]
-    return json.dumps({"entries": rows}, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    return '{"entries":[\n' + ",\n".join(rows) + "\n]}\n" if rows else '{"entries":[]}\n'
 
 
-def _llms(entries: list[Entry], caps: dict[str, int]) -> str:
-    sections = {"catalog": "Catalog", "reference": "References", "learning": "Learnings"}
-    lines = ["# Atlas", "", f"> {LLMS_SUMMARY}"]
-    for kind, heading in sections.items():
-        rows = [e for e in _listed(entries) if e.kind == kind]
-        if not rows:
-            continue
-        lines += ["", f"## {heading}", ""]
-        for e in rows:
-            line = f"- [{e.title}]({e.path})"
-            if caps[kind]:
-                line += f": {shorten(e.summary, caps[kind])}"
-            lines.append(line)
+def _topic(entry: Entry) -> str:
+    return entry.data["topics"][0]
+
+
+def _llms_line(entry: Entry, cap: int) -> str:
+    if not cap:
+        return entry.id
+    return f"{entry.id}: {FINAL_DOT_RE.sub('', shorten(entry.summary, cap))}"
+
+
+def _llms(entries: list[Entry], cap: int) -> str:
+    listed = _listed(entries)
+    groups = [
+        ("catalog", [e for e in listed if e.kind == "catalog"]),
+        ("learnings", [e for e in listed if e.kind == "learning"]),
+    ]
+    refs = sorted((e for e in listed if e.kind == "reference"), key=lambda e: (_topic(e), e.id))
+    groups += [(t, list(g)) for t, g in groupby(refs, key=_topic)]
+    lines = ["# Atlas", f"> {LLMS_SUMMARY} {LLMS_PATHS}"]
+    for heading, rows in groups:
+        if rows:
+            lines += [f"## {heading}", *(_llms_line(e, cap) for e in rows)]
     return "\n".join(lines) + "\n"
 
 
 def render_llms(entries: list[Entry]) -> str:
     """Return the text of llms.txt, keeping the longest summaries that fit the size limit."""
-    for caps in LLMS_CAPS:
-        text = _llms(entries, caps)
+    for cap in LLMS_CAPS:
+        text = _llms(entries, cap)
         if len(text.encode("utf-8")) < LLMS_LIMIT:
             return text
     return text
