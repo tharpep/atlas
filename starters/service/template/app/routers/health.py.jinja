@@ -21,6 +21,6 @@ async def health(response: Response) -> dict[str, str]:
         await get_pool().fetchval("SELECT 1")
         return {"status": "ok", "service": "[[ project_name ]]", "db": "ok"}
     except Exception:
-        logger.exception("Health check: database ping failed")
+        logger.warning("Health check: database ping failed", exc_info=True)
         response.status_code = 503
         return {"status": "error", "service": "[[ project_name ]]", "db": "error"}
