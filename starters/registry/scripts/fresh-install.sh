@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/../../.." && pwd)
+work=${1:?usage: fresh-install.sh <empty work dir>}
+port=${PORT:-8765}
+mkdir -p "$work"
+work=$(cd "$work" && pwd)
+
+(cd "$root" && pnpm dlx shadcn@latest build ./registry.json -o "$work/r")
+
+node - "$work/r" "$port" <<'NODE'
+const fs = require("fs");
+const path = require("path");
+const [dir, port] = process.argv.slice(2);
+for (const name of fs.readdirSync(dir)) {
+  if (name === "registry.json") continue;
+  const file = path.join(dir, name);
+  const item = JSON.parse(fs.readFileSync(file, "utf8"));
+  item.registryDependencies = (item.registryDependencies ?? []).map((d) =>
+    d.replace(/^tharpep\/atlas\/(.+)$/, (_, n) => `http://127.0.0.1:${port}/${n}.json`)
+  );
+  fs.writeFileSync(file, JSON.stringify(item, null, 2));
+}
+NODE
+
+node -e '
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const [dir, port] = process.argv.slice(1);
+http.createServer((req, res) => {
+  const file = path.join(dir, path.basename(req.url));
+  if (!fs.existsSync(file)) { res.writeHead(404).end(); return; }
+  res.writeHead(200, { "content-type": "application/json" }).end(fs.readFileSync(file));
+}).listen(Number(port), "127.0.0.1");
+' "$work/r" "$port" &
+server=$!
+trap 'kill $server 2>/dev/null || true' EXIT
+
+cd "$work"
+pnpm create vite@latest app --template react-ts --no-interactive
+cd app
+pnpm install
+pnpm add tailwindcss @tailwindcss/vite
+
+cat > vite.config.ts <<'CONFIG'
+import path from "node:path";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
+});
+CONFIG
+printf '@import "tailwindcss";\n' > src/index.css
+node -e '
+const fs = require("fs");
+for (const file of ["tsconfig.json", "tsconfig.app.json"]) {
+  const json = JSON.parse(fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""));
+  json.compilerOptions = { ...json.compilerOptions, paths: { "@/*": ["./src/*"] } };
+  fs.writeFileSync(file, JSON.stringify(json, null, 2));
+}
+'
+
+pnpm dlx shadcn@latest init --template vite --base base --defaults --yes
+
+urls=$(cd "$work/r" && for f in *.json; do [ "$f" = registry.json ] || echo "http://127.0.0.1:$port/$f"; done)
+pnpm dlx shadcn@latest add $urls --yes --overwrite
+
+node - "$work/r" <<'NODE'
+const fs = require("fs");
+const path = require("path");
+const dir = process.argv[2];
+const missing = [];
+const modules = [];
+for (const name of fs.readdirSync(dir)) {
+  if (name === "registry.json") continue;
+  const item = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
+  for (const file of item.files ?? []) {
+    const base = path.basename(file.path);
+    const rel = file.target
+      ? file.target.replace("@components/", "src/components/")
+      : { "registry:ui": `src/components/ui/${base}`, "registry:hook": `src/hooks/${base}`, "registry:lib": `src/lib/${base}` }[file.type];
+    if (!fs.existsSync(rel)) missing.push(`${item.name}: ${rel}`);
+    else modules.push(rel.replace(/^src\//, "@/").replace(/\.tsx?$/, ""));
+  }
+}
+if (missing.length) {
+  console.error("items that did not install:\n" + missing.join("\n"));
+  process.exit(1);
+}
+const imports = modules.map((m, i) => `import * as m${i} from "${m}";`).join("\n");
+fs.writeFileSync(
+  "src/App.tsx",
+  `${imports}\n\nexport const modules = [${modules.map((_, i) => `m${i}`).join(", ")}];\n\nexport default function App() {\n  return <p className="phone:text-ink desk:text-ink-2 text-meta">{modules.length} modules</p>;\n}\n`
+);
+console.log(`${modules.length} files installed`);
+NODE
+
+pnpm exec tsc --noEmit -p tsconfig.app.json
+pnpm exec vite build
+grep -q "pointer:coarse" dist/assets/*.css

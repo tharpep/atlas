@@ -1,0 +1,63 @@
+name: Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - registry.json
+      - starters/registry/**
+      - .github/workflows/registry.yml
+  pull_request:
+    paths:
+      - registry.json
+      - starters/registry/**
+      - .github/workflows/registry.yml
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: starters/registry/gallery
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install pnpm
+        run: npm install --global pnpm@10
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  fresh-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install pnpm
+        run: npm install --global pnpm@10
+
+      - name: Add every item to a fresh Vite app, type-check and build
+        run: starters/registry/scripts/fresh-install.sh "$RUNNER_TEMP/fresh"
