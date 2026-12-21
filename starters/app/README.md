@@ -42,8 +42,9 @@ files with `starters/registry/scripts/serve-registry.mjs`. Items are pinned to t
 (`#<sha>`, from `_copier_conf.vcs_ref_hash`), and only the listed items are pinned: their
 `registryDependencies` resolve against `main`. A copy from a local or dirty template has a commit
 GitHub does not know, so `pnpm kit` fails with a hint; set `ATLAS_REF=main` or `ATLAS_REGISTRY`.
-`kit.mjs` runs the `bin` that shadcn's `package.json` names. A re-run skips files that exist, so
-local edits to a kit file stay. Commit the kit files; the generated CI does not run `pnpm kit`.
+`kit.mjs` runs the `bin` that shadcn's `package.json` names. A re-run skips unchanged kit files. If you edited
+one, `pnpm kit` stops with a message and adds nothing, because shadcn would otherwise abort
+without a word; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every kit file. Commit the kit files; the generated CI does not run `pnpm kit`.
 
 ## Questions
 
