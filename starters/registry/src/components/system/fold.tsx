@@ -27,9 +27,9 @@ export function Fold({ title, summary, defaultOpen, open, onOpenChange, children
     >
       <CollapsibleTrigger className="group flex min-h-11 w-full items-center gap-2 px-3 text-left transition-colors hover:bg-raised/60 focus-visible:-outline-offset-2 desk:min-h-10 md:px-4">
         <span className="text-body font-medium text-ink">{title}</span>
-        {summary !== undefined && <span className="font-mono text-meta text-muted">{summary}</span>}
+        {summary !== undefined && <span className="font-mono text-meta text-muted-foreground">{summary}</span>}
         <ChevronDown
-          className="ml-auto size-4 text-muted transition-transform group-data-[panel-open]:rotate-180"
+          className="ml-auto size-4 text-muted-foreground transition-transform group-data-[panel-open]:rotate-180"
           aria-hidden="true"
         />
       </CollapsibleTrigger>

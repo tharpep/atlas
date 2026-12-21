@@ -2,7 +2,7 @@
 export type Tone = "neutral" | "accent" | "ok" | "warn" | "err";
 
 export const toneText: Record<Tone, string> = {
-  neutral: "text-muted",
+  neutral: "text-muted-foreground",
   accent: "text-primary",
   ok: "text-ok",
   warn: "text-warn",
@@ -10,7 +10,7 @@ export const toneText: Record<Tone, string> = {
 };
 
 export const toneDot: Record<Tone, string> = {
-  neutral: "bg-muted",
+  neutral: "bg-muted-foreground",
   accent: "bg-primary",
   ok: "bg-ok",
   warn: "bg-warn",

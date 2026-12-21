@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function ListSection({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-1.5">
-      {title && <h2 className="px-0.5 text-meta text-muted">{title}</h2>}
+      {title && <h2 className="px-0.5 text-meta text-muted-foreground">{title}</h2>}
       <div className="flex flex-col divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
         {children}
       </div>
@@ -19,7 +19,7 @@ export function SectionHead({ title, count, className }: { title: string; count?
   return (
     <div className={cn("flex items-baseline gap-2 px-0.5", className)}>
       <h2 className="text-body font-medium text-ink">{title}</h2>
-      {count !== undefined && <span className="font-mono text-meta text-muted">{count}</span>}
+      {count !== undefined && <span className="font-mono text-meta text-muted-foreground">{count}</span>}
     </div>
   );
 }
@@ -81,14 +81,14 @@ export function ListRow({
   const stretched = Boolean(onClick && action);
   const hasValue = value !== undefined && value !== null;
   const figures = (hasValue || meta) && (
-    <span className="flex flex-col items-end gap-0.5 pt-px text-caption whitespace-nowrap text-muted tabular-nums">
+    <span className="flex flex-col items-end gap-0.5 pt-px text-caption whitespace-nowrap text-muted-foreground tabular-nums">
       {hasValue && <span className="text-body text-ink">{value}</span>}
       {meta}
     </span>
   );
   const body = (
     <>
-      {time && <span className="hidden pt-px text-meta text-muted tabular-nums md:block">{time}</span>}
+      {time && <span className="hidden pt-px text-meta text-muted-foreground tabular-nums md:block">{time}</span>}
       {!flush && <span className="flex h-5 items-center [&_svg]:size-4">{leading}</span>}
       <span className="flex min-w-0 flex-col gap-0.5">
         {stretched ? (

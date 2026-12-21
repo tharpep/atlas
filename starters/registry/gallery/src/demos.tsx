@@ -69,7 +69,7 @@ const SWATCHES = [
   ["line", "bg-line"],
   ["ink", "bg-ink"],
   ["ink-2", "bg-ink-2"],
-  ["muted", "bg-muted"],
+  ["muted-fg", "bg-muted-foreground"],
   ["primary", "bg-primary"],
   ["ok", "bg-ok"],
   ["warn", "bg-warn"],
@@ -143,7 +143,7 @@ function ListDemo() {
     <div className="flex flex-col gap-5">
       <ListSection title="Today">
         <ListRow
-          leading={<Bell className="text-muted" />}
+          leading={<Bell className="text-muted-foreground" />}
           title="Weekly report"
           description="Sent to the team with 3 charts and 2 tables."
           time="07:00"
@@ -200,14 +200,14 @@ function BaseDemo() {
         {SWATCHES.map(([name, swatch]) => (
           <div key={name} className="flex flex-col gap-1">
             <div className={cn("h-10 rounded-md ring-1 ring-line", swatch)} />
-            <span className="font-mono text-caption text-muted">{name}</span>
+            <span className="font-mono text-caption text-muted-foreground">{name}</span>
           </div>
         ))}
       </div>
       <div className="flex flex-col gap-1">
         {SIZES.map((size) => (
           <p key={size} className={cn("text-ink", SIZE_CLASS[size])}>
-            <span className="font-mono text-caption text-muted">{size}</span> The quick brown fox
+            <span className="font-mono text-caption text-muted-foreground">{size}</span> The quick brown fox
           </p>
         ))}
         <p className="font-display text-heading text-ink">Display type in Fraunces</p>
@@ -226,10 +226,10 @@ function BaseDemo() {
 }
 
 function UtilsDemo() {
-  const merged = cn("text-meta text-muted", "text-ink");
+  const merged = cn("text-meta text-ink-2", "text-ink");
   return (
     <div className="flex flex-col gap-1 text-meta text-ink-2">
-      <code className="font-mono">cn("text-meta text-muted", "text-ink")</code>
+      <code className="font-mono">cn("text-meta text-ink-2", "text-ink")</code>
       <code className="font-mono text-ink">{merged}</code>
     </div>
   );
@@ -249,7 +249,7 @@ function IsMobileDemo() {
       <p>
         useIsMobile() is <span className="font-mono text-ink">{String(isMobile)}</span>
       </p>
-      <p className="font-mono text-caption text-muted">{PHONE_QUERY}</p>
+      <p className="font-mono text-caption text-muted-foreground">{PHONE_QUERY}</p>
     </div>
   );
 }
@@ -353,7 +353,7 @@ export const demos: Record<string, () => ReactNode> = {
     <Collapsible className="flex max-w-sm flex-col gap-2">
       <CollapsibleTrigger className={buttonVariants({ variant: "ghost", className: "self-start text-meta" })}>
         Recent jobs
-        <span className="font-mono text-caption text-muted">3</span>
+        <span className="font-mono text-caption text-muted-foreground">3</span>
         <ChevronDown aria-hidden="true" />
       </CollapsibleTrigger>
       <CollapsibleContent className="flex flex-col gap-1 text-meta text-ink-2">

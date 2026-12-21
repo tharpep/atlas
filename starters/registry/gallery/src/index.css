@@ -84,8 +84,8 @@
     --primary-foreground: oklch(1 0 0);
     --secondary: var(--surface);
     --secondary-foreground: var(--ink);
-    --muted: oklch(0.520 0.014 70);
-    --muted-foreground: var(--muted);
+    --muted: var(--raised);
+    --muted-foreground: oklch(0.520 0.014 70);
     --accent: var(--surface);
     --accent-foreground: var(--ink);
     --destructive: var(--err);
@@ -137,8 +137,8 @@
     --primary-foreground: var(--bg);
     --secondary: var(--surface);
     --secondary-foreground: var(--ink);
-    --muted: oklch(0.640 0.010 75);
-    --muted-foreground: var(--muted);
+    --muted: var(--raised);
+    --muted-foreground: oklch(0.640 0.010 75);
     --accent: var(--surface);
     --accent-foreground: var(--ink);
     --destructive: var(--err);

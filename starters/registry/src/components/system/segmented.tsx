@@ -33,7 +33,7 @@ export function Segmented<T extends string>({ options, value, onChange, label, c
         >
           {o.label}
           {o.count ? (
-            <span className="ml-1.5 font-mono text-caption font-normal text-muted group-aria-pressed:text-ink-2">
+            <span className="ml-1.5 font-mono text-caption font-normal text-muted-foreground group-aria-pressed:text-ink-2">
               {o.count}
             </span>
           ) : null}

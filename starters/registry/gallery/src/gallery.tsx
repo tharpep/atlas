@@ -37,7 +37,7 @@ export function Gallery() {
           <section key={item.name} id={item.name} className="flex flex-col gap-1.5">
             <h2 className="flex flex-wrap items-baseline gap-x-2 px-0.5">
               <span className="font-mono text-meta text-ink">{item.name}</span>
-              <span className="font-mono text-caption text-muted">{item.type}</span>
+              <span className="font-mono text-caption text-muted-foreground">{item.type}</span>
             </h2>
             <p className="px-0.5 text-meta text-ink-2">{item.description}</p>
             <div className="rounded-lg border border-line bg-surface p-4">{demos[item.name]()}</div>

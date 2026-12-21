@@ -35,7 +35,7 @@ export function ThemeToggle({ orientation = "vertical" }: ThemeToggleProps) {
           title={label}
           onClick={() => setTheme(value)}
           className={cn(
-            "flex size-7 items-center justify-center rounded-md text-muted transition-colors",
+            "flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors",
             "hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
             theme === value && "bg-bg text-primary shadow-sm"
           )}

@@ -20,6 +20,3 @@ under `starters/registry/src/` in the layout they land in.
 `gallery/` is a Vite app that demos every item from the item sources, in light and dark. Run it with
 `pnpm install && pnpm dev` in that folder. `scripts/fresh-install.sh` adds every item to a fresh
 Vite app and builds it, as CI does.
-
-`muted` is the muted text colour here (`text-muted`), which is the console's meaning. Use
-`bg-raised` or `bg-surface` for a quiet background.
