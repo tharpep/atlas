@@ -57,7 +57,7 @@ class Entry:
     def summary(self) -> str:
         """One-line summary for the index."""
         if self.kind == "catalog":
-            return self.data["summary"]
+            return " ".join(self.data["summary"].split())
         if self.kind == "reference":
             return shorten(first_sentence(self.data["take"]), SUMMARY_MAX)
         return shorten(first_sentence(_first_paragraph(self.body)), SUMMARY_MAX)
