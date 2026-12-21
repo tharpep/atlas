@@ -1,0 +1,19 @@
+# CLAUDE.md
+
+[[ project_name ]]: a Vite, React 19 and TypeScript app on Tailwind 4 and the Pryce UI kit.
+`README.md` has the layout.
+
+## Commands
+
+- `pnpm kit` adds the kit's files from the Atlas registry. Run it after `pnpm install`, and commit the files.
+- `pnpm lint`, `pnpm test` and `pnpm build`.
+- `pnpm dev` serves the app. The API client reads `VITE_API_URL`, else `[[ api_base_url ]]`.
+
+## Rules
+
+- Files in `src/components/ui`, `src/components/system`, `src/components/theme`, `src/hooks` and
+  `src/lib/utils.ts` come from the kit. Change the kit in Atlas, or re-add the item.
+- Type sizes are `text-caption`, `text-meta`, `text-body`, `text-title` and `text-heading`.
+- Grey text is `text-muted-foreground`. `muted` is a surface here, so `bg-muted` is fine.
+- Use `Button`, `Input`, `Select`, `Textarea` and `Table` from `@/components/ui`, never the raw element.
+- Reach the API through `api` from `@/api`, never a bare `fetch`.

@@ -15,6 +15,22 @@ _message_after_copy: |
     2. Run: poetry run pytest -q
     3. Commit poetry.lock with the rest.
     4. Read README.md for the runner, systemd unit and database setup.
+  {% elif starter == 'app' %}
+  Created [[ project_name ]] in [[ _copier_conf.dst_path ]].
+
+  Next:
+    1. cd into it, then run: pnpm install
+    2. Run: pnpm kit
+    3. Run: pnpm dev
+  {% endif %}
+
+_message_after_update: |
+  {% if starter == 'app' %}
+  Updated [[ project_name ]].
+
+  If you turned a piece on, run: pnpm install, then pnpm kit <item> for the item it adds.
+  Only charts adds a kit item (chart). The other pieces add no kit files.
+  Check src/index.css: it is a template file that the kit rewrites, so template edits to it are merged.
   {% endif %}
 
 starter:
@@ -22,13 +38,14 @@ starter:
   help: Which starter to copy.
   choices:
     A FastAPI and Postgres service for the homelab: service
+    A Vite and React app on the Pryce UI kit: app
   default: service
 
 project_name:
-  when: "[[ starter == 'service' ]]"
+  when: "[[ starter in ['service', 'app'] ]]"
   type: str
-  help: Service name, lowercase with hyphens. Used for the package name and defaults below.
-  default: example-service
+  help: Project name, lowercase with hyphens. Used for the package name and defaults below.
+  default: "example-[[ starter ]]"
   validator: >-
     {% if not (project_name | regex_search('^[a-z]([a-z0-9-]{0,39}[a-z0-9])?\\Z')) %}
     Use lowercase letters, digits and hyphens, starting with a letter and ending with a letter or digit.
@@ -135,4 +152,44 @@ service_client:
   when: "[[ starter == 'service' ]]"
   type: bool
   help: Add a client for calling another service, retrying while it restarts?
+  default: false
+
+api_base_url:
+  when: "[[ starter == 'app' ]]"
+  type: str
+  help: Base URL of the API the app calls, unless VITE_API_URL is set. No trailing slash, ? or #, quotes or backslashes.
+  default: http://localhost:8000
+  validator: >-
+    {% if not (api_base_url | regex_search('^https?://[^\\s"\\\\?#]+[^/\\s"\\\\?#]\\Z')) %}
+    Use an http or https URL with no trailing slash, query, fragment, quotes or backslashes.
+    {% endif %}
+
+pwa:
+  when: "[[ starter == 'app' ]]"
+  type: bool
+  help: Add the phone shell (a bottom bar on phones, a side rail on desktops), a web manifest and theme colours? There is no service worker.
+  default: false
+
+tauri:
+  when: "[[ starter == 'app' ]]"
+  type: bool
+  help: Add a Tauri v2 desktop shell in src-tauri? It needs Rust to build.
+  default: false
+
+widgets:
+  when: "[[ starter == 'app' ]]"
+  type: bool
+  help: Add a typed widget catalog that renders a widget by type, with a fallback for unknown ones?
+  default: false
+
+charts:
+  when: "[[ starter == 'app' ]]"
+  type: bool
+  help: Add recharts and a chart wrapper on the kit's tokens?
+  default: false
+
+graph:
+  when: "[[ starter == 'app' ]]"
+  type: bool
+  help: Add a node-and-line graph with automatic left-to-right layout (dagre)?
   default: false

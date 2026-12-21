@@ -1,0 +1,10 @@
+id: app-starter
+title: App starter
+kind: template
+summary: Copier template for a Vite, React 19 and Tailwind 4 app on the Pryce UI kit, with a typed API client and opt-in phone shell, Tauri, widgets, charts and graph.
+repo: https://github.com/tharpep/atlas
+docs: starters/app/README.md
+lifecycle: active
+checked: 2026-12-21
+used_by: []
+tags: [starter, copier, react, vite, tailwind, tauri, pwa]

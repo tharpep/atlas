@@ -9,7 +9,7 @@ work, starting points and what I learned. Agents read a small generated index be
 |---|---|---|
 | Catalog | `catalog/` | One entry per tool I built. It links to the docs, which stay in the tool's own repo. |
 | References | `references/<topic>/` | One entry per outside source, with what to take from it. The folder is the entry's first topic. |
-| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn: the Pryce UI kit as a shadcn registry, and `service`, a FastAPI and Postgres homelab service. |
+| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn: the Pryce UI kit as a shadcn registry, `service`, a FastAPI and Postgres homelab service, and `app`, a Vite and React web app on the kit. |
 | Learnings | `learnings/` | Findings that hold beyond one project, one Markdown file each, with `status: trying`, `adopted` or `rejected`. |
 
 Entry shapes live in `schemas/`.
@@ -65,4 +65,16 @@ question.
 ```sh
 copier copy gh:tharpep/atlas ./my-service   # pick "service"
 cd my-service && copier update              # later, to take template changes
+```
+
+## App starter
+
+`starters/app/` is a Copier template for a new web app: Vite, React 19, TypeScript and Tailwind 4,
+with the kit, a typed API client, the frontend gate and a Kit page. Five opt-in pieces: a phone
+shell, Tauri, a widget catalog, charts and a graph. The kit lands through `pnpm kit` after the
+copy, so `copier update` never touches it. Its README lists every question.
+
+```sh
+copier copy gh:tharpep/atlas ./my-app   # pick "app"
+cd my-app && pnpm install && pnpm kit && pnpm dev
 ```

@@ -1,0 +1,62 @@
+# [[ project_name ]]
+
+A Vite, React 19 and TypeScript app on Tailwind 4 and the Pryce UI kit.
+
+```sh
+pnpm install
+pnpm kit      # add the kit's files from the Atlas registry
+pnpm dev
+```
+
+`pnpm kit` runs `shadcn add` for the kit items this app uses, from `tharpep/atlas`, pinned to the
+template commit the app was generated or last updated from. Only the listed items are pinned; their
+own `registryDependencies` resolve against `main`, which `kit.mjs` mostly avoids by listing every item
+the app needs. A pin that does not exist on GitHub, such as one from a local template copy, fails
+with a hint: set `ATLAS_REF=main` for the latest kit, or `ATLAS_REGISTRY` to a URL to read the items
+from there instead. Run `pnpm kit` once and commit the kit files with the rest; CI builds what is
+committed. `pnpm kit <item>` adds just those items, pinned the same way, and no arguments adds them all. A re-run skips kit files that match the registry. If one differs, shadcn stops at its overwrite prompt, though it may already have changed `package.json` and `src/index.css`. Whenever shadcn reports a file that already exists, `pnpm kit` exits 1 and names any expected files that are missing; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every file in that run. Options such as `--overwrite` are rejected. Kit files land in `src/components`,
+`src/hooks` and `src/lib`, and the tokens land in `src/index.css`. Add more with
+`pnpm exec shadcn add tharpep/atlas/<item>`.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/api/client.ts` | `createClient`: typed `get`, `post`, `put`, `patch` and `del`, `ApiError`, optional `X-API-Key` |
+| `src/api/index.ts` | The app's client, on `VITE_API_URL` and else `[[ api_base_url ]]` |
+| `src/pages/Home.tsx` | Polls the API's `/health` with `useVisiblePoll` |
+| `src/pages/Kit.tsx` | The installed kit items, in light and dark. Toggle the theme in the header |
+| `src/components/shell/` | The app shell |
+| `frontend-gate.json`, `eslint.config.js` | The frontend gate: `pnpm lint` rejects off-scale type sizes, `text-muted` for text and raw form elements. It skips `src/components/ui`, `system` and `theme`, which come from the kit; hooks and `src/lib/utils.ts` are linted |
+{% if pwa %}
+| `src/components/shell/PhoneShell.tsx` | Bottom bar on `phone:` and side rail on `desk:`, with safe-area insets |
+| `public/manifest.webmanifest` | The web app manifest. There is no service worker |
+{% endif %}
+{% if tauri %}
+| `src-tauri/` | Tauri v2 desktop shell. `pnpm tauri dev` and `pnpm tauri build`. Run `pnpm tauri icon public/icon.svg` to replace the placeholder icons, and set `identifier` in `tauri.conf.json` |
+| `src/lib/tauri.ts` | `isTauri()` |
+{% endif %}
+{% if widgets %}
+| `src/widgets/` | `defineWidget`, `createCatalog`, `WidgetRenderer` and one example. A type that is unknown, or whose data does not fit, renders `FallbackCard` |
+{% endif %}
+{% if charts %}
+| `src/components/charts/TrendChart.tsx` | A recharts area chart on the kit's chart tokens |
+{% endif %}
+{% if graph %}
+| `src/components/graph/` | `autoLayout` (dagre, left to right) and `GraphView`, an SVG view |
+{% endif %}
+
+## Commands
+
+- `pnpm lint`, `pnpm test` and `pnpm build`. `pnpm test` passes with no test files.
+- `copier update` takes later template changes. Keep `.copier-answers.yml`, and commit before you run it.
+  After you turn a piece on, run `pnpm install`, then `pnpm kit <item>` for the item it adds: only
+  `charts` adds one (`chart`); the other pieces add no kit files. `src/index.css` is a template file that
+  the kit rewrites, so template edits to it are merged against your copy; check it after an update.
+  Other kit files are not template files, so an update leaves them alone.
+
+## Rules
+
+- Grey text is `text-muted-foreground`. `bg-muted` is a surface.
+- Type sizes are `text-caption`, `text-meta`, `text-body`, `text-title` and `text-heading`.
+- Use `Button`, `Input`, `Select`, `Textarea` and `Table` from `@/components/ui`, not the raw element.

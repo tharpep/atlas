@@ -1,0 +1,125 @@
+import type { ReactNode } from "react";
+
+import { EmptyState } from "@/components/system/empty-state";
+import { ListRow, ListSection } from "@/components/system/list";
+import { Note } from "@/components/system/note";
+import { StatusPill } from "@/components/system/status-pill";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+{% if charts %}
+import { TrendChart } from "@/components/charts/TrendChart";
+{% endif %}
+{% if graph %}
+import { GraphView } from "@/components/graph";
+{% endif %}
+{% if widgets %}
+import { WidgetRenderer, catalog } from "@/widgets";
+{% endif %}
+
+{% if charts %}
+const TREND = [
+  { label: "Mon", value: 12 },
+  { label: "Tue", value: 19 },
+  { label: "Wed", value: 15 },
+  { label: "Thu", value: 24 },
+  { label: "Fri", value: 21 },
+  { label: "Sat", value: 30 },
+];
+
+{% endif %}
+{% if graph %}
+const FLOW = {
+  nodes: [
+    { id: "web", label: "Web app" },
+    { id: "api", label: "API" },
+    { id: "db", label: "Database" },
+    { id: "jobs", label: "Jobs" },
+  ],
+  edges: [
+    { from: "web", to: "api" },
+    { from: "api", to: "db" },
+    { from: "api", to: "jobs" },
+    { from: "jobs", to: "db" },
+  ],
+};
+
+{% endif %}
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-1.5">
+      <h2 className="px-0.5 font-mono text-meta text-ink">{title}</h2>
+      <div className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">{children}</div>
+    </section>
+  );
+}
+
+export function Kit() {
+  return (
+    <>
+      <h1 className="font-display text-heading text-ink">Kit</h1>
+      <Section title="button">
+        <div className="flex flex-wrap gap-2">
+          <Button>Default</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="destructive">Destructive</Button>
+        </div>
+      </Section>
+      <Section title="badge">
+        <div className="flex flex-wrap gap-2">
+          <Badge>Default</Badge>
+          <Badge variant="secondary">Secondary</Badge>
+          <Badge variant="outline">Outline</Badge>
+          <Badge variant="tag">Tag</Badge>
+          <Badge variant="destructive">Destructive</Badge>
+        </div>
+      </Section>
+      <Section title="input and switch">
+        <Input placeholder="Type here" aria-label="Example input" />
+        <label className="flex items-center gap-2 text-body text-ink">
+          <Switch defaultChecked /> Notifications
+        </label>
+      </Section>
+      <Section title="status-pill and note">
+        <div className="flex flex-wrap gap-2">
+          <StatusPill tone="ok">ok</StatusPill>
+          <StatusPill tone="warn">warn</StatusPill>
+          <StatusPill tone="err">err</StatusPill>
+          <StatusPill tone="accent" pulse>
+            running
+          </StatusPill>
+          <StatusPill>neutral</StatusPill>
+        </div>
+        <Note lead="Heads up.">A standing note stays quiet for screen readers.</Note>
+        <Note tone="warn" lead="Stale.">The data is from yesterday.</Note>
+        <Note tone="err" lead="Failed.">The request did not go through.</Note>
+      </Section>
+      <Section title="list and empty-state">
+        <ListSection title="Today">
+          <ListRow flush title="First row" description="A description under the title." meta="2m" />
+          <ListRow flush title="Second row" value="12" meta="items" />
+        </ListSection>
+        <EmptyState title="Nothing here yet">What would appear here, and how to get some.</EmptyState>
+      </Section>
+{% if charts %}
+      <Section title="charts">
+        <TrendChart data={TREND} name="Visits" />
+      </Section>
+{% endif %}
+{% if widgets %}
+      <Section title="widgets">
+        <WidgetRenderer catalog={catalog} type="stat" data={{ label: "Open items", value: 12 }} />
+        <WidgetRenderer catalog={catalog} type="chart" data={{ rows: [] }} />
+      </Section>
+{% endif %}
+{% if graph %}
+      <Section title="graph">
+        <GraphView graph={FLOW} label="Example service graph" />
+      </Section>
+{% endif %}
+    </>
+  );
+}

@@ -1,0 +1,64 @@
+import { useCallback, useState } from "react";
+
+import { api, API_URL } from "@/api";
+import { APP_NAME } from "@/app-info";
+import { Facts } from "@/components/system/facts";
+import { Note } from "@/components/system/note";
+import { StatusPill } from "@/components/system/status-pill";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useIsMobile } from "@/hooks/use-is-mobile";
+import { useVisiblePoll } from "@/hooks/use-visible-poll";
+{% if tauri %}
+import { isTauri } from "@/lib/tauri";
+{% endif %}
+
+type Link = "checking" | "up" | "down";
+
+const POLL_MS = 15_000;
+
+export function Home() {
+  const [link, setLink] = useState<Link>("checking");
+  const isMobile = useIsMobile();
+
+  const check = useCallback(() => {
+    api
+      .get("/health")
+      .then(() => setLink("up"))
+      .catch(() => setLink("down"));
+  }, []);
+  useVisiblePoll(check, POLL_MS);
+
+  return (
+    <>
+      <h1 className="font-display text-heading text-ink">{APP_NAME}</h1>
+      <Card>
+        <CardHeader>
+          <CardTitle>API</CardTitle>
+          <CardDescription>The typed client in src/api polls the health route while this tab is visible.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <Facts
+            rows={[
+              ["Base URL", <span className="font-mono">{API_URL}</span>],
+              [
+                "Status",
+                <StatusPill tone={link === "up" ? "ok" : link === "down" ? "err" : "neutral"} pulse={link === "checking"}>
+                  {link === "up" ? "reachable" : link === "down" ? "unreachable" : "checking"}
+                </StatusPill>,
+              ],
+              ["Layout", isMobile ? "phone" : "desk"],
+{% if tauri %}
+              ["Shell", isTauri() ? "desktop app" : "browser"],
+{% endif %}
+            ]}
+          />
+          {link === "down" && (
+            <Note tone="warn" lead="No answer.">
+              Start the API at the base URL, or set VITE_API_URL.
+            </Note>
+          )}
+        </CardContent>
+      </Card>
+    </>
+  );
+}
