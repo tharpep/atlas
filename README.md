@@ -9,10 +9,22 @@ work, starting points and what I learned. Agents read a small generated index be
 |---|---|---|
 | Catalog | `catalog/` | One entry per tool I built. It links to the docs, which stay in the tool's own repo. |
 | References | `references/<topic>/` | One entry per outside source, with what to take from it. The folder is the entry's first topic. |
-| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn. None yet. |
+| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn. The first is the Pryce UI kit, a shadcn registry. |
 | Learnings | `learnings/` | Findings that hold beyond one project, one Markdown file each, with `status: trying`, `adopted` or `rejected`. |
 
 Entry shapes live in `schemas/`.
+
+## Starters
+
+The Pryce UI kit is a shadcn registry. In an app that has run `shadcn init`, add any item:
+
+```sh
+npx shadcn@latest add tharpep/atlas/pryce-base
+npx shadcn@latest add tharpep/atlas/button tharpep/atlas/list
+```
+
+Add `pryce-base` first: it sets the tokens, and an item added later skips tokens that already
+exist. Pin a commit with `#<sha>` for a reproducible install. `starters/README.md` lists the items.
 
 ## Rules
 

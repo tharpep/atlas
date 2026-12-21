@@ -5,6 +5,7 @@
 ## Catalog
 
 - [Atlas](catalog/atlas.yml): Maps my own tools, outside references and learnings, with a generated index agents read first.
+- [Pryce registry](catalog/pryce-registry.yml): My UI kit as a shadcn registry with design tokens, 18 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add.
 
 ## References
 
