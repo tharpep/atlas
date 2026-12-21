@@ -1,0 +1,12 @@
+id: game-ui-database
+title: Game UI Database
+url: https://www.gameuidatabase.com
+kind: gallery
+topics: [game-ui]
+status: reference
+checked: 2026-12-21
+take: >-
+  Searchable library of game interface screenshots and videos. Edd Coates's free site had over
+  55,000 screenshots at its August 2024 relaunch, filterable by screen type, HUD element, pattern
+  and colour, with video. Automated fetches get a 403; open it in a browser.
+applies_to: []

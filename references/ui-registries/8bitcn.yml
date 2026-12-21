@@ -1,0 +1,13 @@
+id: 8bitcn
+title: 8bitcn
+url: https://www.8bitcn.com
+kind: registry
+topics: [ui-registries, game-ui]
+status: reference
+license: MIT
+checked: 2026-12-21
+take: >-
+  Retro 8-bit shadcn components, with health and mana bars and a quest log block. Install is `shadcn
+  add @8bitcn/<item>`; v2 advertises 35 blocks including stat cards and a player status panel.
+  Tailwind version is not stated, so check before mixing it with Tailwind 4.
+applies_to: []

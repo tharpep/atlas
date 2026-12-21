@@ -1,0 +1,13 @@
+id: carbon
+title: Carbon Design System
+url: https://carbondesignsystem.com
+kind: design-system
+topics: [design-systems]
+status: reference
+checked: 2026-12-21
+take: >-
+  IBM's design system, with dashboard and data visualization guidance. Its dashboards page separates
+  presentation dashboards (few KPIs, strong hierarchy) from exploration ones (linked charts,
+  consistent legends). It also has data tables, themes and an MCP for tokens; the page names no
+  license.
+applies_to: []

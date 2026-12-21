@@ -1,0 +1,12 @@
+id: component-gallery
+title: The Component Gallery
+url: https://component.gallery
+kind: gallery
+topics: [ui-patterns]
+status: reference
+checked: 2026-12-21
+take: >-
+  Interface components compared across 91 design systems. It lists 60 components with alternative
+  names and 2,563 examples, which settles what to call a pattern and how others build it. Free to
+  browse; the page states no license.
+applies_to: []

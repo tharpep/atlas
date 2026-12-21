@@ -1,0 +1,13 @@
+id: shadcn-registry-directory
+title: shadcn registry directory
+url: https://ui.shadcn.com/docs/directory
+kind: directory
+topics: [ui-registries]
+status: reference
+checked: 2026-12-21
+take: >-
+  Directory of community shadcn registries, with a health score for each. Start here to find a
+  registry before hand-building a component; its registries.json lists over 600 and the page warns
+  to review code on installation. The registry docs also cover namespaced installs and an MCP
+  server.
+applies_to: []

@@ -1,0 +1,14 @@
+id: dashboardblocks
+title: Dashboard Blocks
+url: https://www.dashboardblocks.com
+kind: registry
+topics: [ui-registries, dashboards]
+status: borrowing
+license: MIT
+checked: 2026-12-21
+take: >-
+  Dashboard blocks for shadcn: KPIs, charts, tables and usage meters. The page lists 544 blocks in
+  67 families, each installed alone with the shadcn CLI, for Base UI, Radix UI or React Aria. Free
+  blocks are MIT and a Pro tier is paid; Tailwind version and phone behaviour are not stated, so
+  test on a phone first.
+applies_to: []

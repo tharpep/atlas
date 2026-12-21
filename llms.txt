@@ -38,6 +38,11 @@ yylo: A command-line orchestrator for coding agents with receipt-backed reposito
 public-apis: Free APIs in tables with auth, HTTPS and CORS columns
 ## code-graphs
 understand-anything: Turns a repo into a graph with layers and a guided tour
+## design-systems
+carbon: IBM's design system, with dashboard and data visualization guidance
+geist: Vercel's design system: colors, typography and React components
+material-3: Material 3 adaptive layout: window size classes and canonical layouts
+radix-themes: Pre-styled Radix components with a scaling setting for density
 ## evals
 agentif: A benchmark of long, constraint-heavy instructions from real agent applications
 artificial-analysis: Third-party model benchmarks and prices
@@ -55,6 +60,9 @@ tnt-llm: Builds a label taxonomy from unstructured text with LLMs
 ## finance
 actual-budget: Open-source budgeting app
 frankfurter: Exchange rates and time series with no key
+## game-ui
+game-ui-database: Searchable library of game interface screenshots and videos
+interface-in-game: Game UI screenshots sorted by genre, theme and UI element
 ## homelab
 awesome-open-source-alternatives: Maps SaaS products to open-source replacements
 awesome-selfhosted: The catalogue of services to run on the homelab
@@ -76,6 +84,21 @@ learnharness: A desktop tutoring app
 system-design-primer: Caching, queues, consistency and database scaling, with worked design exercises that include a personal-finance app
 system-design-primer-standalone: A copy of the primer frozen at one commit
 the-algorithms: One algorithm per file in about 60 languages
+## ui-patterns
+component-gallery: Interface components compared across 91 design systems
+dashboard-design-patterns: Research-backed dashboard design patterns with downloadable cheatsheets
+mobbin: Searchable library of real app screens and flows
+page-flows: Recorded user flows from iOS, Android and web products
+refero: Screen and flow library for web and iOS products, with an MCP server
+## ui-registries
+8bitcn: Retro 8-bit shadcn components, with health and mana bars and a quest log block
+critui: Game HUD components for shadcn, in eight switchable styles
+dashboardblocks: Dashboard blocks for shadcn: KPIs, charts, tables and usage meters
+ikada: Dense dashboard components and blocks on Tailwind v4 and Base UI
+kibo-ui: Kanban, Gantt, table and tree components for shadcn
+registry-directory: Cross-registry search for shadcn components, run apart from shadcn
+reui: Large shadcn registry with a free data grid and paid Pro blocks
+shadcn-registry-directory: Directory of community shadcn registries, with a health score for each
 ## visuals
 baymard-line-length: Baymard's research on body-text line length
 github-primer: GitHub's design system

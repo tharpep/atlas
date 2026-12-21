@@ -1,0 +1,12 @@
+id: dashboard-design-patterns
+title: Dashboard Design Patterns
+url: https://dashboarddesignpatterns.github.io
+kind: guide
+topics: [ui-patterns, dashboards]
+status: reference
+checked: 2026-12-21
+take: >-
+  Research-backed dashboard design patterns with downloadable cheatsheets. It comes from an IEEE VIS
+  2023 paper led by Benjamin Bach at the University of Edinburgh. The page gives no pattern count or
+  license.
+applies_to: []

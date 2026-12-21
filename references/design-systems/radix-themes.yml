@@ -1,0 +1,12 @@
+id: radix-themes
+title: Radix Themes
+url: https://www.radix-ui.com/themes/docs/overview/getting-started
+kind: design-system
+topics: [design-systems]
+status: reference
+checked: 2026-12-21
+take: >-
+  Pre-styled Radix components with a scaling setting for density. One Theme prop scales space, font
+  size and line height together (90% to 110%), over a nine-step space scale of 4px to 64px. Borrow
+  the single density knob; the page does not state a license.
+applies_to: []

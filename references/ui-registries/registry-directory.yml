@@ -1,0 +1,12 @@
+id: registry-directory
+title: registry.directory
+url: https://registry.directory
+kind: directory
+topics: [ui-registries]
+status: reference
+checked: 2026-12-21
+take: >-
+  Cross-registry search for shadcn components, run apart from shadcn. It finds which registry holds
+  a component; items.json and directory.json are machine-readable and installs still go through the
+  shadcn CLI. Some listed registries sell paid tiers.
+applies_to: []
