@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type KeyboardEvent } from "react";
 
 import { cn } from "@/lib/utils";
 import { autoLayout } from "./autoLayout";
@@ -33,15 +33,20 @@ export function GraphView({ graph, label, selected, onSelect, className }: Graph
           return (
             <g
               key={node.id}
-              role="button"
-              tabIndex={0}
               aria-label={node.label}
-              aria-pressed={active}
-              className="cursor-pointer outline-none focus-visible:[&>rect]:stroke-primary"
-              onClick={() => onSelect?.(node.id)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") onSelect?.(node.id);
-              }}
+              {...(onSelect && {
+                role: "button",
+                tabIndex: 0,
+                "aria-pressed": active,
+                onClick: () => onSelect(node.id),
+                onKeyDown: (e: KeyboardEvent<SVGGElement>) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelect(node.id);
+                  }
+                },
+              })}
+              className={cn("outline-none focus-visible:[&>rect]:stroke-primary", onSelect && "cursor-pointer")}
             >
               <rect
                 x={box.x}

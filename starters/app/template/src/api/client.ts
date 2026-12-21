@@ -23,6 +23,11 @@ export interface ClientOptions {
 
 const ABSOLUTE = /^https?:\/\//;
 
+function isUnder(baseUrl: string, url: string): boolean {
+  const base = baseUrl.replace(/\/+$/, "");
+  return url === base || url.startsWith(`${base}/`) || url.startsWith(`${base}?`);
+}
+
 function joinUrl(baseUrl: string, path: string): string {
   if (ABSOLUTE.test(path)) return path;
   return `${baseUrl.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
@@ -35,9 +40,10 @@ export function createClient(opts: ClientOptions) {
     body: unknown,
     init: RequestInitExtra<T> = {}
   ): Promise<T> {
+    const url = joinUrl(opts.baseUrl, path);
     const headers: Record<string, string> = { ...opts.headers };
     const key = opts.getKey?.();
-    if (key) headers["X-API-Key"] = key;
+    if (key && isUnder(opts.baseUrl, url)) headers["X-API-Key"] = key;
 
     let payload: BodyInit | undefined;
     if (body instanceof FormData) {
@@ -48,7 +54,7 @@ export function createClient(opts: ClientOptions) {
     }
     Object.assign(headers, init.headers);
 
-    const res = await fetch(joinUrl(opts.baseUrl, path), {
+    const res = await fetch(url, {
       method,
       headers,
       body: payload,

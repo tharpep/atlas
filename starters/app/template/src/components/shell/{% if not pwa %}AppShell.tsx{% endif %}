@@ -11,15 +11,15 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
   return (
     <Page>
       <header className="flex items-center gap-4 border-b border-line bg-surface px-4 py-2.5 md:px-8">
-        <span className="font-display text-title text-ink">{title}</span>
-        <nav aria-label="Main" className="flex gap-1">
+        <span className="min-w-0 truncate font-display text-title text-ink">{title}</span>
+        <nav aria-label="Main" className="flex shrink-0 gap-1">
           {NAV.map(({ path, label }) => (
             <a
               key={path}
               href={`#${path}`}
               aria-current={route === path ? "page" : undefined}
               className={cn(
-                "rounded-md px-2.5 py-1 text-meta text-ink-2 transition-colors hover:text-ink",
+                "flex min-h-[var(--tap-min)] items-center rounded-md px-2.5 text-meta desk:min-h-0 desk:py-1 text-ink-2 transition-colors hover:text-ink",
                 route === path && "bg-raised font-medium text-ink"
               )}
             >
@@ -27,7 +27,7 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
             </a>
           ))}
         </nav>
-        <div className="ml-auto">
+        <div className="ml-auto shrink-0">
           <ThemeToggle orientation="horizontal" />
         </div>
       </header>

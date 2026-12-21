@@ -39,7 +39,7 @@ export function PhoneShell({ title, children }: { title: string; children: React
   return (
     <div className="flex h-dvh bg-bg phone:flex-col desk:flex-row">
       <header className="flex items-center border-b border-line bg-surface px-4 pt-[env(safe-area-inset-top)] desk:hidden">
-        <span className="py-2.5 font-display text-title text-ink">{title}</span>
+        <span className="min-w-0 truncate py-2.5 font-display text-title text-ink">{title}</span>
         <div className="ml-auto">
           <ThemeToggle orientation="horizontal" />
         </div>
@@ -56,7 +56,7 @@ export function PhoneShell({ title, children }: { title: string; children: React
       </nav>
       <main className="min-h-0 min-w-0 flex-1">
         <Page>
-          <PageBody>{children}</PageBody>
+          <PageBody className="pb-5">{children}</PageBody>
         </Page>
       </main>
       <nav

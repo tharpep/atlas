@@ -13,7 +13,7 @@ if (!outArg) {
 const out = path.resolve(outArg);
 const port = Number(portArg ?? 8765);
 
-const build = spawnSync("pnpm", ["dlx", "shadcn@latest", "build", "./registry.json", "-o", out], {
+const build = spawnSync("pnpm", ["dlx", "shadcn@4", "build", "./registry.json", "-o", out], {
   cwd: root,
   stdio: "inherit",
   shell: process.platform === "win32",
@@ -33,7 +33,7 @@ for (const name of fs.readdirSync(out)) {
 http
   .createServer((req, res) => {
     const file = path.join(out, path.basename(req.url ?? ""));
-    if (!fs.existsSync(file)) {
+    if (!fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
       res.writeHead(404).end();
       return;
     }

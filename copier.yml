@@ -24,6 +24,14 @@ _message_after_copy: |
     3. Run: pnpm dev
   {% endif %}
 
+_message_after_update: |
+  {% if starter == 'app' %}
+  Updated [[ project_name ]].
+
+  If you turned a piece on, run: pnpm install && pnpm kit
+  Check src/index.css: it is a template file that the kit rewrites, so template edits to it are merged.
+  {% endif %}
+
 starter:
   type: str
   help: Which starter to copy.

@@ -1,7 +1,7 @@
 # App starter
 
 A Copier template for a web app: Vite, React 19, TypeScript and Tailwind 4 on the Pryce UI kit.
-Copier owns the scaffold and shadcn owns the kit, so `copier update` never touches kit files.
+Copier owns the scaffold and shadcn owns the kit. Kit files are not template files, so `copier update` leaves them alone, except `src/index.css`: the kit rewrites it and an update merges template edits into your copy. After an update that turns a piece on, run `pnpm install && pnpm kit`.
 
 ```sh
 pip install "copier>=9,<10"
@@ -29,7 +29,7 @@ live in the repository root's `copier.yml`, and `_subdirectory` points at
 - An app shell on the kit's `page` pattern, a `Home` page that polls the API with `useVisiblePoll`,
   and a `Kit` page that shows the installed kit items in light and dark.
 - The frontend gate: `eslint.config.js` and `frontend-gate.json` reject off-scale type sizes,
-  `text-muted` for text and raw form elements. Kit folders are not linted.
+  `text-muted` for text and raw form elements. `src/components/ui`, `system` and `theme` come from the kit and are not linted; hooks and `src/lib/utils.ts` are.
 - `components.json` and `pnpm kit`, which runs `shadcn add` for the kit items the app uses.
 
 ## The kit
@@ -38,8 +38,12 @@ live in the repository root's `copier.yml`, and `_subdirectory` points at
 `error-boundary`, `facts`, `list`, `note`, `page`, `status-pill`, `theme`, `use-is-mobile` and
 `use-visible-poll`, plus `chart` when `charts` is on. It reads `tharpep/atlas`. Set
 `ATLAS_REGISTRY` to a URL to read the items from there; CI serves the pull request's own registry
-files with `starters/registry/scripts/serve-registry.mjs`. Re-running `pnpm kit` skips files that
-exist, so local edits to a kit file stay.
+files with `starters/registry/scripts/serve-registry.mjs`. Items are pinned to the template commit
+(`#<sha>`, from `_copier_conf.vcs_ref_hash`), and only the listed items are pinned: their
+`registryDependencies` resolve against `main`. A copy from a local or dirty template has a commit
+GitHub does not know, so `pnpm kit` fails with a hint; set `ATLAS_REF=main` or `ATLAS_REGISTRY`.
+`kit.mjs` runs the `bin` that shadcn's `package.json` names. A re-run skips files that exist, so
+local edits to a kit file stay. Commit the kit files; the generated CI does not run `pnpm kit`.
 
 ## Questions
 
@@ -48,7 +52,7 @@ exist, so local edits to a kit file stay.
 | `project_name` | `example-app` | Package name, title, manifest and the Tauri identifier. |
 | `api_base_url` | `http://localhost:8000` | The API client's base URL when `VITE_API_URL` is unset. |
 | `pwa` | no | A phone shell (bottom bar on `phone:`, side rail on `desk:`), `manifest.webmanifest`, an icon, theme-color meta and safe-area insets. No service worker. |
-| `tauri` | no | `src-tauri/` (Tauri v2), `@tauri-apps/api`, `@tauri-apps/cli` and `isTauri()`. It needs Rust. |
+| `tauri` | no | `src-tauri/` (Tauri v2, `csp: null`), `@tauri-apps/api`, `@tauri-apps/cli` and `isTauri()`. It needs Rust. |
 | `widgets` | no | `defineWidget`, `createCatalog`, `WidgetRenderer`, a fallback card and one example widget. |
 | `charts` | no | `recharts` and `TrendChart`, on the kit's tokens, with an example on the Kit page. |
 | `graph` | no | `@dagrejs/dagre`, `autoLayout` (left to right) and `GraphView`, an SVG view. |
@@ -57,7 +61,8 @@ exist, so local edits to a kit file stay.
 
 The icons in `src-tauri/icons` are placeholders so the project builds. Run
 `pnpm tauri icon public/icon.svg` to replace them. The bundle identifier is
-`com.example.<project_name>`; change it in `tauri.conf.json` before you ship.
+`com.example.<project_name>`; change it in `tauri.conf.json` before you ship. The same file sets
+`csp: null`, so the webview has no content security policy until you add one.
 
 ## Template sources
 

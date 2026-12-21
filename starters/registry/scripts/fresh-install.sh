@@ -7,7 +7,7 @@ port=${PORT:-8765}
 mkdir -p "$work"
 work=$(cd "$work" && pwd)
 
-(cd "$root" && pnpm dlx shadcn@latest build ./registry.json -o "$work/r")
+(cd "$root" && pnpm dlx shadcn@4 build ./registry.json -o "$work/r")
 
 if [ -z "${REGISTRY_REF:-}" ]; then
 node - "$work/r" "$port" <<'NODE'
@@ -32,7 +32,7 @@ const path = require("path");
 const [dir, port] = process.argv.slice(1);
 http.createServer((req, res) => {
   const file = path.join(dir, path.basename(req.url));
-  if (!fs.existsSync(file)) { res.writeHead(404).end(); return; }
+  if (!fs.statSync(file, { throwIfNoEntry: false })?.isFile()) { res.writeHead(404).end(); return; }
   res.writeHead(200, { "content-type": "application/json" }).end(fs.readFileSync(file));
 }).listen(Number(port), "127.0.0.1");
 ' "$work/r" "$port" &
@@ -71,7 +71,7 @@ for (const file of ["tsconfig.json", "tsconfig.app.json"]) {
 }
 set_paths
 
-pnpm dlx shadcn@latest init --template vite --base base --defaults --yes
+pnpm dlx shadcn@4 init --template vite --base base --defaults --yes
 
 # TypeScript 7 removed baseUrl, and shadcn init still writes it.
 set_paths
@@ -81,7 +81,7 @@ if [ -z "${REGISTRY_REF:-}" ]; then
 else
   urls=$(for item in ${REGISTRY_ITEMS:?set REGISTRY_ITEMS with REGISTRY_REF}; do echo "tharpep/atlas/$item#$REGISTRY_REF"; done)
 fi
-pnpm dlx shadcn@latest add $urls --yes --overwrite
+pnpm dlx shadcn@4 add $urls --yes --overwrite
 
 node - "$work/r" "${REGISTRY_REF:-}" <<'NODE'
 const fs = require("fs");
