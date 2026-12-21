@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, [[ runner_label ]]]
+    runs-on: [self-hosted, "[[ runner_label ]]"]
     steps:
       - name: Remember the running commit
         id: prev

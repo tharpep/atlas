@@ -44,7 +44,7 @@ Read from the environment, or from `.env` in the working directory.
 | `app/routers/health.py` | `[[ health_path ]]`, public, runs `SELECT 1`. |
 | `app/routers/items.py` | An authenticated example route over the `items` table. Replace it. |
 {% if rate_limiting %}
-| `app/rate_limit.py` | The slowapi `limiter`. Decorate a route with `@limiter.limit("60/minute")` and give it a `request: Request` parameter. |
+| `app/rate_limit.py` | The slowapi `limiter`. Nothing is limited until a route has `@limiter.limit("60/minute")` and a `request: Request` parameter. Behind a reverse proxy it sees the proxy's address, unless the forwarded headers are trusted. |
 {% endif %}
 {% if cursor_pagination %}
 | `app/pagination.py` | `encode_cursor()`, `decode_cursor()` and `paginate()` for keyset pages. |
@@ -70,10 +70,22 @@ doesn't, the job returns to the previous commit and fails.
 One-time host setup:
 
 1. Install a runner in the repository's checkout directory with the label `[[ runner_label ]]`.
-2. Install Poetry for the runner's user, and let it run `sudo systemctl restart [[ unit_name ]]`.
-3. Create `[[ unit_name ]].service` to run
+2. Install Poetry for the runner's user.
+3. Let the runner's user restart the unit, and nothing else, with one sudoers line (check the path
+   with `command -v systemctl`; edit with `visudo`):
+
+   ```
+   <runner user> ALL=(root) NOPASSWD: /usr/bin/systemctl restart [[ unit_name ]]
+   ```
+
+4. Create `[[ unit_name ]].service` to run
    `poetry run uvicorn app.main:app --host 127.0.0.1 --port [[ port ]]` from the checkout, with
-   the settings above in its environment.
+   the settings above in its environment. It binds `127.0.0.1`; change `--host` if other hosts
+   call the service.
+
+A self-hosted runner executes whatever workflow a pull request carries. On a public repository,
+in Settings > Actions > General, set "Require approval for all external contributors", or keep
+the repository private. Without it, a fork's pull request can run its own workflow on this host.
 
 ## Tests
 
