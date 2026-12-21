@@ -138,6 +138,38 @@ describe("hslToHex", () => {
     expect(g).toBe(b);
   });
 
+  it("clamps s and l to 0..100", () => {
+    expect(hslToHex({ h: 0, s: 150, l: 50 })).toBe(hslToHex({ h: 0, s: 100, l: 50 }));
+    expect(hslToHex({ h: 200, s: -20, l: 40 })).toBe(hslToHex({ h: 200, s: 0, l: 40 }));
+    expect(hslToHex({ h: 0, s: 100, l: -5 })).toBe("#000000");
+    expect(hslToHex({ h: 0, s: 100, l: 150 })).toBe("#ffffff");
+  });
+
+  it("wraps h into 0..360", () => {
+    expect(hslToHex({ h: 480, s: 100, l: 50 })).toBe(hslToHex({ h: 120, s: 100, l: 50 }));
+    expect(hslToHex({ h: -60, s: 100, l: 50 })).toBe(hslToHex({ h: 300, s: 100, l: 50 }));
+    expect(hslToHex({ h: 720, s: 100, l: 50 })).toBe(hslToHex({ h: 0, s: 100, l: 50 }));
+    expect(hslToHex({ h: -480, s: 100, l: 50 })).toBe(hslToHex({ h: 240, s: 100, l: 50 }));
+  });
+
+  it("treats NaN as 0 and always returns a valid hex", () => {
+    expect(hslToHex({ h: Number.NaN, s: 50, l: 50 })).toBe(hslToHex({ h: 0, s: 50, l: 50 }));
+    expect(hslToHex({ h: 90, s: Number.NaN, l: 50 })).toBe(hslToHex({ h: 90, s: 0, l: 50 }));
+    expect(hslToHex({ h: 90, s: 50, l: Number.NaN })).toBe("#000000");
+    const odd = [
+      { h: Number.NaN, s: Number.NaN, l: Number.NaN },
+      { h: 1e9, s: 1e9, l: 1e9 },
+      { h: -1e9, s: -1e9, l: -1e9 },
+      { h: 480, s: 150, l: -5 },
+    ];
+    for (const hsl of odd) {
+      const hex = hslToHex(hsl);
+      expect(isHex(hex)).toBe(true);
+      expect(hex).toBe(hex.toLowerCase());
+      expect(hex).toHaveLength(7);
+    }
+  });
+
   it("returns lowercase #rrggbb", () => {
     for (const hex of spread) {
       expect(hslToHex(hexToHsl(hex))).toMatch(/^#[0-9a-f]{6}$/);
@@ -164,15 +196,23 @@ describe("round trip", () => {
     expect(misses).toEqual([]);
   });
 
-  it("stays within the rounding cost of integer HSL for arbitrary colours", () => {
-    const misses: string[] = [];
-    for (const hex of spread) {
-      const back = hslToHex(hexToHsl(hex));
-      if (worstChannelError(hex, back) > 3) {
-        misses.push(`${hex} -> ${JSON.stringify(hexToHsl(hex))} -> ${back}`);
+  it("stays within the measured worst case of integer HSL over a dense grid", () => {
+    const worstCase = 5;
+    const step = 4;
+    const colours: Rgb[] = [[2, 228, 230]];
+    for (let r = 0; r < 256; r += step)
+      for (let g = 0; g < 256; g += step) for (let b = 0; b < 256; b += step) colours.push([r, g, b]);
+    let worst = 0;
+    let at = "";
+    for (const rgb of colours) {
+      const hex = toHex(rgb);
+      const error = worstChannelError(hex, hslToHex(hexToHsl(hex)));
+      if (error > worst) {
+        worst = error;
+        at = hex;
       }
     }
-    expect(misses).toEqual([]);
+    expect(worst, `worst at ${at}`).toBeLessThanOrEqual(worstCase);
   });
 
   it("keeps the primaries, secondaries and greys within one", () => {

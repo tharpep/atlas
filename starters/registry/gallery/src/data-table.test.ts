@@ -132,6 +132,59 @@ describe("sortRows", () => {
     expect(ids(sortRows(dates, "when", "desc"))).toEqual([2, 3, 1]);
   });
 
+  it("puts NaN and invalid dates last together with null and undefined", () => {
+    const rows = [
+      row(1, { qty: Number.NaN }),
+      row(2, { qty: 5 }),
+      row(3, { qty: null }),
+      row(4, { qty: 1 }),
+      row(5, { qty: undefined }),
+    ];
+    for (const dir of ["asc", "desc"] as const) {
+      const out = ids(sortRows(rows, "qty", dir));
+      expect(out.slice(0, 2)).toEqual(dir === "asc" ? [4, 2] : [2, 4]);
+      expect(out.slice(2).sort()).toEqual([1, 3, 5]);
+    }
+    const dates = [
+      row(1, { when: new Date(Number.NaN) }),
+      row(2, { when: new Date(2024, 5, 1) }),
+      row(3, { when: null }),
+      row(4, { when: new Date(2020, 5, 1) }),
+    ];
+    for (const dir of ["asc", "desc"] as const) {
+      const out = ids(sortRows(dates, "when", dir));
+      expect(out.slice(0, 2)).toEqual(dir === "asc" ? [4, 2] : [2, 4]);
+      expect(out.slice(2).sort()).toEqual([1, 3]);
+    }
+  });
+
+  it("gives the same order when sorted twice", () => {
+    const rows = [
+      row(1, { qty: Number.NaN }),
+      row(2, { qty: 5 }),
+      row(3, { qty: null }),
+      row(4, { qty: Number.NaN }),
+      row(5, { qty: 5 }),
+      row(6, { qty: undefined }),
+      row(7, { qty: 1 }),
+    ];
+    for (const dir of ["asc", "desc"] as const) {
+      const once = sortRows(rows, "qty", dir);
+      expect(ids(sortRows(once, "qty", dir))).toEqual(ids(once));
+      expect(ids(sortRows(rows, "qty", dir))).toEqual(ids(once));
+    }
+    const dates = [
+      row(1, { when: new Date(Number.NaN) }),
+      row(2, { when: new Date(Number.NaN) }),
+      row(3, { when: null }),
+      row(4),
+    ];
+    for (const dir of ["asc", "desc"] as const) {
+      const once = sortRows(dates, "when", dir);
+      expect(ids(sortRows(once, "when", dir))).toEqual(ids(once));
+    }
+  });
+
   it("keeps all-empty rows in input order", () => {
     const rows = [row(1, { qty: null }), row(2, { qty: undefined }), row(3, { qty: null })];
     expect(ids(sortRows(rows, "qty", "asc"))).toEqual([1, 2, 3]);
@@ -211,6 +264,49 @@ describe("filterRows", () => {
   it("keeps matching rows in their input order", () => {
     const shuffled = [rows[2], rows[0], rows[3]];
     expect(ids(filterRows(shuffled, "alpha", ["name", "group"]))).toEqual([3, 1, 4]);
+  });
+
+  it("never matches object values that are not dates", () => {
+    interface Boxed {
+      id: number;
+      meta: object;
+      list: number[];
+    }
+    const boxed: Boxed[] = [
+      { id: 1, meta: { a: 1 }, list: [1, 2] },
+      { id: 2, meta: {}, list: [] },
+    ];
+    expect(filterRows(boxed, "object", ["meta"])).toEqual([]);
+    expect(filterRows(boxed, "obj", ["meta"])).toEqual([]);
+    expect(filterRows(boxed, "1", ["list"])).toEqual([]);
+    expect(filterRows(boxed, "1,2", ["list"])).toEqual([]);
+  });
+
+  it("matches dates on their ISO date", () => {
+    const dated = [
+      row(1, { when: new Date("2024-03-05T12:00:00Z") }),
+      row(2, { when: new Date("2023-11-20T12:00:00Z") }),
+      row(3, { when: null }),
+    ];
+    expect(ids(filterRows(dated, "2024-03-05", ["when"]))).toEqual([1]);
+    expect(ids(filterRows(dated, "2024-03", ["when"]))).toEqual([1]);
+    expect(ids(filterRows(dated, "2023", ["when"]))).toEqual([2]);
+    expect(ids(filterRows(dated, "2024-03-06", ["when"]))).toEqual([]);
+  });
+
+  it("matches without regard to accents", () => {
+    const words = [
+      row(1, { name: "Caf\u00e9" }),
+      row(2, { name: "cafe" }),
+      row(3, { name: "Zo\u00eb" }),
+      row(4, { name: "plain" }),
+    ];
+    expect(ids(filterRows(words, "cafe", ["name"]))).toEqual([1, 2]);
+    expect(ids(filterRows(words, "caf\u00e9", ["name"]))).toEqual([1, 2]);
+    expect(ids(filterRows(words, "CAF\u00c9", ["name"]))).toEqual([1, 2]);
+    expect(ids(filterRows(words, "zoe", ["name"]))).toEqual([3]);
+    expect(ids(filterRows(words, "e", ["name"]))).toEqual([1, 2, 3]);
+    expect(ids(filterRows(words, "\u00e9", ["name"]))).toEqual([1, 2, 3]);
   });
 
   it("leaves the input untouched and returns a new array", () => {
