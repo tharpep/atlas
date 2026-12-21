@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const items = [
@@ -26,31 +27,36 @@ const items = [
 {% endif %}
 ];
 
-const ui = (name) => [`src/components/ui/${name}.tsx`];
-const system = (name) => [`src/components/system/${name}.tsx`];
 const files = {
   "pryce-base": [],
   utils: ["src/lib/utils.ts"],
   tone: ["src/components/system/tone.ts"],
-  badge: ui("badge"),
-  button: ui("button"),
-  card: ui("card"),
-  chart: ui("chart"),
-  input: ui("input"),
-  switch: ui("switch"),
-  "empty-state": system("empty-state"),
-  "error-boundary": system("error-boundary"),
-  facts: system("facts"),
-  list: system("list"),
-  note: system("note"),
-  page: system("page"),
-  "status-pill": system("status-pill"),
+  badge: ["src/components/ui/badge.tsx"],
+  button: ["src/components/ui/button.tsx"],
+  card: ["src/components/ui/card.tsx"],
+  chart: ["src/components/ui/chart.tsx"],
+  input: ["src/components/ui/input.tsx"],
+  switch: ["src/components/ui/switch.tsx"],
+  "empty-state": ["src/components/system/empty-state.tsx"],
+  "error-boundary": ["src/components/system/error-boundary.tsx"],
+  facts: ["src/components/system/facts.tsx"],
+  list: ["src/components/system/list.tsx"],
+  note: ["src/components/system/note.tsx"],
+  page: ["src/components/system/page.tsx"],
+  "status-pill": ["src/components/system/status-pill.tsx"],
   theme: ["src/components/theme/theme-provider.tsx", "src/components/theme/theme-toggle.tsx"],
   "use-is-mobile": ["src/hooks/use-is-mobile.ts"],
   "use-visible-poll": ["src/hooks/use-visible-poll.ts"],
 };
 
+const root = fileURLToPath(new URL("..", import.meta.url));
+
 const requested = process.argv.slice(2);
+const flag = requested.find((arg) => arg.startsWith("-"));
+if (flag) {
+  console.error(`pnpm kit takes item names, not options (${flag}). To overwrite changed kit files, set ATLAS_KIT_OVERWRITE=1.`);
+  process.exit(2);
+}
 const names = requested.length > 0 ? requested : items;
 
 const pin = process.env.ATLAS_REF ?? "[[ _copier_conf.vcs_ref_hash or '' ]]";
@@ -66,20 +72,20 @@ const shadcn = fileURLToPath(new URL(typeof bin === "string" ? bin : bin.shadcn,
 
 const overwrite = process.env.ATLAS_KIT_OVERWRITE === "1";
 const args = [shadcn, "add", ...refs, "--yes", ...(overwrite ? ["--overwrite"] : [])];
-const run = spawnSync(process.execPath, args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
+const run = spawnSync(process.execPath, args, { cwd: root, stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
 process.stdout.write(run.stdout ?? "");
 
 if (run.status !== 0 && pin && !registry) {
   console.error(`The kit at ${pin} did not install. Set ATLAS_REF=main to use the latest kit, or ATLAS_REGISTRY to a URL.`);
 }
-const missing = names.flatMap((name) => files[name] ?? []).filter((file) => !existsSync(file));
+const missing = names.flatMap((name) => files[name] ?? []).filter((file) => !existsSync(join(root, file)));
+const differs = /already exists/.test(run.stdout ?? "");
 if (missing.length > 0) {
   console.error(`The kit did not write these files:\n${missing.map((file) => `  ${file}`).join("\n")}`);
-  if (/already exists/.test(run.stdout ?? "")) {
-    console.error("A kit file differs from the registry, and shadcn stopped at its overwrite prompt.");
-    console.error("shadcn may already have added dependencies to package.json, but it wrote no files.");
-    console.error("Restore that file, or set ATLAS_KIT_OVERWRITE=1 to overwrite every file in this run.");
-  }
-  process.exit(1);
 }
-process.exit(run.status ?? 1);
+if (differs) {
+  console.error("A kit file differs from the registry, and shadcn stopped at its overwrite prompt.");
+  console.error("It may already have changed package.json and src/index.css.");
+  console.error("Restore that file, or set ATLAS_KIT_OVERWRITE=1 to overwrite every file in this run.");
+}
+process.exit(missing.length > 0 || differs ? 1 : (run.status ?? 1));

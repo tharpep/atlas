@@ -42,7 +42,7 @@ files with `starters/registry/scripts/serve-registry.mjs`. Items are pinned to t
 (`#<sha>`, from `_copier_conf.vcs_ref_hash`), and only the listed items are pinned: their
 `registryDependencies` resolve against `main`. A copy from a local or dirty template has a commit
 GitHub does not know, so `pnpm kit` fails with a hint; set `ATLAS_REF=main` or `ATLAS_REGISTRY`.
-`kit.mjs` runs the `bin` that shadcn's `package.json` names. `pnpm kit <item>` adds just those items, pinned the same way, and no arguments adds them all. A re-run skips kit files that match the registry. If one differs, shadcn stops at its overwrite prompt before writing any file, though it may already have added dependencies. `pnpm kit` then checks that every file it expected exists, names the missing ones and exits 1; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every file in that run. Commit the kit files; the generated CI does not run `pnpm kit`.
+`kit.mjs` runs the `bin` that shadcn's `package.json` names. `pnpm kit <item>` adds just those items, pinned the same way, and no arguments adds them all. A re-run skips kit files that match the registry. If one differs, shadcn stops at its overwrite prompt, though it may already have changed `package.json` and `src/index.css`. Whenever shadcn reports a file that already exists, `pnpm kit` exits 1 and names any expected files that are missing; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every file in that run. Options such as `--overwrite` are rejected. Commit the kit files; the generated CI does not run `pnpm kit`.
 
 ## Questions
 

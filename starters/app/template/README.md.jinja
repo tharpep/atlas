@@ -14,7 +14,7 @@ own `registryDependencies` resolve against `main`, which `kit.mjs` mostly avoids
 the app needs. A pin that does not exist on GitHub, such as one from a local template copy, fails
 with a hint: set `ATLAS_REF=main` for the latest kit, or `ATLAS_REGISTRY` to a URL to read the items
 from there instead. Run `pnpm kit` once and commit the kit files with the rest; CI builds what is
-committed. `pnpm kit <item>` adds just those items, pinned the same way, and no arguments adds them all. A re-run skips kit files that match the registry. If one differs, shadcn stops at its overwrite prompt before writing any file, though it may already have added dependencies. `pnpm kit` then checks that every file it expected exists, names the missing ones and exits 1; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every file in that run. Kit files land in `src/components`,
+committed. `pnpm kit <item>` adds just those items, pinned the same way, and no arguments adds them all. A re-run skips kit files that match the registry. If one differs, shadcn stops at its overwrite prompt, though it may already have changed `package.json` and `src/index.css`. Whenever shadcn reports a file that already exists, `pnpm kit` exits 1 and names any expected files that are missing; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every file in that run. Options such as `--overwrite` are rejected. Kit files land in `src/components`,
 `src/hooks` and `src/lib`, and the tokens land in `src/index.css`. Add more with
 `pnpm exec shadcn add tharpep/atlas/<item>`.
 
