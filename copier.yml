@@ -1,5 +1,5 @@
 _min_copier_version: "9.0.0"
-_subdirectory: template
+_subdirectory: "starters/[[ starter ]]/template"
 _envops:
   variable_start_string: "[["
   variable_end_string: "]]"
@@ -7,6 +7,7 @@ _envops:
   lstrip_blocks: true
   keep_trailing_newline: true
 _message_after_copy: |
+  {% if starter == 'service' %}
   Created [[ project_name ]] in [[ _copier_conf.dst_path ]].
 
   Next:
@@ -14,8 +15,17 @@ _message_after_copy: |
     2. Run: poetry run pytest -q
     3. Commit poetry.lock with the rest.
     4. Read README.md for the runner, systemd unit and database setup.
+  {% endif %}
+
+starter:
+  type: str
+  help: Which starter to copy.
+  choices:
+    A FastAPI and Postgres service for the homelab: service
+  default: service
 
 project_name:
+  when: "[[ starter == 'service' ]]"
   type: str
   help: Service name, lowercase with hyphens. Used for the package name and defaults below.
   default: example-service
@@ -25,6 +35,7 @@ project_name:
     {% endif %}
 
 package_description:
+  when: "[[ starter == 'service' ]]"
   type: str
   help: One line describing the service, 80 characters at most, without quotes or backslashes.
   default: An example FastAPI service on the homelab.
@@ -34,6 +45,7 @@ package_description:
     {% endif %}
 
 port:
+  when: "[[ starter == 'service' ]]"
   type: int
   help: Port uvicorn listens on. The deploy health check calls it on 127.0.0.1.
   default: 8000
@@ -43,6 +55,7 @@ port:
     {% endif %}
 
 migration_table:
+  when: "[[ starter == 'service' ]]"
   type: str
   help: Table that records applied migrations. Keep it unique per service when services share a database.
   default: "[[ project_name | replace('-', '_') ]]_schema_migrations"
@@ -52,6 +65,7 @@ migration_table:
     {% endif %}
 
 migration_lock_key:
+  when: "[[ starter == 'service' ]]"
   type: int
   help: Postgres advisory lock key for the migration runner. Must differ between services sharing a database.
   default: >-
@@ -66,6 +80,7 @@ migration_lock_key:
     {% endif %}
 
 runner_label:
+  when: "[[ starter == 'service' ]]"
   type: str
   help: Label of the self-hosted GitHub runner that deploys this service.
   default: "[[ project_name ]]"
@@ -75,6 +90,7 @@ runner_label:
     {% endif %}
 
 unit_name:
+  when: "[[ starter == 'service' ]]"
   type: str
   help: systemd unit the deploy restarts, without the .service suffix.
   default: "[[ project_name ]]"
@@ -84,6 +100,7 @@ unit_name:
     {% endif %}
 
 health_path:
+  when: "[[ starter == 'service' ]]"
   type: str
   help: Path of the public health route, with a leading slash and no trailing slash.
   default: /health
@@ -93,21 +110,25 @@ health_path:
     {% endif %}
 
 test_database_fixture:
+  when: "[[ starter == 'service' ]]"
   type: bool
   help: Add a pytest fixture that runs the tests against a real Postgres (TEST_DATABASE_URL)?
   default: false
 
 rate_limiting:
+  when: "[[ starter == 'service' ]]"
   type: bool
   help: Add per-client rate limiting with slowapi?
   default: false
 
 cursor_pagination:
+  when: "[[ starter == 'service' ]]"
   type: bool
   help: Add a cursor pagination helper and use it in the example route?
   default: false
 
 service_client:
+  when: "[[ starter == 'service' ]]"
   type: bool
   help: Add a client for calling another service, retrying while it restarts?
   default: false
