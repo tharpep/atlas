@@ -1,0 +1,10 @@
+import { createClient } from "./client";
+
+export { ApiError, createClient } from "./client";
+export type { ApiClient } from "./client";
+
+export const API_URL: string = import.meta.env.VITE_API_URL ?? "[[ api_base_url ]]";
+
+export const api = createClient({ baseUrl: API_URL });
+
+export default api;

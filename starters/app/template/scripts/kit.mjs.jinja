@@ -1,0 +1,32 @@
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+
+const items = [
+  "pryce-base",
+  "utils",
+  "badge",
+  "button",
+  "card",
+  "input",
+  "switch",
+  "empty-state",
+  "error-boundary",
+  "facts",
+  "list",
+  "note",
+  "page",
+  "status-pill",
+  "theme",
+  "use-is-mobile",
+  "use-visible-poll",
+{% if charts %}
+  "chart",
+{% endif %}
+];
+
+const registry = process.env.ATLAS_REGISTRY?.replace(/\/+$/, "");
+const refs = items.map((name) => (registry ? `${registry}/${name}.json` : `tharpep/atlas/${name}`));
+
+const shadcn = createRequire(import.meta.url).resolve("shadcn");
+const run = spawnSync(process.execPath, [shadcn, "add", ...refs, "--yes"], { stdio: "inherit" });
+process.exit(run.status ?? 1);

@@ -1,0 +1,53 @@
+# [[ project_name ]]
+
+A Vite, React 19 and TypeScript app on Tailwind 4 and the Pryce UI kit.
+
+```sh
+pnpm install
+pnpm kit      # add the kit's files from the Atlas registry
+pnpm dev
+```
+
+`pnpm kit` runs `shadcn add` for the kit items this app uses, from `tharpep/atlas`. Set
+`ATLAS_REGISTRY` to a URL to read the items from there instead. Kit files land in `src/components`,
+`src/hooks` and `src/lib`, and the tokens land in `src/index.css`. Add more with
+`pnpm exec shadcn add tharpep/atlas/<item>`.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/api/client.ts` | `createClient`: typed `get`, `post`, `put`, `patch` and `del`, `ApiError`, optional `X-API-Key` |
+| `src/api/index.ts` | The app's client, on `VITE_API_URL` and else `[[ api_base_url ]]` |
+| `src/pages/Home.tsx` | Polls the API's `/health` with `useVisiblePoll` |
+| `src/pages/Kit.tsx` | The installed kit items, in light and dark. Toggle the theme in the header |
+| `src/components/shell/` | The app shell |
+| `frontend-gate.json`, `eslint.config.js` | The frontend gate: `pnpm lint` rejects off-scale type sizes, `text-muted` and raw form elements |
+{% if pwa %}
+| `src/components/shell/PhoneShell.tsx` | Bottom bar on `phone:` and side rail on `desk:`, with safe-area insets |
+| `public/manifest.webmanifest` | The web app manifest. There is no service worker |
+{% endif %}
+{% if tauri %}
+| `src-tauri/` | Tauri v2 desktop shell. `pnpm tauri dev` and `pnpm tauri build`. Run `pnpm tauri icon public/icon.svg` to replace the placeholder icons, and set `identifier` in `tauri.conf.json` |
+| `src/lib/tauri.ts` | `isTauri()` |
+{% endif %}
+{% if widgets %}
+| `src/widgets/` | `defineWidget`, `createCatalog`, `WidgetRenderer` and one example. A type that is unknown, or whose data does not fit, renders `FallbackCard` |
+{% endif %}
+{% if charts %}
+| `src/components/charts/TrendChart.tsx` | A recharts area chart on the kit's chart tokens |
+{% endif %}
+{% if graph %}
+| `src/components/graph/` | `autoLayout` (dagre, left to right) and `GraphView`, an SVG view |
+{% endif %}
+
+## Commands
+
+- `pnpm lint`, `pnpm test` and `pnpm build`. `pnpm test` passes with no test files.
+- `copier update` takes later template changes. Keep `.copier-answers.yml`, and commit before you run it.
+
+## Rules
+
+- Grey text is `text-muted-foreground`. `bg-muted` is a surface.
+- Type sizes are `text-caption`, `text-meta`, `text-body`, `text-title` and `text-heading`.
+- Use `Button`, `Input`, `Select`, `Textarea` and `Table` from `@/components/ui`, not the raw element.

@@ -1,0 +1,37 @@
+import type { ReactNode } from "react";
+
+import { Page, PageBody } from "@/components/system/page";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { useRoute } from "@/lib/route";
+import { cn } from "@/lib/utils";
+import { NAV } from "@/nav";
+
+export function AppShell({ title, children }: { title: string; children: ReactNode }) {
+  const route = useRoute();
+  return (
+    <Page>
+      <header className="flex items-center gap-4 border-b border-line bg-surface px-4 py-2.5 md:px-8">
+        <span className="font-display text-title text-ink">{title}</span>
+        <nav aria-label="Main" className="flex gap-1">
+          {NAV.map(({ path, label }) => (
+            <a
+              key={path}
+              href={`#${path}`}
+              aria-current={route === path ? "page" : undefined}
+              className={cn(
+                "rounded-md px-2.5 py-1 text-meta text-ink-2 transition-colors hover:text-ink",
+                route === path && "bg-raised font-medium text-ink"
+              )}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="ml-auto">
+          <ThemeToggle orientation="horizontal" />
+        </div>
+      </header>
+      <PageBody>{children}</PageBody>
+    </Page>
+  );
+}
