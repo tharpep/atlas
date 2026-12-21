@@ -14,7 +14,7 @@ own `registryDependencies` resolve against `main`, which `kit.mjs` mostly avoids
 the app needs. A pin that does not exist on GitHub, such as one from a local template copy, fails
 with a hint: set `ATLAS_REF=main` for the latest kit, or `ATLAS_REGISTRY` to a URL to read the items
 from there instead. Run `pnpm kit` once and commit the kit files with the rest; CI builds what is
-committed. A re-run skips unchanged kit files. If you edited one, `pnpm kit` stops with a message and adds nothing, because shadcn would otherwise abort without a word; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every kit file. Kit files land in `src/components`,
+committed. `pnpm kit <item>` adds just those items, pinned the same way, and no arguments adds them all. A re-run skips kit files that match the registry. If one differs, shadcn stops at its overwrite prompt before writing any file, though it may already have added dependencies. `pnpm kit` then checks that every file it expected exists, names the missing ones and exits 1; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every file in that run. Kit files land in `src/components`,
 `src/hooks` and `src/lib`, and the tokens land in `src/index.css`. Add more with
 `pnpm exec shadcn add tharpep/atlas/<item>`.
 
@@ -50,7 +50,8 @@ committed. A re-run skips unchanged kit files. If you edited one, `pnpm kit` sto
 
 - `pnpm lint`, `pnpm test` and `pnpm build`. `pnpm test` passes with no test files.
 - `copier update` takes later template changes. Keep `.copier-answers.yml`, and commit before you run it.
-  After you turn a piece on, run `pnpm install && pnpm kit`. `src/index.css` is a template file that
+  After you turn a piece on, run `pnpm install`, then `pnpm kit <item>` for the item it adds: only
+  `charts` adds one (`chart`); the other pieces add no kit files. `src/index.css` is a template file that
   the kit rewrites, so template edits to it are merged against your copy; check it after an update.
   Other kit files are not template files, so an update leaves them alone.
 

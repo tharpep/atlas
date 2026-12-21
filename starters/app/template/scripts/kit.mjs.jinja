@@ -1,10 +1,11 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const items = [
   "pryce-base",
   "utils",
+  "tone",
   "badge",
   "button",
   "card",
@@ -25,9 +26,36 @@ const items = [
 {% endif %}
 ];
 
+const ui = (name) => [`src/components/ui/${name}.tsx`];
+const system = (name) => [`src/components/system/${name}.tsx`];
+const files = {
+  "pryce-base": [],
+  utils: ["src/lib/utils.ts"],
+  tone: ["src/components/system/tone.ts"],
+  badge: ui("badge"),
+  button: ui("button"),
+  card: ui("card"),
+  chart: ui("chart"),
+  input: ui("input"),
+  switch: ui("switch"),
+  "empty-state": system("empty-state"),
+  "error-boundary": system("error-boundary"),
+  facts: system("facts"),
+  list: system("list"),
+  note: system("note"),
+  page: system("page"),
+  "status-pill": system("status-pill"),
+  theme: ["src/components/theme/theme-provider.tsx", "src/components/theme/theme-toggle.tsx"],
+  "use-is-mobile": ["src/hooks/use-is-mobile.ts"],
+  "use-visible-poll": ["src/hooks/use-visible-poll.ts"],
+};
+
+const requested = process.argv.slice(2);
+const names = requested.length > 0 ? requested : items;
+
 const pin = process.env.ATLAS_REF ?? "[[ _copier_conf.vcs_ref_hash or '' ]]";
 const registry = process.env.ATLAS_REGISTRY?.replace(/\/+$/, "");
-const refs = items.map((name) => {
+const refs = names.map((name) => {
   if (registry) return `${registry}/${name}.json`;
   return pin ? `tharpep/atlas/${name}#${pin}` : `tharpep/atlas/${name}`;
 });
@@ -36,16 +64,22 @@ const pkgUrl = new URL("../node_modules/shadcn/package.json", import.meta.url);
 const { bin } = JSON.parse(readFileSync(pkgUrl, "utf8"));
 const shadcn = fileURLToPath(new URL(typeof bin === "string" ? bin : bin.shadcn, pkgUrl));
 
-const args = [shadcn, "add", ...refs, "--yes", ...(process.env.ATLAS_KIT_OVERWRITE ? ["--overwrite"] : [])];
+const overwrite = process.env.ATLAS_KIT_OVERWRITE === "1";
+const args = [shadcn, "add", ...refs, "--yes", ...(overwrite ? ["--overwrite"] : [])];
 const run = spawnSync(process.execPath, args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
 process.stdout.write(run.stdout ?? "");
 
-if (/already exists/.test(run.stdout ?? "")) {
-  console.error("A kit file you edited blocks the install, and shadcn stopped before adding the rest.");
-  console.error("Restore that file, or set ATLAS_KIT_OVERWRITE=1 to overwrite every kit file.");
-  process.exit(1);
-}
 if (run.status !== 0 && pin && !registry) {
   console.error(`The kit at ${pin} did not install. Set ATLAS_REF=main to use the latest kit, or ATLAS_REGISTRY to a URL.`);
+}
+const missing = names.flatMap((name) => files[name] ?? []).filter((file) => !existsSync(file));
+if (missing.length > 0) {
+  console.error(`The kit did not write these files:\n${missing.map((file) => `  ${file}`).join("\n")}`);
+  if (/already exists/.test(run.stdout ?? "")) {
+    console.error("A kit file differs from the registry, and shadcn stopped at its overwrite prompt.");
+    console.error("shadcn may already have added dependencies to package.json, but it wrote no files.");
+    console.error("Restore that file, or set ATLAS_KIT_OVERWRITE=1 to overwrite every file in this run.");
+  }
+  process.exit(1);
 }
 process.exit(run.status ?? 1);

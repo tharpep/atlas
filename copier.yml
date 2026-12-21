@@ -28,7 +28,8 @@ _message_after_update: |
   {% if starter == 'app' %}
   Updated [[ project_name ]].
 
-  If you turned a piece on, run: pnpm install && pnpm kit
+  If you turned a piece on, run: pnpm install, then pnpm kit <item> for the item it adds.
+  Only charts adds a kit item (chart). The other pieces add no kit files.
   Check src/index.css: it is a template file that the kit rewrites, so template edits to it are merged.
   {% endif %}
 
@@ -156,11 +157,11 @@ service_client:
 api_base_url:
   when: "[[ starter == 'app' ]]"
   type: str
-  help: Base URL of the API the app calls, unless VITE_API_URL is set. No trailing slash, quotes or backslashes.
+  help: Base URL of the API the app calls, unless VITE_API_URL is set. No trailing slash, ? or #, quotes or backslashes.
   default: http://localhost:8000
   validator: >-
-    {% if not (api_base_url | regex_search('^https?://[^\\s"\\\\]+[^/\\s"\\\\]\\Z')) %}
-    Use an http or https URL with no trailing slash, quotes or backslashes.
+    {% if not (api_base_url | regex_search('^https?://[^\\s"\\\\?#]+[^/\\s"\\\\?#]\\Z')) %}
+    Use an http or https URL with no trailing slash, query, fragment, quotes or backslashes.
     {% endif %}
 
 pwa:

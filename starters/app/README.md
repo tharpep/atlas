@@ -1,7 +1,7 @@
 # App starter
 
 A Copier template for a web app: Vite, React 19, TypeScript and Tailwind 4 on the Pryce UI kit.
-Copier owns the scaffold and shadcn owns the kit. Kit files are not template files, so `copier update` leaves them alone, except `src/index.css`: the kit rewrites it and an update merges template edits into your copy. After an update that turns a piece on, run `pnpm install && pnpm kit`.
+Copier owns the scaffold and shadcn owns the kit. Kit files are not template files, so `copier update` leaves them alone, except `src/index.css`: the kit rewrites it and an update merges template edits into your copy. After an update that turns a piece on, run `pnpm install`, then `pnpm kit <item>` for the item it adds. Only `charts` adds one (`chart`).
 
 ```sh
 pip install "copier>=9,<10"
@@ -34,7 +34,7 @@ live in the repository root's `copier.yml`, and `_subdirectory` points at
 
 ## The kit
 
-`pnpm kit` adds `pryce-base`, `utils`, `badge`, `button`, `card`, `input`, `switch`, `empty-state`,
+`pnpm kit` adds `pryce-base`, `utils`, `tone`, `badge`, `button`, `card`, `input`, `switch`, `empty-state`,
 `error-boundary`, `facts`, `list`, `note`, `page`, `status-pill`, `theme`, `use-is-mobile` and
 `use-visible-poll`, plus `chart` when `charts` is on. It reads `tharpep/atlas`. Set
 `ATLAS_REGISTRY` to a URL to read the items from there; CI serves the pull request's own registry
@@ -42,9 +42,7 @@ files with `starters/registry/scripts/serve-registry.mjs`. Items are pinned to t
 (`#<sha>`, from `_copier_conf.vcs_ref_hash`), and only the listed items are pinned: their
 `registryDependencies` resolve against `main`. A copy from a local or dirty template has a commit
 GitHub does not know, so `pnpm kit` fails with a hint; set `ATLAS_REF=main` or `ATLAS_REGISTRY`.
-`kit.mjs` runs the `bin` that shadcn's `package.json` names. A re-run skips unchanged kit files. If you edited
-one, `pnpm kit` stops with a message and adds nothing, because shadcn would otherwise abort
-without a word; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every kit file. Commit the kit files; the generated CI does not run `pnpm kit`.
+`kit.mjs` runs the `bin` that shadcn's `package.json` names. `pnpm kit <item>` adds just those items, pinned the same way, and no arguments adds them all. A re-run skips kit files that match the registry. If one differs, shadcn stops at its overwrite prompt before writing any file, though it may already have added dependencies. `pnpm kit` then checks that every file it expected exists, names the missing ones and exits 1; restore the file, or set `ATLAS_KIT_OVERWRITE=1` to overwrite every file in that run. Commit the kit files; the generated CI does not run `pnpm kit`.
 
 ## Questions
 
