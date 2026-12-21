@@ -50,13 +50,6 @@ frankfurter: Exchange rates and time series with no key
 ## homelab
 awesome-open-source-alternatives: Maps SaaS products to open-source replacements
 awesome-selfhosted: The catalogue of services to run on the homelab
-## learning
-best-websites: Archived link list
-developer-roadmap: About 100 roadmaps, one markdown file per node with a stable id
-learnharness: A desktop tutoring app
-system-design-primer: Caching, queues, consistency and database scaling, with worked design exercises that include a personal-finance app
-system-design-primer-standalone: A copy of the primer frozen at one commit
-the-algorithms: One algorithm per file in about 60 languages
 ## mcp
 awesome-mcp-servers: MCP servers by category
 ## reference
@@ -68,6 +61,13 @@ demo-rust-axum: Step-by-step axum 0.8 lessons from hello world to CRUD
 gpui-kit: More than 75 GPUI components, including virtualized lists, markdown and dock layout
 ## services
 free-for-dev: Free tiers of developer services by category
+## study
+best-websites: Archived link list
+developer-roadmap: About 100 roadmaps, one markdown file per node with a stable id
+learnharness: A desktop tutoring app
+system-design-primer: Caching, queues, consistency and database scaling, with worked design exercises that include a personal-finance app
+system-design-primer-standalone: A copy of the primer frozen at one commit
+the-algorithms: One algorithm per file in about 60 languages
 ## visuals
 baymard-line-length: Baymard's research on body-text line length
 github-primer: GitHub's design system
