@@ -9,10 +9,25 @@ work, starting points and what I learned. Agents read a small generated index be
 |---|---|---|
 | Catalog | `catalog/` | One entry per tool I built. It links to the docs, which stay in the tool's own repo. |
 | References | `references/<topic>/` | One entry per outside source, with what to take from it. The folder is the entry's first topic. |
-| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn. None yet. |
+| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn. The first is the Pryce UI kit, a shadcn registry. |
 | Learnings | `learnings/` | Findings that hold beyond one project, one Markdown file each, with `status: trying`, `adopted` or `rejected`. |
 
 Entry shapes live in `schemas/`.
+
+## Starters
+
+The Pryce UI kit is a shadcn registry. In an app that has run `shadcn init`, add any item:
+
+```sh
+npx shadcn@latest add tharpep/atlas/pryce-base
+npx shadcn@latest add tharpep/atlas/button tharpep/atlas/list
+```
+
+Every item pulls in `pryce-base`, so none needs adding first. Adding an item re-applies
+`pryce-base`'s token values in `:root` and `.dark`, which resets any edit to those tokens. Keep your
+own values in a separate `:root` rule after them; a re-add leaves that rule alone. `#<sha>` on an
+item pins only that item, since its dependencies are unpinned and resolve to the default branch.
+`starters/README.md` lists the items.
 
 ## Rules
 

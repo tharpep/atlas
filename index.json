@@ -8,6 +8,13 @@
       "title": "Atlas"
     },
     {
+      "id": "pryce-registry",
+      "kind": "catalog",
+      "path": "catalog/pryce-registry.yml",
+      "summary": "My UI kit as a shadcn registry with design tokens, 18 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add.",
+      "title": "Pryce registry"
+    },
+    {
       "id": "actual-budget",
       "kind": "reference",
       "path": "references/finance/actual-budget.yml",

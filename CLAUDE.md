@@ -8,7 +8,7 @@ work here to add or fix entries.
 - `catalog/<id>.yml`: a tool I built. Link its docs; never copy them here.
 - `references/<topic>/<id>.yml`: one outside source. The folder is its first topic.
 - `learnings/<id>.md`: a finding that generalises beyond one project. Frontmatter, then prose.
-- `starters/`: templates. Only a README until a later slice.
+- `starters/`: templates. `registry.json` and `starters/registry/` are the shadcn registry; add an item there with its demo in `gallery/src/demos.tsx`.
 - `schemas/`: each kind's shape. Change one only with the entries it affects.
 - No inbox: raw notes and unreviewed links go elsewhere.
 
