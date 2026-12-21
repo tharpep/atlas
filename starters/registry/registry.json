@@ -41,9 +41,15 @@
         }
       },
       "css": {
+        "@import \"tw-animate-css\"": {},
         "@import \"@fontsource-variable/fraunces\"": {},
         "@import \"@fontsource-variable/geist\"": {},
         "@import \"@fontsource-variable/geist-mono\"": {},
+        "@custom-variant dark": {
+          "&:where(.dark, .dark *)": {
+            "@slot": {}
+          }
+        },
         "@custom-variant phone": {
           "@media (max-width: 639px), (max-height: 500px) and (pointer: coarse) and (orientation: landscape)": {
             "@slot": {}
@@ -199,7 +205,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Button with six variants and sizes down to a 44px tap target on phones.",
+      "description": "Button with default, outline, ghost, secondary, destructive and link variants, in four sizes plus icon sizes.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -520,6 +526,9 @@
       "type": "registry:component",
       "title": "Tone",
       "description": "The Tone type and the toneText and toneDot class maps: the one place state colours are named.",
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base"
+      ],
       "files": [
         {
           "path": "src/components/system/tone.ts",

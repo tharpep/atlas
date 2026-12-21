@@ -188,6 +188,12 @@
     }
 }
 
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+    }
+}
+
 @custom-variant phone {
 
 @media (max-width: 639px), (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
