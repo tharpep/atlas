@@ -23,8 +23,11 @@ npx shadcn@latest add tharpep/atlas/pryce-base
 npx shadcn@latest add tharpep/atlas/button tharpep/atlas/list
 ```
 
-Add `pryce-base` first: it sets the tokens, and an item added later skips tokens that already
-exist. Pin a commit with `#<sha>` for a reproducible install. `starters/README.md` lists the items.
+Every item pulls in `pryce-base`, so none needs adding first. Adding an item re-applies
+`pryce-base`'s token values in `:root` and `.dark`, which resets any edit to those tokens. Keep your
+own values in a separate `:root` rule after them; a re-add leaves that rule alone. `#<sha>` on an
+item pins only that item, since its dependencies are unpinned and resolve to the default branch.
+`starters/README.md` lists the items.
 
 ## Rules
 
