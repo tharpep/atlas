@@ -5,6 +5,8 @@
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/geist-mono";
 
+@source "../../src";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
