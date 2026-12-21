@@ -108,7 +108,7 @@ if (ref) {
       if (e.isDirectory()) walk(p);
       else if (/\.tsx?$/.test(e.name)) modules.push(p.replace(/\\/g, "/").replace(/^src\//, "@/").replace(/\.tsx?$/, ""));
     });
-  for (const d of ["src/components", "src/hooks", "src/lib"]) walk(d);
+  for (const d of ["src/components", "src/hooks", "src/lib"]) if (fs.existsSync(d)) walk(d);
 }
 if (missing.length) {
   console.error("items that did not install:\n" + missing.join("\n"));
