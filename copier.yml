@@ -30,8 +30,8 @@ project_name:
   help: Service name, lowercase with hyphens. Used for the package name and defaults below.
   default: example-service
   validator: >-
-    {% if not (project_name | regex_search('^[a-z][a-z0-9-]{0,40}$')) %}
-    Use lowercase letters, digits and hyphens, starting with a letter.
+    {% if not (project_name | regex_search('^[a-z]([a-z0-9-]{0,39}[a-z0-9])?\\Z')) %}
+    Use lowercase letters, digits and hyphens, starting with a letter and ending with a letter or digit.
     {% endif %}
 
 package_description:
@@ -40,7 +40,7 @@ package_description:
   help: One line describing the service, 80 characters at most, without quotes or backslashes.
   default: An example FastAPI service on the homelab.
   validator: >-
-    {% if not (package_description | regex_search('^[^"\\\\\n]{1,80}$')) %}
+    {% if not (package_description | regex_search('^[^"\\\\\n\r]{1,80}\\Z')) %}
     Use 1 to 80 characters on one line, without quotes or backslashes.
     {% endif %}
 
@@ -60,8 +60,10 @@ migration_table:
   help: Table that records applied migrations. Keep it unique per service when services share a database.
   default: "[[ project_name | replace('-', '_') ]]_schema_migrations"
   validator: >-
-    {% if not (migration_table | regex_search('^[a-z_][a-z0-9_]{0,62}$')) %}
+    {% if not (migration_table | regex_search('^[a-z_][a-z0-9_]{0,62}\\Z')) %}
     Use a lowercase SQL identifier of letters, digits and underscores.
+    {% elif migration_table in ['user', 'order', 'group', 'table', 'select', 'check', 'column', 'default', 'primary', 'references', 'unique', 'where', 'from', 'limit', 'offset', 'union', 'using', 'with', 'and', 'or', 'not', 'null', 'true', 'false', 'in', 'on', 'as'] %}
+    That name is an SQL reserved word; the runner uses it unquoted. Pick another.
     {% endif %}
 
 migration_lock_key:
@@ -85,8 +87,8 @@ runner_label:
   help: Label of the self-hosted GitHub runner that deploys this service.
   default: "[[ project_name ]]"
   validator: >-
-    {% if not (runner_label | regex_search('^[A-Za-z0-9][A-Za-z0-9._-]*$')) %}
-    Use letters, digits, dots, underscores and hyphens.
+    {% if not (runner_label | regex_search('^[A-Za-z][A-Za-z0-9_-]*\\Z')) %}
+    Use letters, digits, hyphens and underscores, starting with a letter.
     {% endif %}
 
 unit_name:
@@ -95,7 +97,7 @@ unit_name:
   help: systemd unit the deploy restarts, without the .service suffix.
   default: "[[ project_name ]]"
   validator: >-
-    {% if not (unit_name | regex_search('^[A-Za-z0-9][A-Za-z0-9@._-]*$')) %}
+    {% if not (unit_name | regex_search('^[A-Za-z0-9][A-Za-z0-9@._-]*\\Z')) %}
     Use letters, digits and . _ @ - only.
     {% endif %}
 
@@ -105,7 +107,7 @@ health_path:
   help: Path of the public health route, with a leading slash and no trailing slash.
   default: /health
   validator: >-
-    {% if not (health_path | regex_search('^/[A-Za-z0-9_/-]*[A-Za-z0-9_-]$')) %}
+    {% if not (health_path | regex_search('^/[A-Za-z0-9_/-]*[A-Za-z0-9_-]\\Z')) %}
     Start with a slash, end without one.
     {% endif %}
 
@@ -118,7 +120,9 @@ test_database_fixture:
 rate_limiting:
   when: "[[ starter == 'service' ]]"
   type: bool
-  help: Add per-client rate limiting with slowapi?
+  help: >-
+    Add a slowapi limiter? Nothing is limited until a route is decorated. Behind a reverse proxy
+    it sees the proxy's address, unless the forwarded headers are trusted.
   default: false
 
 cursor_pagination:
