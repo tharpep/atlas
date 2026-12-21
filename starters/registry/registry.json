@@ -186,9 +186,6 @@
       "type": "registry:lib",
       "title": "Color lib",
       "description": "Pure hex and HSL helpers: isHex, normalizeHex, hexToHsl and hslToHex.",
-      "registryDependencies": [
-        "tharpep/atlas/pryce-base"
-      ],
       "files": [
         {
           "path": "src/lib/color.ts",
@@ -201,9 +198,6 @@
       "type": "registry:lib",
       "title": "Data table lib",
       "description": "Pure row helpers: sortRows is a stable sort that puts empty values last, and filterRows is a case-insensitive substring match.",
-      "registryDependencies": [
-        "tharpep/atlas/pryce-base"
-      ],
       "files": [
         {
           "path": "src/lib/data-table.ts",
@@ -347,7 +341,7 @@
       "name": "confirm-dialog",
       "type": "registry:ui",
       "title": "Confirm Dialog",
-      "description": "Promise-based confirm on Base UI AlertDialog: await the function from useConfirm(), which resolves true on confirm and false on cancel or Escape.",
+      "description": "Promise-based confirm on Base UI AlertDialog: await the function from useConfirm(), which resolves true on confirm and false on cancel or Escape. A second confirm() while one is open resolves the first false.",
       "dependencies": [
         "@base-ui/react"
       ],

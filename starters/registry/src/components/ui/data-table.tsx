@@ -24,6 +24,7 @@ interface DataTableProps<T> {
 }
 
 interface Sort<T> {
+  column: number
   key: keyof T
   dir: SortDir
 }
@@ -39,10 +40,10 @@ function DataTable<T>({ rows, columns, rowKey, filterKeys, empty, className }: D
     return sort ? sortRows(filtered, sort.key, sort.dir) : filtered
   }, [rows, query, filterKeys, sort])
 
-  function cycle(key: keyof T) {
+  function cycle(column: number, key: keyof T) {
     setSort((current) => {
-      if (current?.key !== key) return { key, dir: "asc" }
-      return current.dir === "asc" ? { key, dir: "desc" } : null
+      if (current?.column !== column) return { column, key, dir: "asc" }
+      return current.dir === "asc" ? { column, key, dir: "desc" } : null
     })
   }
 
@@ -62,19 +63,19 @@ function DataTable<T>({ rows, columns, rowKey, filterKeys, empty, className }: D
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              {columns.map((column) => {
-                const active = sort?.key === column.key ? sort.dir : null
+              {columns.map((column, columnIndex) => {
+                const active = sort?.column === columnIndex ? sort.dir : null
                 const end = column.align === "end"
                 return (
                   <TableHead
-                    key={String(column.key)}
+                    key={`${String(column.key)}-${columnIndex}`}
                     aria-sort={column.sortable ? (active ? ARIA_SORT[active] : "none") : undefined}
                     className={cn(end && "text-right")}
                   >
                     {column.sortable ? (
                       <button
                         type="button"
-                        onClick={() => cycle(column.key)}
+                        onClick={() => cycle(columnIndex, column.key)}
                         className={cn(
                           "-mx-1 inline-flex items-center gap-1 rounded-md px-1 outline-none transition-colors hover:text-ink focus-visible:ring-3 focus-visible:ring-ring/50 phone:min-h-[var(--tap-min)]",
                           end && "flex-row-reverse",
@@ -102,14 +103,14 @@ function DataTable<T>({ rows, columns, rowKey, filterKeys, empty, className }: D
             {shown.length === 0 ? (
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={columns.length} className="py-8 text-center whitespace-normal text-muted-foreground">
-                  {empty ?? "Nothing to show."}
+                  {rows.length === 0 ? (empty ?? "No rows yet.") : `No rows match "${query.trim()}".`}
                 </TableCell>
               </TableRow>
             ) : (
               shown.map((row) => (
                 <TableRow key={rowKey(row)}>
-                  {columns.map((column) => (
-                    <TableCell key={String(column.key)} className={cn(column.align === "end" && "text-right")}>
+                  {columns.map((column, columnIndex) => (
+                    <TableCell key={`${String(column.key)}-${columnIndex}`} className={cn(column.align === "end" && "text-right")}>
                       {column.cell ? column.cell(row) : String(row[column.key] ?? "")}
                     </TableCell>
                   ))}

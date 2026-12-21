@@ -434,7 +434,7 @@ function DataTableDemo() {
       columns={RUN_COLUMNS}
       rowKey={(row) => row.id}
       filterKeys={["job", "owner"]}
-      empty="No job matches that filter."
+      empty="No jobs yet."
     />
   );
 }
@@ -460,7 +460,10 @@ function SliderDemo() {
         </p>
         <Slider value={range} onValueChange={setRange} getAriaLabel={(i) => (i === 0 ? "Minimum" : "Maximum")} />
       </div>
-      <Slider defaultValue={30} disabled getAriaLabel={() => "Disabled"} />
+      <div className="flex flex-col gap-1">
+        <p className="text-meta text-ink-2">Brightness (locked)</p>
+        <Slider defaultValue={30} disabled getAriaLabel={() => "Brightness, locked"} />
+      </div>
     </div>
   );
 }

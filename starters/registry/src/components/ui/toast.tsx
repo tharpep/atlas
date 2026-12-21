@@ -64,13 +64,16 @@ function ToastList() {
   ))
 }
 
-export function Toaster() {
+export function Toaster({ className }: { className?: string }) {
   return (
     <ToastPrimitive.Provider toastManager={manager} limit={3}>
       <ToastPrimitive.Portal>
         <ToastPrimitive.Viewport
           data-slot="toaster"
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-[var(--z-toast)] flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] desk:inset-x-auto desk:right-0 desk:w-96 desk:p-4"
+          className={cn(
+            "pointer-events-none fixed inset-x-0 bottom-[var(--toast-offset,0px)] z-[var(--z-toast)] flex flex-col-reverse gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] desk:inset-x-auto desk:right-0 desk:w-96 desk:p-4",
+            className
+          )}
         >
           <ToastList />
         </ToastPrimitive.Viewport>

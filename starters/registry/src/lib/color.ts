@@ -38,10 +38,14 @@ export function hexToHsl(hex: string): Hsl {
   return { h: Math.round((h * 60 + 360) % 360) % 360, s: Math.round(s * 100), l: Math.round(l * 100) };
 }
 
+function finite(n: number): number {
+  return Number.isFinite(n) ? n : 0;
+}
+
 export function hslToHex({ h, s, l }: Hsl): string {
-  const sat = s / 100;
-  const light = l / 100;
-  const hue = ((h % 360) + 360) % 360;
+  const sat = Math.min(100, Math.max(0, finite(s))) / 100;
+  const light = Math.min(100, Math.max(0, finite(l))) / 100;
+  const hue = ((finite(h) % 360) + 360) % 360;
   const a = sat * Math.min(light, 1 - light);
   const channel = (n: number) => {
     const k = (n + hue / 30) % 12;

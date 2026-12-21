@@ -62,8 +62,15 @@ function ColorPicker({ value, onChange, swatches, className }: ColorPickerProps)
 
   function typeHex(text: string) {
     setDraft(text)
-    const valid = normalizeHex(text)
+    const trimmed = text.trim()
+    const valid = normalizeHex(trimmed)
+    if (valid && trimmed.replace(/^#/, "").length === 6) onChange(valid)
+  }
+
+  function commitHex() {
+    const valid = normalizeHex(draft)
     if (valid) onChange(valid)
+    setDraft(valid ?? hex)
   }
 
   const invalid = draft.trim() !== "" && normalizeHex(draft) === null
@@ -83,9 +90,11 @@ function ColorPicker({ value, onChange, swatches, className }: ColorPickerProps)
           onFocus={() => setEditing(true)}
           onBlur={() => {
             setEditing(false)
-            setDraft(hex)
+            commitHex()
           }}
-          maxLength={7}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") commitHex()
+          }}
           spellCheck={false}
           autoCapitalize="off"
           aria-label="Hex colour"

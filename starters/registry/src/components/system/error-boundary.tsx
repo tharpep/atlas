@@ -42,8 +42,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     this.props.onError?.(error, info);
   }
 
-  componentDidUpdate(prev: ErrorBoundaryProps) {
-    if (this.state.error && keysChanged(prev.resetKeys, this.props.resetKeys)) this.reset();
+  componentDidUpdate(prev: ErrorBoundaryProps, prevState: ErrorBoundaryState) {
+    if (prevState.error && keysChanged(prev.resetKeys, this.props.resetKeys)) this.reset();
   }
 
   reset = () => {
