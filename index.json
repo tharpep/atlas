@@ -8,11 +8,11 @@
       "title": "Atlas"
     },
     {
-      "id": "pryce-registry",
+      "id": "service-starter",
       "kind": "catalog",
-      "path": "catalog/pryce-registry.yml",
-      "summary": "My UI kit as a shadcn registry with design tokens, 18 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add.",
-      "title": "Pryce registry"
+      "path": "catalog/service-starter.yml",
+      "summary": "Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back.",
+      "title": "Service starter"
     },
     {
       "id": "actual-budget",
