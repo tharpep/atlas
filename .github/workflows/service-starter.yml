@@ -100,9 +100,14 @@ jobs:
         working-directory: ${{ runner.temp }}/service
         env:
           TEST_DATABASE_URL: ${{ matrix.test_database_url }}
+        shell: bash
         run: |
           poetry run pytest -q -m db -rs | tee "$RUNNER_TEMP/db-run.txt"
           if grep -q -i skipped "$RUNNER_TEMP/db-run.txt"; then
             echo "The db tests skipped; TEST_DATABASE_URL did not reach them." >&2
+            exit 1
+          fi
+          if ! grep -Eq '(^|[^0-9])[1-9][0-9]* passed' "$RUNNER_TEMP/db-run.txt"; then
+            echo "No db test passed; the set is empty or deselected." >&2
             exit 1
           fi
