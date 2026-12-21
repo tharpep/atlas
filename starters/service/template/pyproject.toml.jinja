@@ -1,0 +1,41 @@
+[tool.poetry]
+name = "[[ project_name ]]"
+version = "0.1.0"
+description = [[ package_description | tojson ]]
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = ">=0.115,<0.166"
+uvicorn = {extras = ["standard"], version = ">=0.34,<0.56"}
+pydantic-settings = "^2.7.0"
+httpx = ">=0.28,<0.30"
+asyncpg = ">=0.30,<0.33"
+sentry-sdk = {extras = ["fastapi"], version = "^2.65.0"}
+{% if rate_limiting %}
+slowapi = "^0.1.9"
+{% endif %}
+
+[tool.poetry.group.dev.dependencies]
+ruff = "0.17.1"
+pytest = "^8"
+pytest-asyncio = "^0.24"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
+{% if test_database_fixture %}
+markers = ["db: needs a real Postgres (TEST_DATABASE_URL)"]
+{% endif %}
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

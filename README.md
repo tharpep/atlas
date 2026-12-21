@@ -9,7 +9,7 @@ work, starting points and what I learned. Agents read a small generated index be
 |---|---|---|
 | Catalog | `catalog/` | One entry per tool I built. It links to the docs, which stay in the tool's own repo. |
 | References | `references/<topic>/` | One entry per outside source, with what to take from it. The folder is the entry's first topic. |
-| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn. The first is the Pryce UI kit, a shadcn registry. |
+| Starters | `starters/` | Templates I copy to begin a project, then update with copier or shadcn: the Pryce UI kit as a shadcn registry, and `service`, a FastAPI and Postgres homelab service. |
 | Learnings | `learnings/` | Findings that hold beyond one project, one Markdown file each, with `status: trying`, `adopted` or `rejected`. |
 
 Entry shapes live in `schemas/`.
@@ -49,3 +49,15 @@ atlas check   # validate entries, ids, dates and that the index is current
 
 `atlas check` exits 1 with one line per problem. CI runs `ruff check`, `pytest -q` and
 `atlas check` on pull requests and on pushes to `main`.
+
+## Service starter
+
+`starters/service/` is a Copier template for a new FastAPI and Postgres homelab service. It
+generates the app factory, settings, asyncpg pool, migration runner, API-key auth, `/health`, CI,
+tests and the deploy workflow with rollback, and four opt-in pieces. Its README lists every
+question.
+
+```sh
+copier copy gh:tharpep/atlas ./my-service   # pick "service"
+cd my-service && copier update              # later, to take template changes
+```

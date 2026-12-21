@@ -1,0 +1,92 @@
+"""The API-key check: constant-time comparison, both header forms, 401 otherwise."""
+
+import hmac
+
+import pytest
+
+from app.config import settings
+
+KEY = "s3cret-key"
+
+
+@pytest.fixture
+def keyed(monkeypatch: pytest.MonkeyPatch, fake_pool) -> str:
+    monkeypatch.setattr(settings, "api_key", KEY)
+    return KEY
+
+
+@pytest.fixture
+def digest_calls(monkeypatch: pytest.MonkeyPatch) -> list[tuple[bytes, bytes]]:
+    calls: list[tuple[bytes, bytes]] = []
+    real = hmac.compare_digest
+
+    def spy(a, b):
+        calls.append((a, b))
+        return real(a, b)
+
+    monkeypatch.setattr(hmac, "compare_digest", spy)
+    return calls
+
+
+def test_key_is_compared_with_compare_digest(client, keyed, digest_calls):
+    assert client.get("/items", headers={"X-API-Key": KEY}).status_code == 200
+    assert digest_calls == [(KEY.encode(), KEY.encode())]
+
+
+def test_a_wrong_key_still_goes_through_compare_digest(client, keyed, digest_calls):
+    assert client.get("/items", headers={"X-API-Key": "wrong"}).status_code == 401
+    assert digest_calls == [(b"wrong", KEY.encode())]
+
+
+def test_x_api_key_header_is_accepted(client, keyed):
+    assert client.get("/items", headers={"X-API-Key": KEY}).status_code == 200
+
+
+@pytest.mark.parametrize("scheme", ["Bearer", "bearer", "BEARER"])
+def test_bearer_token_is_accepted(client, keyed, scheme):
+    assert client.get("/items", headers={"Authorization": f"{scheme} {KEY}"}).status_code == 200
+
+
+def test_bearer_token_is_stripped(client, keyed):
+    assert client.get("/items", headers={"Authorization": f"Bearer   {KEY}"}).status_code == 200
+
+
+def test_missing_key_is_401(client, keyed):
+    resp = client.get("/items")
+    assert resp.status_code == 401
+    assert resp.json() == {"detail": "Invalid or missing API key"}
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [
+        {"X-API-Key": "wrong"},
+        {"X-API-Key": ""},
+        {"X-API-Key": KEY[:-1]},
+        {"X-API-Key": KEY + "!"},
+        {"X-API-Key": KEY.upper()},
+        {"Authorization": "Bearer wrong"},
+        {"Authorization": "Bearer"},
+        {"Authorization": f"Basic {KEY}"},
+        {"Authorization": KEY},
+    ],
+    ids=lambda h: next(iter(h.items()))[0] + "=" + next(iter(h.values())),
+)
+def test_a_wrong_key_is_401(client, keyed, headers):
+    assert client.get("/items", headers=headers).status_code == 401
+
+
+def test_a_non_ascii_key_is_401_not_a_crash(client, keyed):
+    resp = client.get("/items", headers={"X-API-Key": "caf\u00e9".encode("latin-1")})
+    assert resp.status_code == 401
+
+
+def test_empty_api_key_means_auth_is_off(client, fake_pool, digest_calls):
+    assert settings.api_key == ""
+    assert client.get("/items").status_code == 200
+    assert client.get("/items", headers={"X-API-Key": "anything"}).status_code == 200
+    assert digest_calls == []
+
+
+def test_health_stays_public_when_a_key_is_set(client, keyed):
+    assert client.get("[[ health_path ]]").status_code == 200

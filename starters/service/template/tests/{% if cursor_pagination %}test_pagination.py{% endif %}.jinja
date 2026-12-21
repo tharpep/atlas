@@ -1,0 +1,132 @@
+"""Cursor pagination: the cursor round trip, bad cursors as 400, and the example route."""
+
+import base64
+import json
+import uuid
+from datetime import UTC, datetime, timedelta
+
+import pytest
+from fastapi import HTTPException
+
+from app.config import settings
+from app.pagination import decode_cursor, encode_cursor, paginate
+from app.routers.items import FIRST_PAGE_SQL, NEXT_PAGE_SQL
+
+BASE = datetime(2026, 12, 20, 8, 30, tzinfo=UTC)
+
+
+def make_records(count: int) -> list[dict]:
+    return [
+        {
+            "id": uuid.UUID(int=count - i),
+            "name": f"item-{i}",
+            "created_at": BASE - timedelta(minutes=i),
+        }
+        for i in range(count)
+    ]
+
+
+def b64(payload: str) -> str:
+    return base64.urlsafe_b64encode(payload.encode()).decode().rstrip("=")
+
+
+def test_cursor_round_trips_with_microseconds_and_offset():
+    created = datetime(2026, 12, 20, 8, 30, 15, 123456, tzinfo=UTC)
+    item_id = uuid.uuid4()
+
+    cursor = encode_cursor(created, item_id)
+
+    assert decode_cursor(cursor) == (created, item_id)
+    assert "=" not in cursor
+
+
+@pytest.mark.parametrize(
+    "cursor",
+    [
+        "not-a-cursor",
+        "!!!",
+        "",
+        b64("not json"),
+        b64("{}"),
+        b64('["2026-12-20T08:30:00+00:00"]'),
+        b64('["not-a-date", "12345678-1234-5678-1234-567812345678"]'),
+        b64('["2026-12-20T08:30:00+00:00", "not-a-uuid"]'),
+        b64('["2026-12-20T08:30:00+00:00", "12345678-1234-5678-1234-567812345678", "extra"]'),
+    ],
+)
+def test_a_bad_cursor_raises_http_400(cursor):
+    with pytest.raises(HTTPException) as caught:
+        decode_cursor(cursor)
+    assert caught.value.status_code == 400
+    assert "Invalid cursor" in caught.value.detail
+
+
+def test_paginate_returns_a_cursor_when_there_is_one_more_record():
+    records = make_records(4)
+
+    page = paginate(records, 3)
+
+    assert [i["name"] for i in page["items"]] == ["item-0", "item-1", "item-2"]
+    assert decode_cursor(page["next_cursor"]) == (records[2]["created_at"], records[2]["id"])
+
+
+def test_paginate_has_no_cursor_on_the_last_page():
+    assert paginate(make_records(3), 3)["next_cursor"] is None
+    assert paginate(make_records(2), 3)["next_cursor"] is None
+    assert paginate([], 3) == {"items": [], "next_cursor": None}
+
+
+def test_paginate_makes_items_json_safe():
+    page = paginate(make_records(1), 5)
+    json.dumps(page)
+    assert isinstance(page["items"][0]["id"], str)
+    assert isinstance(page["items"][0]["created_at"], str)
+
+
+def test_the_route_pages_through_all_records(client, fake_pool):
+    records = make_records(5)
+    fake_pool.conn.responses["fetch"].append(records[:3])
+    first = client.get("/items", params={"limit": 2}).json()
+
+    fake_pool.conn.responses["fetch"].append(records[2:5])
+    second = client.get("/items", params={"limit": 2, "cursor": first["next_cursor"]}).json()
+
+    fake_pool.conn.responses["fetch"].append(records[4:5])
+    third = client.get("/items", params={"limit": 2, "cursor": second["next_cursor"]}).json()
+
+    names = [i["name"] for page in (first, second, third) for i in page["items"]]
+    assert names == [f"item-{i}" for i in range(5)]
+    assert first["next_cursor"] and second["next_cursor"]
+    assert third["next_cursor"] is None
+
+    (_, sql1, args1), (_, sql2, args2), (_, sql3, args3) = fake_pool.conn.calls
+    assert (sql1, args1) == (FIRST_PAGE_SQL, (3,))
+    assert sql2 == sql3 == NEXT_PAGE_SQL
+    assert args2 == (records[1]["created_at"], records[1]["id"], 3)
+    assert args3 == (records[3]["created_at"], records[3]["id"], 3)
+
+
+def test_the_route_answers_400_for_a_bad_cursor(client, fake_pool):
+    resp = client.get("/items", params={"cursor": "garbage"})
+    assert resp.status_code == 400
+    assert "Invalid cursor" in resp.json()["detail"]
+    assert fake_pool.conn.calls == []
+
+
+@pytest.mark.parametrize("limit", [0, -1, 201])
+def test_the_route_rejects_a_limit_out_of_range(client, fake_pool, limit):
+    assert client.get("/items", params={"limit": limit}).status_code == 422
+
+
+def test_the_route_defaults_to_a_page_of_30(client, fake_pool):
+    client.get("/items")
+    assert fake_pool.conn.calls[0][2] == (31,)
+
+
+def test_the_route_is_behind_the_key(client, fake_pool, monkeypatch):
+    monkeypatch.setattr(settings, "api_key", "k")
+    assert client.get("/items").status_code == 401
+    assert client.get("/items", headers={"X-API-Key": "k"}).json() == {
+        "items": [],
+        "next_cursor": None,
+    }

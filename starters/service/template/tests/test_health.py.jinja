@@ -1,0 +1,30 @@
+"""The health route: ok, not_configured, and 503 when the database ping fails."""
+
+from app import db
+
+HEALTH = "[[ health_path ]]"
+
+
+def test_not_configured_without_a_database_url(client):
+    resp = client.get(HEALTH)
+    assert resp.status_code == 200
+    assert resp.json() == {"status": "ok", "service": "[[ project_name ]]", "db": "not_configured"}
+
+
+def test_ok_when_the_ping_succeeds(client, fake_pool, database_configured):
+    resp = client.get(HEALTH)
+    assert resp.status_code == 200
+    assert resp.json() == {"status": "ok", "service": "[[ project_name ]]", "db": "ok"}
+    assert [(m, sql) for m, sql, _ in fake_pool.conn.calls] == [("fetchval", "SELECT 1")]
+
+
+def test_503_when_the_ping_raises(client, fake_pool, database_configured):
+    fake_pool.conn.error = ConnectionError("database went away")
+    resp = client.get(HEALTH)
+    assert resp.status_code == 503
+    assert resp.json() == {"status": "error", "service": "[[ project_name ]]", "db": "error"}
+
+
+def test_503_when_the_pool_was_never_created(client, monkeypatch, database_configured):
+    monkeypatch.setattr(db, "_pool", None)
+    assert client.get(HEALTH).status_code == 503

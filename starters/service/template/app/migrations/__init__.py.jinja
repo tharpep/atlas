@@ -1,0 +1,68 @@
+"""Forward-only SQL migrations: NNN_name.sql files applied once each, inside a transaction."""
+
+import logging
+import re
+from pathlib import Path
+
+import asyncpg
+
+logger = logging.getLogger(__name__)
+
+MIGRATIONS_DIR = Path(__file__).parent
+
+TRACKER = "[[ migration_table ]]"
+
+LOCK_KEY = [[ migration_lock_key ]]
+
+FILENAME_RE = re.compile(r"^(\d{3})_([\w_]+)\.sql$")
+
+_BOOTSTRAP_SQL = f"""
+CREATE TABLE IF NOT EXISTS {TRACKER} (
+    version     INTEGER PRIMARY KEY,
+    name        TEXT NOT NULL,
+    applied_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+"""
+
+
+def discover() -> list[tuple[int, str, Path]]:
+    """Return (version, name, path) for each well-named migration file, in order."""
+    out: list[tuple[int, str, Path]] = []
+    for path in sorted(MIGRATIONS_DIR.glob("*.sql")):
+        match = FILENAME_RE.match(path.name)
+        if not match:
+            logger.warning("Ignoring migration file with bad name: %s", path.name)
+            continue
+        out.append((int(match.group(1)), match.group(2), path))
+    return out
+
+
+async def run_migrations(dsn: str) -> None:
+    """Apply pending migrations on a one-shot connection, serialised by an advisory lock."""
+    conn = await asyncpg.connect(dsn)
+    try:
+        await conn.execute("SELECT pg_advisory_lock($1)", LOCK_KEY)
+        try:
+            await conn.execute(_BOOTSTRAP_SQL)
+            applied: set[int] = {
+                r["version"] for r in await conn.fetch(f"SELECT version FROM {TRACKER}")
+            }
+            pending = [m for m in discover() if m[0] not in applied]
+            if not pending:
+                logger.info("Migrations up to date (%d applied)", len(applied))
+                return
+            for version, name, path in pending:
+                sql = path.read_text()
+                logger.info("Applying migration %03d: %s", version, name)
+                async with conn.transaction():
+                    await conn.execute(sql)
+                    await conn.execute(
+                        f"INSERT INTO {TRACKER} (version, name) VALUES ($1, $2)",
+                        version,
+                        name,
+                    )
+            logger.info("Migrations complete (%d applied)", len(applied) + len(pending))
+        finally:
+            await conn.execute("SELECT pg_advisory_unlock($1)", LOCK_KEY)
+    finally:
+        await conn.close()

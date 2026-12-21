@@ -15,6 +15,13 @@
       "title": "Pryce registry"
     },
     {
+      "id": "service-starter",
+      "kind": "catalog",
+      "path": "catalog/service-starter.yml",
+      "summary": "Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back.",
+      "title": "Service starter"
+    },
+    {
       "id": "actual-budget",
       "kind": "reference",
       "path": "references/finance/actual-budget.yml",

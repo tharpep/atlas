@@ -1,0 +1,10 @@
+id: service-starter
+title: Service starter
+kind: template
+summary: Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back.
+repo: https://github.com/tharpep/atlas
+docs: starters/service/README.md
+lifecycle: active
+checked: 2026-12-20
+used_by: []
+tags: [starter, copier, fastapi, postgres, homelab]

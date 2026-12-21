@@ -1,0 +1,38 @@
+"""Cursor pagination keyed on (created_at DESC, id DESC), so ties on created_at stay stable."""
+
+import base64
+import json
+from collections.abc import Sequence
+from datetime import datetime
+from typing import Any
+from uuid import UUID
+
+from fastapi import HTTPException
+
+from app.db import row
+
+
+def encode_cursor(created_at: datetime, item_id: UUID) -> str:
+    """Return the opaque cursor that resumes after the given position."""
+    raw = json.dumps([created_at.isoformat(), str(item_id)]).encode()
+    return base64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+
+def decode_cursor(cursor: str) -> tuple[datetime, UUID]:
+    """Return the (created_at, id) position in a cursor, or raise HTTP 400 when it is invalid."""
+    padding = "=" * (-len(cursor) % 4)
+    try:
+        created_s, id_s = json.loads(base64.urlsafe_b64decode(cursor + padding))
+        return datetime.fromisoformat(created_s), UUID(id_s)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid cursor: {exc}") from exc
+
+
+def paginate(records: Sequence[Any], limit: int) -> dict[str, Any]:
+    """Return one page of records fetched with LIMIT limit + 1, plus the cursor for the next."""
+    page = records[:limit]
+    next_cursor: str | None = None
+    if len(records) > limit and page:
+        last = page[-1]
+        next_cursor = encode_cursor(last["created_at"], last["id"])
+    return {"items": [row(r) for r in page], "next_cursor": next_cursor}

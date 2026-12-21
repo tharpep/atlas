@@ -1,0 +1,41 @@
+"""Against a real Postgres: the migrations ran, replay is harmless, and the routes work."""
+
+import httpx
+import pytest
+
+from app.config import settings
+from app.main import create_app
+from app.migrations import TRACKER, discover, run_migrations
+
+pytestmark = pytest.mark.db
+
+
+async def test_every_migration_ran_and_was_recorded(pool):
+    recorded = await pool.fetch(f"SELECT version, name FROM {TRACKER} ORDER BY version")
+    assert [(r["version"], r["name"]) for r in recorded] == [(v, n) for v, n, _ in discover()]
+    assert await pool.fetchval("SELECT to_regclass('public.items')::text") == "items"
+
+
+async def test_running_the_migrations_again_changes_nothing(pool, database_dsn):
+    before = await pool.fetch(f"SELECT version, applied_at FROM {TRACKER} ORDER BY version")
+
+    await run_migrations(database_dsn)
+
+    after = await pool.fetch(f"SELECT version, applied_at FROM {TRACKER} ORDER BY version")
+    assert [tuple(r) for r in after] == [tuple(r) for r in before]
+
+
+async def test_the_routes_work_on_the_real_pool(pool, monkeypatch, database_dsn):
+    monkeypatch.setattr(settings, "database_url", database_dsn)
+    await pool.execute("INSERT INTO items (name) VALUES ($1)", "from-the-db-test")
+    transport = httpx.ASGITransport(app=create_app())
+
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        health = await client.get("[[ health_path ]]")
+        listed = await client.get("/items")
+
+    assert health.json()["db"] == "ok"
+    assert listed.status_code == 200
+    body = listed.json()
+    names = [i["name"] for i in (body["items"] if isinstance(body, dict) else body)]
+    assert names == ["from-the-db-test"]
