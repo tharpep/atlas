@@ -36,7 +36,15 @@ const pkgUrl = new URL("../node_modules/shadcn/package.json", import.meta.url);
 const { bin } = JSON.parse(readFileSync(pkgUrl, "utf8"));
 const shadcn = fileURLToPath(new URL(typeof bin === "string" ? bin : bin.shadcn, pkgUrl));
 
-const run = spawnSync(process.execPath, [shadcn, "add", ...refs, "--yes"], { stdio: "inherit", stdin: "ignore" });
+const args = [shadcn, "add", ...refs, "--yes", ...(process.env.ATLAS_KIT_OVERWRITE ? ["--overwrite"] : [])];
+const run = spawnSync(process.execPath, args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
+process.stdout.write(run.stdout ?? "");
+
+if (/already exists/.test(run.stdout ?? "")) {
+  console.error("A kit file you edited blocks the install, and shadcn stopped before adding the rest.");
+  console.error("Restore that file, or set ATLAS_KIT_OVERWRITE=1 to overwrite every kit file.");
+  process.exit(1);
+}
 if (run.status !== 0 && pin && !registry) {
   console.error(`The kit at ${pin} did not install. Set ATLAS_REF=main to use the latest kit, or ATLAS_REGISTRY to a URL.`);
 }
