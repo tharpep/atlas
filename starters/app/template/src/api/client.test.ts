@@ -183,6 +183,79 @@ describe("headers", () => {
   });
 });
 
+describe("API key scope", () => {
+  const base = "https://api.example.com/v1";
+
+  async function keyHeaderFor(path: string, baseUrl = base): Promise<string | null> {
+    await createClient({ baseUrl, getKey: () => "secret" }).get(path);
+    return lastCall().headers.get("X-API-Key");
+  }
+
+  it("sends the key on a relative path", async () => {
+    expect(await keyHeaderFor("/items")).toBe("secret");
+    expect(lastCall().url).toBe("https://api.example.com/v1/items");
+  });
+
+  it("sends the key on an absolute URL under the base", async () => {
+    expect(await keyHeaderFor("https://api.example.com/v1/items?x=1")).toBe("secret");
+  });
+
+  it("sends the key on an absolute URL equal to the base", async () => {
+    expect(await keyHeaderFor("https://api.example.com/v1")).toBe("secret");
+  });
+
+  it("sends no key to an absolute URL on another origin", async () => {
+    expect(await keyHeaderFor("https://other.example.org/v1/items")).toBeNull();
+    expect(lastCall().url).toBe("https://other.example.org/v1/items");
+  });
+
+  it("sends no key to the same origin outside the base path prefix", async () => {
+    expect(await keyHeaderFor("https://api.example.com/admin")).toBeNull();
+  });
+
+  it("sends no key to a path that only shares the base prefix as text", async () => {
+    expect(await keyHeaderFor("https://api.example.com/v10/items")).toBeNull();
+  });
+
+  it("sends no key to a lookalike origin", async () => {
+    expect(await keyHeaderFor("https://api.example.com.evil.test/v1/x")).toBeNull();
+  });
+
+  it("sends no key to the same host over another scheme or port", async () => {
+    expect(await keyHeaderFor("http://api.example.com/v1/x")).toBeNull();
+    expect(await keyHeaderFor("https://api.example.com:8443/v1/x")).toBeNull();
+  });
+
+  it("sends no key to another origin on every method", async () => {
+    const client = createClient({ baseUrl: base, getKey: () => "secret" });
+    const url = "https://evil.test/v1/x";
+    await client.post(url, {});
+    expect(lastCall().headers.has("X-API-Key")).toBe(false);
+    await client.put(url, {});
+    expect(lastCall().headers.has("X-API-Key")).toBe(false);
+    await client.patch(url, {});
+    expect(lastCall().headers.has("X-API-Key")).toBe(false);
+    await client.del(url);
+    expect(lastCall().headers.has("X-API-Key")).toBe(false);
+  });
+
+  it("keeps the client headers on another origin", async () => {
+    await createClient({
+      baseUrl: base,
+      getKey: () => "secret",
+      headers: { "X-App": "demo" },
+    }).get("https://other.example.org/x");
+    expect(lastCall().headers.get("X-App")).toBe("demo");
+  });
+
+  it("lets a per-call X-API-Key header through on another origin", async () => {
+    await createClient({ baseUrl: base, getKey: () => "secret" }).get("https://other.example.org/x", {
+      headers: { "X-API-Key": "explicit" },
+    });
+    expect(lastCall().headers.get("X-API-Key")).toBe("explicit");
+  });
+});
+
 describe("responses", () => {
   it("throws ApiError with status and body text on a non-ok response", async () => {
     fetchMock.mockResolvedValueOnce(respond("nope, bad input", { status: 422 }));
