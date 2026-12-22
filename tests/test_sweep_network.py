@@ -460,11 +460,13 @@ def serve_atlas(
     known: dict[str, str],
     history: list[tuple[str, set[str]]] | None = None,
     unknown: int = 422,
+    total: int | None = None,
 ) -> None:
     """Serve Atlas as GitHub would: ref lookups from `known`, and a commit history.
 
     `history` lists (sha, files touched) oldest first. The compare endpoint answers with the
-    commits after the base, and a path listing with every commit touching that path.
+    commits after the base, and a path listing with every commit touching that path. A `total`
+    sets the compare answer's `total_commits`.
     """
     history = history or []
 
@@ -489,7 +491,10 @@ def serve_atlas(
             if base not in shas:
                 return 404
             newer = [{"sha": sha} for sha in shas[shas.index(base) + 1 :]]
-            return {"commits": newer if page == 1 else []}
+            body: dict[str, object] = {"commits": newer if page == 1 else []}
+            if total is not None:
+                body["total_commits"] = total
+            return body
         raise AssertionError(f"unexpected request {request.full_url}")
 
     net.handler = handler
@@ -554,6 +559,23 @@ class TestCommitsSince:
         assert sweep.commits_since("v0.3.0", "app") == 4
         assert lookups(net)[0] == "v0.3.0"
 
+    @pytest.mark.parametrize("total", [501, 640, 5000])
+    def test_total_past_the_cap_is_returned_without_listing_paths(
+        self, net: Net, total: int
+    ) -> None:
+        serve_atlas(net, {"abc1234": BASE}, HISTORY, total=total)
+        assert sweep.commits_since("abc1234", "app") == total
+        assert not [u for u in net.urls if urlsplit(u).path == ATLAS_COMMITS]
+
+    def test_total_at_the_cap_is_still_counted_by_path(self, net: Net) -> None:
+        serve_atlas(net, {"abc1234": BASE}, HISTORY, total=500)
+        assert sweep.commits_since("abc1234", "app") == 4
+        assert [u for u in net.urls if urlsplit(u).path == ATLAS_COMMITS]
+
+    def test_small_total_is_still_counted_by_path(self, net: Net) -> None:
+        serve_atlas(net, {"abc1234": BASE}, HISTORY, total=len(HISTORY) - 2)
+        assert sweep.commits_since("abc1234", "app") == 4
+
     @pytest.mark.parametrize("status", [404, 422])
     @pytest.mark.parametrize("ref", ["v0.3.0-5-gabcdef1", "gone", "v0.3.0-5-gabcdef1-dirty"])
     def test_unresolvable_ref_is_none(self, net: Net, ref: str, status: int) -> None:
@@ -587,6 +609,58 @@ class TestBehindStarterUnresolved:
         assert "cannot resolve" in by_subject["lost"]
         assert "4" in by_subject["late"]
         assert "cannot resolve" not in by_subject["late"]
+
+
+class TestBehindStarterCap:
+    CAP_DETAIL = "500+ commits behind, check by hand"
+
+    @staticmethod
+    def detail(count: int) -> str:
+        adopter = sweep.Adopter("app", "app", "abc1234")
+        (found,) = sweep.behind_starter([adopter], lambda commit, starter: count)
+        assert found.check == "behind-starter"
+        return found.detail
+
+    def test_the_cap_is_500(self) -> None:
+        assert sweep.COMPARE_CAP == 500
+
+    @pytest.mark.parametrize("count", [501, 640, 5000])
+    def test_count_above_the_cap_says_to_check_by_hand(self, count: int) -> None:
+        assert self.detail(count) == self.CAP_DETAIL
+
+    def test_count_at_the_cap_is_reported_as_a_count(self) -> None:
+        detail = self.detail(500)
+        assert detail != self.CAP_DETAIL
+        assert "500" in detail
+
+
+class TestSrcRe:
+    @pytest.mark.parametrize(
+        "src",
+        [
+            "git@github.com:tharpep/atlas",
+            "git@github.com:tharpep/atlas.git",
+            "git@github.com:Tharpep/Atlas.git",
+        ],
+    )
+    def test_ssh_form_matches(self, src: str) -> None:
+        assert sweep.SRC_RE.fullmatch(src)
+
+    @pytest.mark.parametrize(
+        "src",
+        [
+            "git@github.com:tharpep/atlas-x",
+            "git@github.com:tharpep/atlas-x.git",
+            "git@github.com:someone/atlas",
+            "git@evil.example:tharpep/atlas",
+        ],
+    )
+    def test_ssh_form_of_another_template_does_not_match(self, src: str) -> None:
+        assert not sweep.SRC_RE.fullmatch(src)
+
+    def test_find_adopters_accepts_an_ssh_source(self, net: Net) -> None:
+        serve_answers(net, {"r": contents(answers(src="git@github.com:tharpep/atlas.git"))})
+        assert [a.repo for a in sweep.find_adopters("tharpep", [repo_named("r")])] == ["r"]
 
 
 class TestExempt:
@@ -679,3 +753,32 @@ class TestCliGithubFailure:
         code, output = self.sweep_online(empty_repo)
         assert code == 0, output
         assert "No findings." in output
+
+
+class TestCliBadExempt:
+    @staticmethod
+    def sweep_with(net: Net, repo: Repo, exempt_text: str) -> tuple[int, str]:
+        repo.catalog("old-tool", repo="https://example.com/old-tool", checked="2026-01-01")
+        repo.index()
+        repo.write("exempt.yml", exempt_text)
+        net.handler = lambda request: 404
+        return repo.run("sweep", "--today", "2026-12-21")
+
+    @pytest.mark.parametrize("text", ["- reason: no repo here\n", "repo: not-a-list\n"])
+    def test_malformed_exempt_file_prints_the_stale_report_then_names_the_file_and_exits_2(
+        self, net: Net, sleeps: list[float], empty_repo: Repo, text: str
+    ) -> None:
+        code, output = self.sweep_with(net, empty_repo, text)
+        assert code == 2, output
+        assert output.startswith("# Atlas sweep")
+        assert "old-tool" in output
+        assert "exempt.yml" in output
+        assert output.index("old-tool") < output.index("exempt.yml")
+
+    def test_unparseable_exempt_file_prints_the_stale_report_then_exits_2(
+        self, net: Net, sleeps: list[float], empty_repo: Repo
+    ) -> None:
+        code, output = self.sweep_with(net, empty_repo, "- repo: [unclosed\n  - : :\n")
+        assert code == 2, output
+        assert output.startswith("# Atlas sweep")
+        assert "old-tool" in output
