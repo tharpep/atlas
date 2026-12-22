@@ -297,9 +297,9 @@ def render_llms(entries: list[Entry]) -> str:
 def _generated_problems(root: Path, name: str, expected: str) -> list[str]:
     path = root / name
     if not path.is_file():
-        return [f"{name}: missing; run `atlas index`"]
+        return [f"{name}: missing; run `python -m atlas.cli index`"]
     if path.read_bytes() != expected.encode("utf-8"):
-        return [f"{name}: stale; run `atlas index`"]
+        return [f"{name}: stale; run `python -m atlas.cli index`"]
     return []
 
 
