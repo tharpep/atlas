@@ -19,7 +19,10 @@ SUMMARY_MAX = 200
 LLMS_CAPS = (SUMMARY_MAX, 120, 80, 40, 0)
 LLMS_SUMMARY = "My own tools, other people's work worth borrowing from, and what I learned."
 LLMS_PATHS = "Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml."
-LLMS_MORE = "Bookmarked and skipped references are only in index.json."
+LLMS_MORE = (
+    "A learning's name states its finding. "
+    "Bookmarked and skipped references are only in index.json."
+)
 TIMESTAMP_TAG = "tag:yaml.org,2002:timestamp"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 FINAL_DOT_RE = re.compile(r"(?<!\.)\.$")
@@ -229,11 +232,7 @@ def _listed(entries: list[Entry]) -> list[Entry]:
 
 
 def _tags(entry: Entry) -> list[str]:
-    if entry.kind == "catalog":
-        return entry.data["tags"]
-    if entry.kind == "reference":
-        return entry.data["topics"]
-    return []
+    return entry.data["topics" if entry.kind == "reference" else "tags"]
 
 
 def render_index(entries: list[Entry]) -> str:
@@ -262,7 +261,7 @@ def _topic(entry: Entry) -> str:
 
 
 def _llms_line(entry: Entry, cap: int) -> str:
-    if not cap:
+    if not cap or entry.kind == "learning":
         return entry.id
     return f"{entry.id}: {FINAL_DOT_RE.sub('', shorten(entry.summary, cap))}"
 

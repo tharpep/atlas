@@ -1,7 +1,7 @@
 id: api-gateway
 title: API gateway
 kind: service
-summary: My single front for Google APIs, GitHub, search, finance, notifications, my vault and knowledge base, plus the MCP endpoint that coding agents connect to.
+summary: My single front for Google APIs, GitHub, search, finance, notifications, vault and knowledge base, plus the MCP endpoint coding agents use.
 repo: https://github.com/tharpep/api-gateway
 docs: README.md
 lifecycle: active

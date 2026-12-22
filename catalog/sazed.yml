@@ -1,7 +1,7 @@
 id: sazed
 title: Sazed
 kind: service
-summary: My personal AI agent, running a chat loop with tools, memory, sessions, a work board, plans and job queue, reaching every outside service through my gateway.
+summary: My personal AI agent, a chat loop with tools, memory, sessions, a work board, plans and a job queue.
 repo: https://github.com/tharpep/sazed
 docs: README.md
 lifecycle: active

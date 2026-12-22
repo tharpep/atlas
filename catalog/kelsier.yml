@@ -1,7 +1,7 @@
 id: kelsier
 title: Kelsier
 kind: tool
-summary: My terminal workspace for running several coding agents at once, where tmux does the multiplexing and the kel command tracks which agent is where and what it is doing.
+summary: My terminal workspace for running several coding agents at once on tmux, where the kel command shows which agent is where and what it is doing.
 repo: https://github.com/tharpep/kelsier
 docs: README.md
 lifecycle: active

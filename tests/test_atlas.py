@@ -103,6 +103,13 @@ class TestSchemaFailures:
         assert code == 1
         assert_names(output, bad.relative_to(valid_repo.root).as_posix())
 
+    @pytest.mark.parametrize("tags", [None, [], ["Two Words"], ["same", "same"]])
+    def test_learning_bad_tags(self, valid_repo: Repo, tags: list[str] | None) -> None:
+        bad = valid_repo.learning("bad-tags", tags=tags)
+        code, output = valid_repo.check()
+        assert code == 1
+        assert_names(output, bad.name)
+
     def test_learning_without_frontmatter(self, valid_repo: Repo) -> None:
         bad = valid_repo.write("learnings/plain.md", "Just prose, no frontmatter.\n")
         code, output = valid_repo.check()

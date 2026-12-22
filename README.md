@@ -34,13 +34,13 @@ item pins only that item, since its dependencies are unpinned and resolve to the
 - **No inbox.** Raw capture goes elsewhere. An entry lands here once it is worth finding again.
 - **Entries are data.** `index.json` and `llms.txt` are generated from them and never edited by
   hand. `index.json` lists `kind`, `id`, `title`, `summary`, `path` and `tags` for each active
-  entry, one entry per line. `tags` is a catalog entry's `tags`, a reference's `topics` and `[]` for
-  a learning. `llms.txt` lists `id: summary`, without the summary's final period, under a
-  `catalog`, `learnings` or topic heading. It leaves out references marked `bookmark` or `skip`,
-  which `index.json` still lists, and its header says so. The summary is the catalog entry's
-  `summary`, or the first sentence of a reference's `take` or of a learning's first paragraph. A
-  topic heading's entries are at `references/<topic>/<id>.yml`. The file stays under 8192 bytes,
-  so it shortens summaries only when the entries no longer fit.
+  entry, one entry per line. `tags` is a reference's `topics` and any other entry's `tags`.
+  `llms.txt` lists `id: summary`, without the summary's final period, under a `catalog` or topic
+  heading. A learning is listed by its id alone, which states the finding. It leaves out references
+  marked `bookmark` or `skip`, which `index.json` still lists, and its header says so. The summary
+  is the catalog entry's `summary`, or the first sentence of a reference's `take` or of a
+  learning's first paragraph. A topic heading's entries are at `references/<topic>/<id>.yml`. The
+  file stays under 8192 bytes, so it shortens summaries only when the entries no longer fit.
 - **A learning earns its place by generalising.** A note about one project stays in that project.
 - **Only my own stack.** Entries come from what I build and use on my own time. Nothing measured
   on, or written about, an employer's code, accounts or tools.
