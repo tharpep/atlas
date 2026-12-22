@@ -1,7 +1,7 @@
 id: sazed-worker
 title: Sazed worker
 kind: service
-summary: Runs Sazed's research, review, code-change and dispatch jobs with agent CLIs on an isolated homelab container, while Sazed owns the queue and approvals.
+summary: Runs Sazed's research, review, code-change and dispatch jobs with agent CLIs on an isolated homelab container.
 repo: https://github.com/tharpep/sazed-worker
 docs: README.md
 lifecycle: active

@@ -1,19 +1,29 @@
 # Atlas
-> My own tools, other people's work worth borrowing from, and what I learned. Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml. Bookmarked and skipped references are only in index.json.
+> My own tools, other people's work worth borrowing from, and what I learned. Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml. A learning's name states its finding. Bookmarked and skipped references are only in index.json.
 ## catalog
-api-gateway: My single front for Google APIs, GitHub, search, finance, notifications, my vault and knowledge base, plus the MCP endpoint that coding agents connect to
+api-gateway: My single front for Google APIs, GitHub, search, finance, notifications, notes vault and knowledge base, plus the MCP endpoint coding agents use
 app-starter: Copier template for a Vite, React 19 and Tailwind 4 app on the Pryce UI kit, with a typed API client and opt-in phone shell, Tauri, widgets, charts and graph
 atlas: Maps my own tools, outside references and learnings, with a generated index agents read first
-automations: My scheduled, triggered and manual Python scripts with a runner and management API; every script reaches outside services through my API gateway
-kelsier: My terminal workspace for running several coding agents at once, where tmux does the multiplexing and the kel command tracks which agent is where and what it is doing
-knowledge-base: My searchable notes store, which ingests uploads, pasted text and URLs, embeds them into Postgres with pgvector, and answers with hybrid dense and full-text search
+automations: My scheduled, triggered and manual Python scripts, with a runner and a management API
+kelsier: My terminal workspace for running several coding agents at once on tmux, where the kel command shows which agent is where and what it is doing
+knowledge-base: My searchable notes store, which takes uploads, text and URLs into Postgres with pgvector and answers with hybrid search
 portfolio: My personal portfolio site on Next.js 15, TypeScript and Tailwind, with a live music-listening feed and a project showcase
-pryce-registry: My UI kit as a shadcn registry with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add
-sazed: My personal AI agent, running a chat loop with tools, memory, sessions, a work board, plans and job queue, reaching every outside service through my gateway
-sazed-frontend: My phone-first console for the Sazed agent, with chat, board, plans and homelab views, built in React 19 and Vite with a Tauri desktop shell
-sazed-mcp: Older MCP bridge that exposes Sazed to Claude Desktop as one ask_sazed tool; coding agents now use the gateway's MCP endpoint instead
-sazed-worker: Runs Sazed's research, review, code-change and dispatch jobs with agent CLIs on an isolated homelab container, while Sazed owns the queue and approvals
+pryce-registry: My UI kit as a shadcn registry, with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle
+sazed: My personal AI agent, a chat loop with tools, memory, sessions, a work board, plans and a job queue
+sazed-frontend: My phone-first console for Sazed, with chat, board, plans and homelab views in React 19 and Vite, and a Tauri desktop shell
+sazed-mcp: Older MCP bridge that gives Claude Desktop one ask_sazed tool; coding agents use the gateway's MCP endpoint instead
+sazed-worker: Runs Sazed's research, review, code-change and dispatch jobs with agent CLIs on an isolated homelab container
 service-starter: Copier template for a FastAPI and Postgres service, with migrations, auth, health, CI and a deploy that rolls back
+## learnings
+copy-windows-files-from-windows-not-wsl
+empty-model-reply-is-a-failure
+enforced-schema-beats-asking-for-json
+give-a-research-job-a-search-limit
+one-fixed-tool-list-shares-the-prompt-cache
+pointer-works-better-when-it-says-what-is-there
+remotion-web-export-drops-some-css
+shadcn-add-yes-still-prompts
+trigger-phrases-are-enough-to-load-a-skill
 ## agents
 agent-workflow-memory: AWM induces reusable routines from past runs and supplies them to guide later ones
 agentdiet: AgentDiet removes waste from an agent's trajectory during the run

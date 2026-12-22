@@ -1,7 +1,7 @@
 id: automations
 title: Automations
 kind: tool
-summary: My scheduled, triggered and manual Python scripts with a runner and management API; every script reaches outside services through my API gateway.
+summary: My scheduled, triggered and manual Python scripts, with a runner and a management API.
 repo: https://github.com/tharpep/automations
 docs: README.md
 lifecycle: active

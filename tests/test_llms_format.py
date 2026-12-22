@@ -123,12 +123,10 @@ class TestRepoItself:
     def test_no_summary_is_shortened(self) -> None:
         text = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
         assert ELLIPSIS not in text
-        index = {(row["kind"], row["id"]): row["summary"] for row in llms_index_rows()}
-        _, rows = parse_llms(text)
-        assert all(summary is not None for _, _, summary in rows)
-        assert sorted(strip_final_dot(s) for s in index.values()) == sorted(
-            s for _, _, s in rows if s is not None
-        )
+        want = [r["summary"] for r in llms_index_rows() if r["kind"] != "learning"]
+        found = [s for heading, _, s in parse_llms(text)[1] if heading != "learnings"]
+        assert None not in found
+        assert sorted(strip_final_dot(s) for s in want) == sorted(s for s in found if s)
 
     def test_headings_are_catalog_then_learnings_then_each_topic_once_in_order(self) -> None:
         found = headings((REPO_ROOT / "llms.txt").read_text(encoding="utf-8"))
@@ -157,9 +155,17 @@ class TestEntryLines:
         _, rows = parse_llms(text)
         found = {ident: summary for _, ident, summary in rows}
         assert found["zeta-tool"] == "Zeta does one thing"
-        assert found["first-lesson"] == "Measure before you tune"
         assert found["bee"] == "Bee is first"
         assert "zeta-tool: Zeta does one thing\n" in text
+
+    def test_a_learning_line_is_its_id_and_the_index_keeps_its_summary(
+        self, mixed_repo: Repo
+    ) -> None:
+        entries = load_clean(mixed_repo.root)
+        text = core.render_llms(entries)
+        assert "## learnings\nfirst-lesson\nsecond-lesson\n## apple\n" in text
+        summaries = {r["id"]: r["summary"] for r in index_rows(core.render_index(entries))}
+        assert summaries["first-lesson"] == "Measure before you tune."
 
     def test_only_the_final_period_is_stripped(self, empty_repo: Repo) -> None:
         empty_repo.catalog("versions", summary="Pins v1.2.3 of the tool.")
@@ -320,7 +326,7 @@ def big_entries(count: int) -> list[core.Entry]:
             data = {"title": f"Title {i}", "topics": [f"t{i % 4}"], "take": f"{words}."}
             path = f"references/t{i % 4}/{ident}.yml"
         else:
-            data = {"title": f"Title {i}"}
+            data = {"title": f"Title {i}", "tags": []}
             path = f"learnings/{ident}.md"
         entries.append(core.Entry(kind, ident, path, data, f"{words}.\n"))
     return entries
@@ -344,13 +350,15 @@ def longest_by_kind(text: str, entries: list[core.Entry]) -> dict[str, int]:
 
 
 class TestShorteningLadder:
-    def test_the_caps_step_down_across_all_kinds_at_once(self) -> None:
+    def test_the_caps_step_down_across_summarised_kinds_at_once(self) -> None:
         seen: list[int] = []
         for count in range(3, 600, 3):
             entries = big_entries(count)
             text = core.render_llms(entries)
             assert len(text.encode("utf-8")) < LIMIT, count
-            levels = {kind: level_of(n) for kind, n in longest_by_kind(text, entries).items()}
+            longest = longest_by_kind(text, entries)
+            assert longest.pop("learning") == 0
+            levels = {kind: level_of(n) for kind, n in longest.items()}
             assert len(set(levels.values())) == 1, (count, levels)
             seen.append(levels["catalog"])
         assert seen == sorted(seen, reverse=True)

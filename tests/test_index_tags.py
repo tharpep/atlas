@@ -31,7 +31,7 @@ def tagged_repo(empty_repo: Repo) -> Repo:
     empty_repo.catalog("alpha", tags=["web", "ui"])
     empty_repo.catalog("bare", tags=[])
     empty_repo.reference("beta", topics=["agents", "tracing"], applies_to=["alpha"])
-    empty_repo.learning("first-lesson")
+    empty_repo.learning("first-lesson", tags=["css", "export"])
     return empty_repo
 
 
@@ -52,10 +52,11 @@ class TestRowTags:
         tags = rows_by_key(tagged_repo.root)[("reference", "beta")]["tags"]
         assert "alpha" not in tags
 
-    def test_a_learning_row_has_a_tags_key_holding_an_empty_list(self, tagged_repo: Repo) -> None:
-        row = rows_by_key(tagged_repo.root)[("learning", "first-lesson")]
-        assert "tags" in row
-        assert row["tags"] == []
+    def test_a_learning_row_carries_its_tags(self, tagged_repo: Repo) -> None:
+        assert rows_by_key(tagged_repo.root)[("learning", "first-lesson")]["tags"] == [
+            "css",
+            "export",
+        ]
 
     def test_every_row_has_tags_as_a_list_of_strings(self, tagged_repo: Repo) -> None:
         tagged_repo.index()
@@ -88,8 +89,8 @@ class TestRealIndex:
         for entry in entries:
             if entry.lifecycle in core.HIDDEN_LIFECYCLES:
                 continue
-            want = {"catalog": entry.data.get("tags"), "reference": entry.data.get("topics")}
-            assert by_key[(entry.kind, entry.id)]["tags"] == want.get(entry.kind, []), entry.path
+            want = entry.data["topics" if entry.kind == "reference" else "tags"]
+            assert by_key[(entry.kind, entry.id)]["tags"] == want, entry.path
 
 
 class TestLlmsTxtIgnoresTags:

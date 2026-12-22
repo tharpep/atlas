@@ -32,7 +32,12 @@ REFERENCE = {
     "take": "A gadget worth a look. It has a second sentence.",
     "applies_to": ["demo"],
 }
-LEARNING = {"title": "Measure first", "status": "adopted", "checked": "2026-11-30"}
+LEARNING = {
+    "title": "Measure first",
+    "status": "adopted",
+    "checked": "2026-11-30",
+    "tags": ["method"],
+}
 LEARNING_BODY = "Measure before you tune. A second sentence follows.\n"
 
 
