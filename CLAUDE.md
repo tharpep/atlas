@@ -12,7 +12,7 @@ work here to add or fix entries.
 - `exempt.yml`: repos `atlas sweep` should not flag for a missing entry, each with a reason.
 - `schemas/`: each kind's shape. Change one only with the entries it affects.
 - No inbox: raw notes and unreviewed links go elsewhere.
-- `llms.txt`: one `id: summary` line per active entry, grouped under `catalog`, `learnings` or a reference topic. Paths: `catalog/<id>.yml`, `learnings/<id>.md`, and `references/<topic>/<id>.yml` under any other heading. Under 8192 bytes; keep summaries to one short sentence.
+- `llms.txt`: one `id: summary` line per active entry except `bookmark` and `skip` references, grouped under `catalog`, `learnings` or a reference topic. Paths: `catalog/<id>.yml`, `learnings/<id>.md`, and `references/<topic>/<id>.yml` under any other heading. Under 8192 bytes; keep summaries to one short sentence.
 
 ## Before committing
 

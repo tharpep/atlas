@@ -49,7 +49,6 @@ radix-themes: Pre-styled Radix components with a scaling setting for density
 agentif: A benchmark of long, constraint-heavy instructions from real agent applications
 artificial-analysis: Third-party model benchmarks and prices
 clio: Anthropic's system for analyzing how people use AI while keeping their data private
-demystifying-evals-for-ai-agents: Anthropic's guidance on designing rigorous evals for agents across architectures and deployments
 ifscale: IFScale measures instruction following as the instruction count grows
 infrastructure-noise: Anthropic's analysis showing that infrastructure configuration, such as resource limits, moves agent benchmark scores
 on-randomness-in-agentic-evals: Measures single-run variance in agent evals and how many runs a comparison needs for power
@@ -73,17 +72,14 @@ awesome-mcp-servers: MCP servers by category
 awesome: An index of about 800 topic lists
 ## rust
 awesome-rust: Rust crates and resources by category
-create-gpui-app: Scaffolds a GPUI app
 demo-rust-axum: Step-by-step axum 0.8 lessons from hello world to CRUD
 gpui-kit: More than 75 GPUI components, including virtualized lists, markdown and dock layout
 ## services
 free-for-dev: Free tiers of developer services by category
 ## study
-best-websites: Archived link list
 developer-roadmap: About 100 roadmaps, one markdown file per node with a stable id
 learnharness: A desktop tutoring app
 system-design-primer: Caching, queues, consistency and database scaling, with worked design exercises that include a personal-finance app
-system-design-primer-standalone: A copy of the primer frozen at one commit
 the-algorithms: One algorithm per file in about 60 languages
 ## ui-patterns
 component-gallery: Interface components compared across 91 design systems

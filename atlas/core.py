@@ -14,6 +14,7 @@ REPO = Path(__file__).resolve().parent.parent
 LLMS_LIMIT = 8192
 KINDS = ("catalog", "reference", "learning")
 HIDDEN_LIFECYCLES = ("dormant", "retired")
+LLMS_HIDDEN_STATUSES = ("bookmark", "skip")
 SUMMARY_MAX = 200
 LLMS_CAPS = (SUMMARY_MAX, 120, 80, 40, 0)
 LLMS_SUMMARY = "My own tools, other people's work worth borrowing from, and what I learned."
@@ -265,8 +266,12 @@ def _llms_line(entry: Entry, cap: int) -> str:
     return f"{entry.id}: {FINAL_DOT_RE.sub('', shorten(entry.summary, cap))}"
 
 
+def _in_llms(entry: Entry) -> bool:
+    return entry.kind != "reference" or entry.data.get("status") not in LLMS_HIDDEN_STATUSES
+
+
 def _llms(entries: list[Entry], cap: int) -> str:
-    listed = _listed(entries)
+    listed = [e for e in _listed(entries) if _in_llms(e)]
     groups = [
         ("catalog", [e for e in listed if e.kind == "catalog"]),
         ("learnings", [e for e in listed if e.kind == "learning"]),

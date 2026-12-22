@@ -80,12 +80,26 @@ def mixed_repo(empty_repo: Repo) -> Repo:
     return empty_repo
 
 
+def in_llms(entry: core.Entry) -> bool:
+    """Whether llms.txt should list an entry: active, and not a bookmark or skip reference."""
+    if entry.lifecycle in core.HIDDEN_LIFECYCLES:
+        return False
+    return entry.kind != "reference" or entry.data["status"] not in ("bookmark", "skip")
+
+
+def llms_index_rows() -> list[dict]:
+    """Return the real index.json rows that llms.txt should also list."""
+    listed = {(e.kind, e.id) for e in load_clean(REPO_ROOT) if in_llms(e)}
+    rows = index_rows((REPO_ROOT / "index.json").read_text(encoding="utf-8"))
+    return [row for row in rows if (row["kind"], row["id"]) in listed]
+
+
 class TestRepoItself:
     """The property agents rely on, checked against the real entries."""
 
     def test_every_listed_entry_path_rebuilds_from_its_heading_and_id(self) -> None:
         _, rows = parse_llms((REPO_ROOT / "llms.txt").read_text(encoding="utf-8"))
-        index = index_rows((REPO_ROOT / "index.json").read_text(encoding="utf-8"))
+        index = llms_index_rows()
         assert rows
         assert len(rows) == len(index)
         rebuilt = sorted(path_by_legend(heading, ident) for heading, ident, _ in rows)
@@ -102,17 +116,14 @@ class TestRepoItself:
         _, rows = parse_llms(core.render_llms(entries))
         under = {ident: heading for heading, ident, _ in rows}
         for entry in entries:
-            if entry.kind == "reference" and entry.lifecycle not in core.HIDDEN_LIFECYCLES:
+            if entry.kind == "reference" and in_llms(entry):
                 assert under[entry.id] == entry.data["topics"][0], entry.path
                 assert entry.path == f"references/{entry.data['topics'][0]}/{entry.id}.yml"
 
     def test_no_summary_is_shortened(self) -> None:
         text = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
         assert ELLIPSIS not in text
-        index = {
-            (row["kind"], row["id"]): row["summary"]
-            for row in index_rows((REPO_ROOT / "index.json").read_text(encoding="utf-8"))
-        }
+        index = {(row["kind"], row["id"]): row["summary"] for row in llms_index_rows()}
         _, rows = parse_llms(text)
         assert all(summary is not None for _, _, summary in rows)
         assert sorted(strip_final_dot(s) for s in index.values()) == sorted(
@@ -247,6 +258,26 @@ class TestLifecycle:
             assert "hidden-tool" not in text
             assert "hidden-ref" not in text
         assert "ghost" not in headings(llms)
+
+    @pytest.mark.parametrize("status", ["bookmark", "skip"])
+    def test_bookmark_and_skip_references_are_in_index_json_only(
+        self, mixed_repo: Repo, status: str
+    ) -> None:
+        mixed_repo.reference("parked-ref", topics=["ghost"], status=status)
+        entries = load_clean(mixed_repo.root)
+        llms = core.render_llms(entries)
+        assert "parked-ref" not in llms
+        assert "ghost" not in headings(llms)
+        assert "parked-ref" in [r["id"] for r in index_rows(core.render_index(entries))]
+
+    @pytest.mark.parametrize("status", ["borrowing", "reference"])
+    def test_borrowing_and_reference_references_stay_in_llms(
+        self, mixed_repo: Repo, status: str
+    ) -> None:
+        mixed_repo.reference("kept-ref", topics=["ghost"], status=status)
+        llms = core.render_llms(load_clean(mixed_repo.root))
+        assert "kept-ref" in llms
+        assert "ghost" in headings(llms)
 
     def test_a_topic_with_only_dormant_entries_has_no_heading(self, empty_repo: Repo) -> None:
         empty_repo.reference("asleep", topics=["sleepy"], lifecycle="dormant")
