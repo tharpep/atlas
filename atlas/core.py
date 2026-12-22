@@ -226,11 +226,26 @@ def _listed(entries: list[Entry]) -> list[Entry]:
     return sorted(shown, key=lambda e: (KINDS.index(e.kind), e.id))
 
 
+def _tags(entry: Entry) -> list[str]:
+    if entry.kind == "catalog":
+        return entry.data["tags"]
+    if entry.kind == "reference":
+        return entry.data["topics"]
+    return []
+
+
 def render_index(entries: list[Entry]) -> str:
     """Return the text of index.json for these entries, one entry per line."""
     rows = [
         json.dumps(
-            {"kind": e.kind, "id": e.id, "title": e.title, "summary": e.summary, "path": e.path},
+            {
+                "kind": e.kind,
+                "id": e.id,
+                "title": e.title,
+                "summary": e.summary,
+                "path": e.path,
+                "tags": _tags(e),
+            },
             sort_keys=True,
             ensure_ascii=False,
             separators=(",", ":"),

@@ -33,7 +33,7 @@ item pins only that item, since its dependencies are unpinned and resolve to the
 
 - **No inbox.** Raw capture goes elsewhere. An entry lands here once it is worth finding again.
 - **Entries are data.** `index.json` and `llms.txt` are generated from them and never edited by
-  hand. `index.json` lists `kind`, `id`, `title`, `summary` and `path` for each active entry, one
+  hand. `index.json` lists `kind`, `id`, `title`, `summary`, `path` and `tags` for each active entry, one
   entry per line. `llms.txt` lists `id: summary`, without the summary's final period, under a
   `catalog`, `learnings` or topic heading. The summary is the catalog entry's `summary`, or the
   first sentence of a reference's `take` or of a learning's first paragraph. A topic heading's
