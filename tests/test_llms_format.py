@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 LIMIT = 8192
 ENTRY_LINE = re.compile(r"^[a-z0-9][a-z0-9-]*(: .+)?$")
 FIVE_FIELDS = {"kind", "id", "title", "summary", "path"}
+INDEX_FIELDS = FIVE_FIELDS | {"tags"}
 ELLIPSIS = "..."
 CAP_STEPS = (200, 120, 80, 40)
 RESERVED_TOPICS = ["catalog", "learnings", "learning"]
@@ -282,7 +283,7 @@ def big_entries(count: int) -> list[core.Entry]:
         ident = f"e{i:04d}"
         kind = ("catalog", "reference", "learning")[i % 3]
         if kind == "catalog":
-            data = {"title": f"Title {i}", "summary": f"{words}."}
+            data = {"title": f"Title {i}", "summary": f"{words}.", "tags": []}
             path = f"catalog/{ident}.yml"
         elif kind == "reference":
             data = {"title": f"Title {i}", "topics": [f"t{i % 4}"], "take": f"{words}."}
@@ -363,13 +364,16 @@ class TestShorteningLadder:
 
 
 class TestIndexJson:
-    def test_it_is_valid_json_with_five_fields_per_entry(self, mixed_repo: Repo) -> None:
+    def test_it_is_valid_json_with_five_text_fields_and_tags_per_entry(
+        self, mixed_repo: Repo
+    ) -> None:
         mixed_repo.index()
         rows = index_rows((mixed_repo.root / "index.json").read_text(encoding="utf-8"))
         assert len(rows) == 8
         for row in rows:
-            assert set(row) == FIVE_FIELDS
-            assert all(isinstance(value, str) and value for value in row.values())
+            assert set(row) == INDEX_FIELDS
+            assert all(isinstance(row[name], str) and row[name] for name in FIVE_FIELDS)
+            assert isinstance(row["tags"], list)
 
     def test_each_entry_is_on_its_own_line(self, mixed_repo: Repo) -> None:
         mixed_repo.index()
@@ -379,7 +383,7 @@ class TestIndexJson:
         body = lines[1:-1]
         assert len(body) == 8
         for line in body:
-            assert set(json.loads(line.removesuffix(","))) == FIVE_FIELDS
+            assert set(json.loads(line.removesuffix(","))) == INDEX_FIELDS
         assert all(line.endswith(",") for line in body[:-1])
         assert not body[-1].endswith(",")
 
@@ -404,7 +408,7 @@ class TestIndexJson:
         rows = index_rows("\n".join(lines))
         assert len(lines) == len(rows) + 2
         for line in lines[1:-1]:
-            assert set(json.loads(line.removesuffix(","))) == FIVE_FIELDS
+            assert set(json.loads(line.removesuffix(","))) == INDEX_FIELDS
 
     def test_with_no_entries_it_is_an_empty_list(self, empty_repo: Repo) -> None:
         empty_repo.index()
