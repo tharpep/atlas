@@ -13,5 +13,6 @@ different one three seconds later read 30,702 on its first call and wrote 107. B
 conversation picked its own tools and none could share. Measured on three conversations inside 15
 seconds. The first call after the cache expires still pays for the write.
 
-Keep the tool list and its order fixed, and put anything that differs per user after it. Tools sent in
-full are part of the cached prefix, so any change to them starts the cache over.
+Keep the tool list and its order fixed, and put anything that differs per user after the tools and the
+shared system prompt. Tools sent in full are part of the cached prefix, so any change to them starts
+the cache over.

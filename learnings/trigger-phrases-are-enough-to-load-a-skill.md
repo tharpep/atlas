@@ -5,11 +5,10 @@ checked: 2026-12-18
 tags: [agents, skills, evals]
 ---
 
-A skill whose `when_to_use` lists the situations and phrases that call for it loaded at the right
-moment in every eval run, with no extra line in the instruction file.
+Skills whose `when_to_use` lists the phrases that call for them loaded when they should and stayed out
+when they should not in every eval run, with no extra line in the instruction file.
 
-Four skills, 20 cases, three runs each: 60 of 60 runs did the right thing, staying out included. Run
-with `claude plugin eval` on Claude Code 2.1.336. There was no run without the phrases to compare
+Four skills, 20 cases, three runs each: 60 of 60 runs did the right thing. Run with `claude plugin eval` on Claude Code 2.1.336. There was no run without the phrases to compare
 with, and a long live session with many other plugins loaded is untested.
 
 Put what the skill does in `description` and the words a user would say in `when_to_use`. Write cases
