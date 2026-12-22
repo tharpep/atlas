@@ -1,5 +1,5 @@
 # Atlas
-> My own tools, other people's work worth borrowing from, and what I learned. Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml.
+> My own tools, other people's work worth borrowing from, and what I learned. Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml. Bookmarked and skipped references are only in index.json.
 ## catalog
 api-gateway: My single front for Google APIs, GitHub, search, finance, notifications, my vault and knowledge base, plus the MCP endpoint that coding agents connect to
 app-starter: Copier template for a Vite, React 19 and Tailwind 4 app on the Pryce UI kit, with a typed API client and opt-in phone shell, Tauri, widgets, charts and graph
