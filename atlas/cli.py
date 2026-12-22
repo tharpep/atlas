@@ -48,6 +48,7 @@ def _sweep(root: Path, today: date, offline: bool) -> int:
     try:
         exempt = _exempt(root)
     except (ValueError, yaml.YAMLError) as exc:
+        print(sweep.render_report(findings), end="")
         print(f"atlas sweep: {exc}", file=sys.stderr)
         return 2
     try:

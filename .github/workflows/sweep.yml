@@ -27,6 +27,7 @@ jobs:
       - name: Sweep
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
         run: |
           set -o pipefail
           atlas sweep 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"

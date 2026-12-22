@@ -26,6 +26,7 @@ TIMEOUT = 10
 RETRY_DELAY = 2
 REPO_PAGE = 100
 MAX_PAGES = 5
+COMPARE_CAP = MAX_PAGES * 100
 NOT_FOUND = (404, 409, 422)
 STARTERS = ("app", "service")
 DEAD_STATUSES = (404, 410)
@@ -37,7 +38,10 @@ CHECKS = (
     ("behind-starter", "Behind the starter", "Atlas starter changes the project has not taken."),
 )
 DESCRIBE_RE = re.compile(r"-g([0-9a-f]{7,40})$")
-SRC_RE = re.compile(rf"(?:gh:|https://github\.com/)?{re.escape(ATLAS)}(?:\.git)?/?", re.IGNORECASE)
+SRC_RE = re.compile(
+    rf"(?:gh:|https://github\.com/|git@github\.com:)?{re.escape(ATLAS)}(?:\.git)?/?",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -150,6 +154,12 @@ def behind_starter(
         if count is None:
             found.append(
                 Finding("behind-starter", adopter.repo, f"cannot resolve _commit {adopter.commit}")
+            )
+        elif count > COMPARE_CAP:
+            found.append(
+                Finding(
+                    "behind-starter", adopter.repo, f"{COMPARE_CAP}+ commits behind, check by hand"
+                )
             )
         elif count > 0:
             found.append(
@@ -292,29 +302,36 @@ def _resolve_commit(ref: str) -> str | None:
     return None
 
 
-def _commit_shas(path: str, key: str | None) -> set[str] | None:
+def _commit_shas(path: str, key: str | None) -> tuple[set[str], int | None] | None:
     shas: set[str] = set()
+    total = None
     for page in range(1, MAX_PAGES + 1):
         sep = "&" if "?" in path else "?"
         data = _api_json(f"{path}{sep}per_page=100&page={page}", missing=NOT_FOUND)
         rows = data.get(key) if key and isinstance(data, dict) else data
         if not isinstance(rows, list):
-            return None if page == 1 else shas
+            return None if page == 1 else (shas, total)
+        if page == 1 and isinstance(data, dict):
+            total = data.get("total_commits")
         shas.update(row["sha"] for row in rows)
         if len(rows) < 100:
             break
-    return shas
+    return shas, total
 
 
 def commits_since(sha: str, starter: str) -> int | None:
-    """Count Atlas commits since sha that touched the starter or copier.yml; None if unresolved."""
+    """Count Atlas starter commits since sha; None if unresolved, the total past the cap."""
     base = _resolve_commit(sha)
     if base is None:
         return None
-    newer = _commit_shas(f"/repos/{ATLAS}/compare/{base}...HEAD", "commits")
-    if newer is None:
+    compared = _commit_shas(f"/repos/{ATLAS}/compare/{base}...HEAD", "commits")
+    if compared is None:
         return None
+    newer, total = compared
+    if isinstance(total, int) and total > COMPARE_CAP:
+        return total
     touched: set[str] = set()
     for path in (f"starters/{starter}", "copier.yml"):
-        touched |= _commit_shas(f"/repos/{ATLAS}/commits?path={path}", None) or set()
+        listed = _commit_shas(f"/repos/{ATLAS}/commits?path={path}", None)
+        touched |= listed[0] if listed else set()
     return len(newer & touched)
