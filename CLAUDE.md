@@ -19,12 +19,14 @@ work here to add or fix entries.
 
 ## Before committing
 
-Run `atlas index`, then `atlas check`, then `ruff check .` and `pytest -q`. Never hand-edit
+Run `python -m atlas.cli index`, then `python -m atlas.cli check`, then `ruff check .` and
+`python -m pytest -q`, all from the root you are editing: the bare `atlas` command writes to the
+checkout it was installed from. Never hand-edit
 `index.json` or `llms.txt`; regenerate and commit them.
 
 ## Public repo
 
 No private repo names, LAN addresses, hostnames, tailnet names, container ids, personal paths,
-credentials or employer detail. Generalise the lesson or leave the entry out. Nothing measured
+credentials or employer detail, in entries, branch names, commits or PR text. Generalise the lesson or leave the entry out. Nothing measured
 on, or written about, work done for an employer belongs here, however generalised.
 Commits: Conventional Commits (feat, fix, docs, chore), imperative, no trailers.
