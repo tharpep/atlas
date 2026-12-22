@@ -1,7 +1,7 @@
 # Atlas
 > My own tools, other people's work worth borrowing from, and what I learned. Files: catalog/<id>.yml, learnings/<id>.md, else references/<heading>/<id>.yml. A learning's name states its finding. Bookmarked and skipped references are only in index.json.
 ## catalog
-api-gateway: My single front for Google APIs, GitHub, search, finance, notifications, vault and knowledge base, plus the MCP endpoint coding agents use
+api-gateway: My single front for Google APIs, GitHub, search, finance, notifications, notes vault and knowledge base, plus the MCP endpoint coding agents use
 app-starter: Copier template for a Vite, React 19 and Tailwind 4 app on the Pryce UI kit, with a typed API client and opt-in phone shell, Tauri, widgets, charts and graph
 atlas: Maps my own tools, outside references and learnings, with a generated index agents read first
 automations: My scheduled, triggered and manual Python scripts, with a runner and a management API
@@ -18,13 +18,12 @@ service-starter: Copier template for a FastAPI and Postgres service, with migrat
 copy-windows-files-from-windows-not-wsl
 empty-model-reply-is-a-failure
 enforced-schema-beats-asking-for-json
-eslint-too-slow-for-an-edit-hook
 give-a-research-job-a-search-limit
 one-fixed-tool-list-shares-the-prompt-cache
-pointer-works-when-it-says-what-is-there
+pointer-works-better-when-it-says-what-is-there
 remotion-web-export-drops-some-css
 shadcn-add-yes-still-prompts
-trigger-phrases-make-a-skill-load
+trigger-phrases-are-enough-to-load-a-skill
 ## agents
 agent-workflow-memory: AWM induces reusable routines from past runs and supplies them to guide later ones
 agentdiet: AgentDiet removes waste from an agent's trajectory during the run

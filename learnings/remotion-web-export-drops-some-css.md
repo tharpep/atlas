@@ -14,6 +14,8 @@ exported image wrong.
 | `clip-path` shapes, PNG data URL masks, `text-shadow`, canvas | Repeated `background-image` data URLs, `backdrop-filter`, `background-blend-mode` | A URL mask without `mask-size: 100% 100%`, `mask-position: 0% 0%` and `no-repeat` |
 | Linear `mask-image` fades, inline SVG | Radial `mask-image`, `inset(... round ...)`, `box-decoration-break: clone` | |
 
+Check the exported image, not the preview, whenever a style is not in the first column.
+
 Tested with `@remotion/web-renderer` 4.0.541, stills only, in headless Chromium on Windows, one run.
 Video and a real Safari are untested. The renderer applies `filter` through canvas `ctx.filter`,
 which WebKit does not support, so bake photo filters into the pixels for Safari.

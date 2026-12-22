@@ -8,7 +8,8 @@ work here to add or fix entries.
 - `catalog/<id>.yml`: a tool I built. Link its docs; never copy them here.
 - `references/<topic>/<id>.yml`: one outside source. The folder is its first topic.
 - `learnings/<id>.md`: a finding that would change what someone does in a different project. Its
-  name states the finding, because `llms.txt` shows only the name. Frontmatter, then the finding in
+  name states the finding, because `llms.txt` shows only the name. For a rejected idea the name says
+  it failed, such as `x-does-not-help`. Frontmatter, then the finding in
   one sentence, what it was measured on, what is untested, and what to do.
 - `starters/`: templates. `registry.json` and `starters/registry/` are the shadcn registry; add an item there with its demo in `gallery/src/demos.tsx`. `starters/<name>/` holds a copier starter's README and `template/`; the root `copier.yml` serves them all, `service` first.
 - `exempt.yml`: repos `atlas sweep` should not flag for a missing entry, each with a reason.
