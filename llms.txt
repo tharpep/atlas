@@ -5,7 +5,9 @@ api-gateway: My single front for Google APIs, GitHub, search, finance, notificat
 app-starter: Copier template for a Vite, React 19 and Tailwind 4 app on the Pryce UI kit, with a typed API client and opt-in phone shell, Tauri, widgets, charts and graph
 atlas: Maps my own tools, outside references and learnings, with a generated index agents read first
 automations: My scheduled, triggered and manual Python scripts with a runner and management API; every script reaches outside services through my API gateway
+kelsier: My terminal workspace for running several coding agents at once, where tmux does the multiplexing and the kel command tracks which agent is where and what it is doing
 knowledge-base: My searchable notes store, which ingests uploads, pasted text and URLs, embeds them into Postgres with pgvector, and answers with hybrid dense and full-text search
+portfolio: My personal portfolio site on Next.js 15, TypeScript and Tailwind, with a live music-listening feed and a project showcase
 pryce-registry: My UI kit as a shadcn registry with design tokens, 23 UI primitives, system patterns, hooks and a theme toggle, added to any app with npx shadcn add
 sazed: My personal AI agent, running a chat loop with tools, memory, sessions, a work board, plans and job queue, reaching every outside service through my gateway
 sazed-frontend: My phone-first console for the Sazed agent, with chat, board, plans and homelab views, built in React 19 and Vite with a Tauri desktop shell
