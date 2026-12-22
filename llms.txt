@@ -20,6 +20,7 @@ empty-model-reply-is-a-failure
 enforced-schema-beats-asking-for-json
 give-a-research-job-a-search-limit
 one-fixed-tool-list-shares-the-prompt-cache
+plugin-eval-may-refuse-bash-on-windows
 pointer-works-better-when-it-says-what-is-there
 remotion-web-export-drops-some-css
 shadcn-add-yes-still-prompts
