@@ -1,10 +1,11 @@
 """The `atlas` command: check, index and sweep."""
 
 import argparse
+import http.client
 import sys
-import urllib.error
 from datetime import date
 from pathlib import Path
+from urllib.error import HTTPError
 
 import yaml
 
@@ -13,8 +14,25 @@ from atlas import core, sweep
 
 def _exempt(root: Path) -> set[str]:
     path = root / "exempt.yml"
-    rows = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
-    return {row["repo"] for row in rows or []}
+    if not path.is_file():
+        return set()
+    rows = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    if not isinstance(rows, list):
+        raise ValueError("exempt.yml: expected a list of {repo, reason}")
+    for number, row in enumerate(rows, 1):
+        if not isinstance(row, dict) or not isinstance(row.get("repo"), str) or not row["repo"]:
+            raise ValueError(f"exempt.yml: row {number} needs a repo")
+    return {row["repo"].lower() for row in rows}
+
+
+def _gather(
+    entries: list[core.Entry], exempt: set[str], today: date, found: list[sweep.Finding]
+) -> None:
+    found += sweep.dead_links(entries, sweep.http_status)
+    repos = sweep.list_public_repos(sweep.OWNER)
+    found += sweep.missing_entries(repos, entries, exempt, today)
+    adopters = sweep.find_adopters(sweep.OWNER, repos)
+    found += sweep.behind_starter(adopters, sweep.commits_since)
 
 
 def _sweep(root: Path, today: date, offline: bool) -> int:
@@ -24,16 +42,21 @@ def _sweep(root: Path, today: date, offline: bool) -> int:
     if problems:
         return 1
     findings = sweep.stale(entries, today)
-    if not offline:
-        try:
-            findings += sweep.dead_links(entries, sweep.http_status)
-            repos = sweep.list_public_repos(sweep.OWNER)
-            findings += sweep.missing_entries(repos, entries, _exempt(root), today)
-            adopters = sweep.find_adopters(sweep.OWNER, repos)
-            findings += sweep.behind_starter(adopters, sweep.commits_since)
-        except urllib.error.HTTPError as exc:
-            print(f"atlas sweep: GitHub answered {exc.code} for {exc.url}", file=sys.stderr)
-            return 2
+    if offline:
+        print(sweep.render_report(findings), end="")
+        return 1 if findings else 0
+    try:
+        exempt = _exempt(root)
+    except (ValueError, yaml.YAMLError) as exc:
+        print(f"atlas sweep: {exc}", file=sys.stderr)
+        return 2
+    try:
+        _gather(entries, exempt, today, findings)
+    except (OSError, http.client.HTTPException, ValueError) as exc:
+        print(sweep.render_report(findings), end="")
+        reason = f"GitHub answered {exc.code} for {exc.url}" if isinstance(exc, HTTPError) else exc
+        print(f"atlas sweep: stopped early: {reason}", file=sys.stderr)
+        return 2
     print(sweep.render_report(findings), end="")
     return 1 if findings else 0
 

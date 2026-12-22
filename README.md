@@ -60,20 +60,26 @@ atlas check   # validate entries, ids, dates and that the index is current
 `atlas sweep` keeps the catalog current without hand tending. It reports:
 
 - **stale**: entries whose `checked` date is over 180 days old, except retired ones;
-- **dead-link**: catalog `repo` and reference `url` links that fail or answer 404, 410 or a 5xx;
-- **no-entry**: public, unarchived repos pushed in the last 60 days with no catalog entry, minus
-  the repos listed in `exempt.yml` (`- {repo: name, reason: why}`);
+- **dead-link**: every catalog `repo` and reference `url`, except retired entries and superseded
+  references. A link is dead when it fails to connect or answers 404, 410 or a 5xx, and only after
+  a second attempt two seconds later. Bot blocks (401, 403, 429, Cloudflare 520-527, 999) pass;
+- **no-entry**: public, unarchived, non-fork repos pushed in the last 60 days with no catalog
+  entry, minus the repos listed in `exempt.yml` (`- {repo: name, reason: why}`);
 - **behind-starter**: projects whose `.copier-answers.yml` points at Atlas and lag behind changes
-  to their starter or `copier.yml`.
+  to their starter or `copier.yml`, or whose `_commit` Atlas cannot resolve.
 
 ```sh
 atlas sweep [--offline] [--today YYYY-MM-DD]
 ```
 
 `--offline` runs only the stale check. The online checks call the GitHub API; set `GITHUB_TOKEN`
-to lift the anonymous rate limit. The report is Markdown on stdout, and the command exits 1 when
-there are findings. The `Sweep` workflow runs it every Monday at 13:00 UTC and on demand, writes
-the report to the run's summary, and goes red when there is anything to look at.
+to lift the anonymous rate limit. The sweep sees only public repos, and only the newest 100 of
+them (it warns on stderr at the cap), so private repos and their adopters never show up. The
+report is Markdown on stdout, and the command exits 1 when there are findings. It exits 2 when
+GitHub or the network fails or `exempt.yml` is malformed, after printing what it found so far;
+a repo whose answers file cannot be read is skipped with a note on stderr. The `Sweep` workflow
+runs it every Monday at 13:00 UTC and on demand, writes the report and notes to the run's
+summary, and goes red when there is anything to look at.
 
 ## Service starter
 

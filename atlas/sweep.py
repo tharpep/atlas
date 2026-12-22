@@ -1,14 +1,18 @@
 """Sweep the catalog for stale entries, dead links, repos with no entry and starter drift."""
 
 import base64
+import http.client
 import json
 import os
 import re
+import sys
+import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from urllib.parse import urlparse
 
 import yaml
 
@@ -19,15 +23,21 @@ ATLAS = f"{OWNER}/atlas"
 API = "https://api.github.com"
 USER_AGENT = "atlas-sweep"
 TIMEOUT = 10
+RETRY_DELAY = 2
+REPO_PAGE = 100
+MAX_PAGES = 5
+NOT_FOUND = (404, 409, 422)
 STARTERS = ("app", "service")
 DEAD_STATUSES = (404, 410)
+BOT_BLOCK_STATUSES = (*range(520, 528), 999)
 CHECKS = (
     ("stale", "Stale entries", "Last checked too long ago."),
     ("dead-link", "Dead links", "The URL did not answer, or answered not found."),
     ("no-entry", "Repos with no catalog entry", "Public, active and not in the catalog."),
     ("behind-starter", "Behind the starter", "Atlas starter changes the project has not taken."),
 )
-SHORT_COMMIT_RE = re.compile(r"-g([0-9a-f]{7,40})$")
+DESCRIBE_RE = re.compile(r"-g([0-9a-f]{7,40})$")
+SRC_RE = re.compile(rf"(?:gh:|https://github\.com/)?{re.escape(ATLAS)}(?:\.git)?/?", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -72,6 +82,8 @@ def stale(entries: list[Entry], today: date, max_age_days: int = 180) -> list[Fi
 
 
 def _links(entry: Entry) -> list[str]:
+    if entry.lifecycle == "retired" or entry.data.get("superseded_by"):
+        return []
     if entry.kind == "catalog":
         return [entry.data["repo"]]
     if entry.kind == "reference":
@@ -80,7 +92,9 @@ def _links(entry: Entry) -> list[str]:
 
 
 def _is_dead(status: int | None) -> bool:
-    return status is None or status in DEAD_STATUSES or status >= 500
+    if status is None:
+        return True
+    return status in DEAD_STATUSES or (status >= 500 and status not in BOT_BLOCK_STATUSES)
 
 
 def dead_links(entries: list[Entry], status_of: Callable[[str], int | None]) -> list[Finding]:
@@ -113,9 +127,10 @@ def missing_entries(
     """Flag public, active, recently pushed repos that no catalog entry points to."""
     cataloged = {_normal_repo_url(e.data["repo"]) for e in entries if e.kind == "catalog"}
     cutoff = today - timedelta(days=window_days)
+    skipped = {name.lower() for name in exempt}
     found = []
     for repo in sorted(repos, key=lambda r: r.name):
-        if not repo.public or repo.archived or repo.pushed < cutoff or repo.name in exempt:
+        if not repo.public or repo.archived or repo.pushed < cutoff or repo.name.lower() in skipped:
             continue
         if _normal_repo_url(f"https://github.com/{OWNER}/{repo.name}") in cataloged:
             continue
@@ -126,13 +141,17 @@ def missing_entries(
 
 
 def behind_starter(
-    adopters: list[Adopter], commits_since: Callable[[str, str], int]
+    adopters: list[Adopter], commits_since: Callable[[str, str], int | None]
 ) -> list[Finding]:
     """Flag projects whose starter has changed in Atlas since their last copier update."""
     found = []
     for adopter in sorted(adopters, key=lambda a: a.repo):
         count = commits_since(adopter.commit, adopter.starter)
-        if count > 0:
+        if count is None:
+            found.append(
+                Finding("behind-starter", adopter.repo, f"cannot resolve _commit {adopter.commit}")
+            )
+        elif count > 0:
             found.append(
                 Finding(
                     "behind-starter",
@@ -158,47 +177,58 @@ def render_report(findings: list[Finding]) -> str:
     return "\n".join(lines)
 
 
-def _request(url: str, method: str, accept: str | None = None) -> urllib.request.Request:
-    headers = {"User-Agent": USER_AGENT}
-    if accept:
-        headers["Accept"] = accept
+def _plain_request(url: str, method: str) -> urllib.request.Request:
+    return urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
+
+
+def _api_request(url: str) -> urllib.request.Request:
+    request = urllib.request.Request(
+        url, headers={"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
+    )
     token = os.environ.get("GITHUB_TOKEN")
-    if token and url.startswith(API):
-        headers["Authorization"] = f"Bearer {token}"
-    return urllib.request.Request(url, method=method, headers=headers)
+    if token and urlparse(url).hostname == "api.github.com":
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
+    return request
 
 
 def _status(url: str, method: str) -> int | None:
     try:
-        with urllib.request.urlopen(_request(url, method), timeout=TIMEOUT) as response:
+        with urllib.request.urlopen(_plain_request(url, method), timeout=TIMEOUT) as response:
             return response.status
     except urllib.error.HTTPError as exc:
         return exc.code
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError):
         return None
 
 
 def http_status(url: str) -> int | None:
-    """Return the HTTP status of url, or None when the connection fails."""
+    """Return the HTTP status of url, or None on a connection failure; a dead result is retried."""
     status = _status(url, "HEAD")
-    return _status(url, "GET") if status == 405 else status
+    if status == 405:
+        status = _status(url, "GET")
+    if _is_dead(status):
+        time.sleep(RETRY_DELAY)
+        status = _status(url, "GET")
+    return status
 
 
-def _api_json(path: str) -> object | None:
+def _api_json(path: str, missing: tuple[int, ...] = (404,)) -> object | None:
     url = path if path.startswith("http") else f"{API}{path}"
     try:
-        request = _request(url, "GET", "application/vnd.github+json")
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        with urllib.request.urlopen(_api_request(url), timeout=TIMEOUT) as response:
             return json.load(response)
     except urllib.error.HTTPError as exc:
-        if exc.code == 404:
+        if exc.code in missing:
             return None
         raise
 
 
 def list_public_repos(owner: str) -> list[Repo]:
-    """List the owner's public repositories."""
-    rows = _api_json(f"/users/{owner}/repos?per_page=100&type=owner") or []
+    """List the owner's newest 100 public, non-fork repositories."""
+    query = "per_page=100&type=owner&sort=pushed&direction=desc"
+    rows = _api_json(f"/users/{owner}/repos?{query}") or []
+    if len(rows) >= REPO_PAGE:
+        print(f"atlas sweep: only the newest {REPO_PAGE} repos were listed", file=sys.stderr)
     return [
         Repo(
             name=row["name"],
@@ -207,45 +237,84 @@ def list_public_repos(owner: str) -> list[Repo]:
             archived=row["archived"],
         )
         for row in rows
-        if row.get("pushed_at")
+        if row.get("pushed_at") and not row.get("fork")
     ]
+
+
+def _skippable(exc: Exception) -> bool:
+    if isinstance(exc, urllib.error.HTTPError):
+        limited = (exc.headers or {}).get("X-RateLimit-Remaining") == "0"
+        return (exc.code in (403, 451) and not limited) or exc.code >= 500
+    return isinstance(
+        exc, (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, yaml.YAMLError)
+    )
+
+
+def _is_atlas(src_path: object) -> bool:
+    return bool(SRC_RE.fullmatch(str(src_path).strip()))
+
+
+def _adopter(owner: str, repo: Repo) -> Adopter | None:
+    blob = _api_json(f"/repos/{owner}/{repo.name}/contents/.copier-answers.yml")
+    if not isinstance(blob, dict) or "content" not in blob:
+        return None
+    answers = yaml.safe_load(base64.b64decode(blob["content"]).decode("utf-8"))
+    if not isinstance(answers, dict) or not _is_atlas(answers.get("_src_path", "")):
+        return None
+    starter, commit = answers.get("starter"), answers.get("_commit")
+    if starter in STARTERS and commit:
+        return Adopter(repo.name, starter, str(commit))
+    return None
 
 
 def find_adopters(owner: str, repos: list[Repo]) -> list[Adopter]:
     """Return the repos whose `.copier-answers.yml` names an Atlas starter."""
     found = []
     for repo in repos:
-        blob = _api_json(f"/repos/{owner}/{repo.name}/contents/.copier-answers.yml")
-        if not isinstance(blob, dict) or "content" not in blob:
+        try:
+            adopter = _adopter(owner, repo)
+        except Exception as exc:
+            if not _skippable(exc):
+                raise
+            print(f"atlas sweep: skipped {repo.name}: {exc}", file=sys.stderr)
             continue
-        answers = yaml.safe_load(base64.b64decode(blob["content"]).decode("utf-8")) or {}
-        if not isinstance(answers, dict) or ATLAS not in str(answers.get("_src_path", "")):
-            continue
-        starter, commit = answers.get("starter"), answers.get("_commit")
-        if starter in STARTERS and commit:
-            found.append(Adopter(repo.name, starter, str(commit)))
+        if adopter:
+            found.append(adopter)
     return found
 
 
-def _resolve_commit(ref: str) -> tuple[str, datetime] | None:
-    for candidate in (ref, *SHORT_COMMIT_RE.findall(ref)):
-        row = _api_json(f"/repos/{ATLAS}/commits/{candidate}")
-        if isinstance(row, dict):
-            when = row["commit"]["committer"]["date"].replace("Z", "+00:00")
-            return row["sha"], datetime.fromisoformat(when)
+def _resolve_commit(ref: str) -> str | None:
+    ref = ref.strip().removesuffix("-dirty")
+    for candidate in (ref, *DESCRIBE_RE.findall(ref)):
+        row = _api_json(f"/repos/{ATLAS}/commits/{candidate}", missing=NOT_FOUND)
+        if isinstance(row, dict) and "sha" in row:
+            return row["sha"]
     return None
 
 
-def commits_since(sha: str, starter: str) -> int:
-    """Count Atlas commits after sha that touched the starter or the root copier.yml."""
-    resolved = _resolve_commit(sha)
-    if resolved is None:
-        return 0
-    base, when = resolved
-    newer: set[str] = set()
+def _commit_shas(path: str, key: str | None) -> set[str] | None:
+    shas: set[str] = set()
+    for page in range(1, MAX_PAGES + 1):
+        sep = "&" if "?" in path else "?"
+        data = _api_json(f"{path}{sep}per_page=100&page={page}", missing=NOT_FOUND)
+        rows = data.get(key) if key and isinstance(data, dict) else data
+        if not isinstance(rows, list):
+            return None if page == 1 else shas
+        shas.update(row["sha"] for row in rows)
+        if len(rows) < 100:
+            break
+    return shas
+
+
+def commits_since(sha: str, starter: str) -> int | None:
+    """Count Atlas commits since sha that touched the starter or copier.yml; None if unresolved."""
+    base = _resolve_commit(sha)
+    if base is None:
+        return None
+    newer = _commit_shas(f"/repos/{ATLAS}/compare/{base}...HEAD", "commits")
+    if newer is None:
+        return None
+    touched: set[str] = set()
     for path in (f"starters/{starter}", "copier.yml"):
-        since = when.isoformat().replace("+00:00", "Z")
-        rows = _api_json(f"/repos/{ATLAS}/commits?path={path}&since={since}&per_page=100")
-        newer.update(row["sha"] for row in rows or [])
-    newer.discard(base)
-    return len(newer)
+        touched |= _commit_shas(f"/repos/{ATLAS}/commits?path={path}", None) or set()
+    return len(newer & touched)

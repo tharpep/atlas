@@ -12,8 +12,6 @@ jobs:
   sweep:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -27,6 +25,8 @@ jobs:
         run: pip install -e ".[dev]"
 
       - name: Sweep
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          atlas sweep | tee -a "$GITHUB_STEP_SUMMARY"
+          atlas sweep 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
