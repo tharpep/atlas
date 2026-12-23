@@ -197,4 +197,4 @@ class TestSweepFailures:
         code, output = sweep_apps.run("sweep", "--today", "2026-12-23")
         assert code == 2, output
         assert "old-tool" in output
-        assert "Traceback" not in output
+        assert kit.ACCEPTED_FILE in output

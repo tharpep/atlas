@@ -76,7 +76,10 @@ def load_accepted(root: Path) -> set[tuple[str, str, str]]:
     path = root / ACCEPTED_FILE
     if not path.exists():
         return set()
-    rows = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    try:
+        rows = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as exc:
+        raise ValueError(f"{ACCEPTED_FILE}: {exc}") from exc
     if not isinstance(rows, list):
         raise ValueError(f"{ACCEPTED_FILE} must be a list")
     for row in rows:

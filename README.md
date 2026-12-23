@@ -78,15 +78,15 @@ atlas check   # validate entries, ids, dates and that the index is current
 atlas sweep [--offline] [--today YYYY-MM-DD]
 ```
 
-`--offline` runs only the stale check. The online checks call the GitHub API; set `GITHUB_TOKEN`
-to lift the anonymous rate limit. `kit-drift` downloads each app's source without the token. The sweep sees only public repos, and only the newest 100 of
-them (it warns on stderr at the cap), so private repos and their adopters never show up. The
-report is Markdown on stdout, and the command exits 1 when there are findings. It exits 2 when
-GitHub or the network fails, an app in `used_by` cannot be downloaded or shares no file with the
-kit, or `exempt.yml` or `kit-accepted.yml` is malformed, after printing what it found so far;
-a repo whose answers file cannot be read is skipped with a note on stderr. The `Sweep` workflow
-runs it every Monday at 13:00 UTC and on demand, writes the report and notes to the run's
-summary, and goes red when there is anything to look at.
+`--offline` runs only the stale check. The online checks call the GitHub API; set `GITHUB_TOKEN` to
+lift the anonymous rate limit. `kit-drift` downloads each app's source without the token. The sweep
+sees only public repos, and only the newest 100 of them (it warns on stderr at the cap), so private
+repos and their adopters never show up. The report is Markdown on stdout, and the command exits 1
+when there are findings. It exits 2 when GitHub or the network fails, an app in `used_by` cannot be
+downloaded or shares no file with the kit, or `exempt.yml` or `kit-accepted.yml` is malformed,
+after printing what it found so far; a repo whose answers file cannot be read is skipped with a
+note on stderr. The `Sweep` workflow runs it every Monday at 13:00 UTC and on demand, writes the
+report and notes to the run's summary, and goes red when there is anything to look at.
 
 ## Service starter
 
