@@ -1,6 +1,11 @@
 """The health route: ok, not_configured, and 503 when the database ping fails."""
 
+import asyncio
+
+import pytest
+
 from app import db
+from app.routers import health
 
 HEALTH = "[[ health_path ]]"
 
@@ -23,6 +28,38 @@ def test_503_when_the_ping_raises(client, fake_pool, database_configured):
     resp = client.get(HEALTH)
     assert resp.status_code == 503
     assert resp.json() == {"status": "error", "service": "[[ project_name ]]", "db": "error"}
+
+
+def test_acquire_query_and_release_fit_inside_the_callers_limit():
+    callers_limit_seconds = 5
+    assert 3 * health.PING_STEP_SECONDS < callers_limit_seconds
+
+
+@pytest.mark.parametrize("step", ["acquire", "query"])
+def test_503_when_the_database_hangs(client, fake_pool, monkeypatch, database_configured, step):
+    limits = []
+
+    async def hang(*_, timeout=None):
+        limits.append(timeout)
+        await asyncio.wait_for(asyncio.Event().wait(), timeout or 0.01)
+
+    class HangingAcquire:
+        def __init__(self, timeout=None):
+            self.timeout = timeout
+
+        async def __aenter__(self):
+            await hang(timeout=self.timeout)
+
+        async def __aexit__(self, *_):
+            return False
+
+    monkeypatch.setattr(health, "PING_STEP_SECONDS", 0.01)
+    if step == "acquire":
+        monkeypatch.setattr(fake_pool, "acquire", HangingAcquire)
+    else:
+        monkeypatch.setattr(fake_pool.conn, "fetchval", hang)
+    assert client.get(HEALTH).status_code == 503
+    assert limits == [0.01]
 
 
 def test_503_when_the_pool_was_never_created(client, monkeypatch, database_configured):
