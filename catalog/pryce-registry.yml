@@ -6,5 +6,5 @@ repo: https://github.com/tharpep/atlas
 docs: starters/README.md
 lifecycle: active
 checked: 2026-12-20
-used_by: []
+used_by: [sazed-frontend]
 tags: [shadcn, registry, react, tailwind, design-system, toast, confirm-dialog, data-table, slider, color-picker, error-boundary, empty-state, status-pill, chart, dialog, sheet, tooltip, select, theme]

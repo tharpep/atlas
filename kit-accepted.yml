@@ -1,0 +1,12 @@
+- app: sazed-frontend
+  file: components/system/page.tsx
+  diff: 2eb867fda759
+  reason: The console leaves room for its phone bars at the bottom of a page.
+- app: sazed-frontend
+  file: components/theme/theme-provider.tsx
+  diff: 4a13cc78214a
+  reason: The console saves the theme under its own storage key.
+- app: sazed-frontend
+  file: lib/utils.ts
+  diff: "701ca0421be2"
+  reason: The console has three extra type sizes for its wall display.

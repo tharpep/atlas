@@ -68,7 +68,11 @@ atlas check   # validate entries, ids, dates and that the index is current
 - **no-entry**: public, unarchived, non-fork repos pushed in the last 60 days with no catalog
   entry, minus the repos listed in `exempt.yml` (`- {repo: name, reason: why}`);
 - **behind-starter**: projects whose `.copier-answers.yml` points at Atlas and lag behind changes
-  to their starter or `copier.yml`, or whose `_commit` Atlas cannot resolve.
+  to their starter or `copier.yml`, or whose `_commit` Atlas cannot resolve;
+- **kit-drift**: a kit component whose twin in an app differs. The apps are the `used_by` list in
+  `catalog/pryce-registry.yml`. Comments, whitespace and file-name style don't count, and neither
+  does a component the app lacks. `kit-accepted.yml` lists differences to keep, each with a reason
+  and the id of the exact diff, so a later change on either side is reported again.
 
 ```sh
 atlas sweep [--offline] [--today YYYY-MM-DD]

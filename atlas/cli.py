@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 
 import yaml
 
-from atlas import core, sweep
+from atlas import core, kit, sweep
 
 
 def _exempt(root: Path) -> set[str]:
@@ -26,13 +26,19 @@ def _exempt(root: Path) -> set[str]:
 
 
 def _gather(
-    entries: list[core.Entry], exempt: set[str], today: date, found: list[sweep.Finding]
+    root: Path,
+    entries: list[core.Entry],
+    exempt: set[str],
+    today: date,
+    found: list[sweep.Finding],
 ) -> None:
     found += sweep.dead_links(entries, sweep.http_status)
     repos = sweep.list_public_repos(sweep.OWNER)
     found += sweep.missing_entries(repos, entries, exempt, today)
     adopters = sweep.find_adopters(sweep.OWNER, repos)
     found += sweep.behind_starter(adopters, sweep.commits_since)
+    apps = [app for e in entries if e.id == kit.KIT_ENTRY for app in e.data["used_by"]]
+    found += sweep.kit_drift(kit.find_drift(root, apps, sweep.download_archive))
 
 
 def _sweep(root: Path, today: date, offline: bool) -> int:
@@ -52,7 +58,7 @@ def _sweep(root: Path, today: date, offline: bool) -> int:
         print(f"atlas sweep: {exc}", file=sys.stderr)
         return 2
     try:
-        _gather(entries, exempt, today, findings)
+        _gather(root, entries, exempt, today, findings)
     except (OSError, http.client.HTTPException, ValueError) as exc:
         print(sweep.render_report(findings), end="")
         reason = f"GitHub answered {exc.code} for {exc.url}" if isinstance(exc, HTTPError) else exc

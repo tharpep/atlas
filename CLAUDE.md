@@ -13,6 +13,8 @@ work here to add or fix entries.
   one sentence, what it was measured on, what is untested, and what to do.
 - `starters/`: templates. `registry.json` and `starters/registry/` are the shadcn registry; add an item there with its demo in `gallery/src/demos.tsx`. `starters/<name>/` holds a copier starter's README and `template/`; the root `copier.yml` serves them all, `service` first.
 - `exempt.yml`: repos `atlas sweep` should not flag for a missing entry, each with a reason.
+- `kit-accepted.yml`: differences between the kit and an app that `atlas sweep` should not report,
+  each with a reason. Prefer matching the two files.
 - `schemas/`: each kind's shape. Change one only with the entries it affects.
 - No inbox: raw notes and unreviewed links go elsewhere.
 - `llms.txt`: one `id: summary` line per active entry, or just the id for a learning, except `bookmark` and `skip` references, grouped under `catalog`, `learnings` or a reference topic. Paths: `catalog/<id>.yml`, `learnings/<id>.md`, and `references/<topic>/<id>.yml` under any other heading. Under 8192 bytes; keep summaries to one short sentence.
