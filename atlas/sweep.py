@@ -16,13 +16,16 @@ from urllib.parse import urlparse
 
 import yaml
 
+from atlas import kit
 from atlas.core import Entry
 
 OWNER = "tharpep"
 ATLAS = f"{OWNER}/atlas"
 API = "https://api.github.com"
+ARCHIVES = "https://codeload.github.com"
 USER_AGENT = "atlas-sweep"
 TIMEOUT = 10
+ARCHIVE_TIMEOUT = 60
 RETRY_DELAY = 2
 REPO_PAGE = 100
 MAX_PAGES = 5
@@ -36,6 +39,7 @@ CHECKS = (
     ("dead-link", "Dead links", "The URL did not answer, or answered not found."),
     ("no-entry", "Repos with no catalog entry", "Public, active and not in the catalog."),
     ("behind-starter", "Behind the starter", "Atlas starter changes the project has not taken."),
+    ("kit-drift", "Kit drift", "A shared component differs between an app and the kit."),
 )
 DESCRIBE_RE = re.compile(r"-g([0-9a-f]{7,40})$")
 SRC_RE = re.compile(
@@ -173,6 +177,19 @@ def behind_starter(
     return found
 
 
+def kit_drift(drifts: list[kit.Drift]) -> list[Finding]:
+    """Report each drifted component with the diff id that would accept it."""
+    return [
+        Finding(
+            "kit-drift",
+            f"{d.app}: {d.file}",
+            f"{d.lines} lines differ from the kit; match them, or accept diff {d.diff} "
+            f"in {kit.ACCEPTED_FILE}",
+        )
+        for d in drifts
+    ]
+
+
 def render_report(findings: list[Finding]) -> str:
     """Render findings as Markdown, one section per check that has any."""
     if not findings:
@@ -220,6 +237,13 @@ def http_status(url: str) -> int | None:
         time.sleep(RETRY_DELAY)
         status = _status(url, "GET")
     return status
+
+
+def download_archive(repo: str) -> bytes:
+    """Download the tarball of the owner's repository at its default branch."""
+    request = _plain_request(f"{ARCHIVES}/{OWNER}/{repo}/tar.gz/HEAD", "GET")
+    with urllib.request.urlopen(request, timeout=ARCHIVE_TIMEOUT) as response:
+        return response.read()
 
 
 def _api_json(path: str, missing: tuple[int, ...] = (404,)) -> object | None:
