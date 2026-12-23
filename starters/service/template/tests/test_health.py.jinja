@@ -30,6 +30,11 @@ def test_503_when_the_ping_raises(client, fake_pool, database_configured):
     assert resp.json() == {"status": "error", "service": "[[ project_name ]]", "db": "error"}
 
 
+def test_acquire_query_and_release_fit_inside_the_callers_limit():
+    callers_limit_seconds = 5
+    assert 3 * health.PING_STEP_SECONDS < callers_limit_seconds
+
+
 @pytest.mark.parametrize("step", ["acquire", "query"])
 def test_503_when_the_database_hangs(client, fake_pool, monkeypatch, database_configured, step):
     limits = []
