@@ -30,7 +30,9 @@ def archive(files: dict[str, str]) -> bytes:
 
 def drifted(repo: Repo, twins: dict[str, str]) -> list[kit.Drift]:
     """Run the check for one app whose src/ holds these files."""
-    return kit.find_drift(repo.root, [APP], lambda _: archive(twins))
+    return kit.app_drift(
+        APP, archive(twins), kit.kit_files(repo.root), kit.load_accepted(repo.root)
+    )
 
 
 @pytest.fixture
@@ -52,10 +54,12 @@ class TestDrift:
         ]
 
     def test_component_the_app_lacks_is_not_drift(self, kit_repo: Repo) -> None:
-        assert drifted(kit_repo, {"src/App.tsx": "export {}\n"}) == []
+        kit_repo.write(f"{kit.KIT_SRC}/lib/color.ts", "export {};\n")
+        assert drifted(kit_repo, {"src/lib/color.ts": "export {};\n"}) == []
 
-    def test_same_name_in_another_folder_is_not_a_twin(self, kit_repo: Repo) -> None:
-        assert drifted(kit_repo, {"src/features/StatusChip.tsx": "other\n"}) == []
+    def test_app_with_no_twin_at_all_is_refused(self, kit_repo: Repo) -> None:
+        with pytest.raises(ValueError, match="nothing was compared"):
+            drifted(kit_repo, {"src/features/StatusChip.tsx": "other\n"})
 
     @pytest.mark.parametrize(
         "twin",
@@ -63,10 +67,11 @@ class TestDrift:
             f"// why\n{CHIP}",
             f"/** One line. */\n{CHIP}",
             f"/*\n * Two\n * lines.\n */\n{CHIP}",
+            f"{{/* jsx */}}\n{CHIP}",
             CHIP.replace("\n", "\r\n"),
             CHIP.replace("export", "\n\n  export"),
         ],
-        ids=["line comment", "doc comment", "block comment", "crlf", "whitespace"],
+        ids=["line comment", "doc comment", "block comment", "jsx comment", "crlf", "whitespace"],
     )
     def test_comments_and_layout_do_not_count(self, kit_repo: Repo, twin: str) -> None:
         assert drifted(kit_repo, {"src/components/system/StatusChip.tsx": twin}) == []
@@ -75,12 +80,18 @@ class TestDrift:
         source = "/* a */\nconst kept = 1;\n/* b */\n"
         assert kit.normal_lines(source) == ["const kept = 1;"]
 
+    def test_comment_beside_a_brace_leaves_the_brace(self) -> None:
+        source = "if (a) {\n  /* first */\n  x();\n  /* last */\n}\ny();\n"
+        assert kit.normal_lines(source) == ["if (a) {", "x();", "}", "y();"]
+
     def test_url_in_code_is_not_a_comment(self) -> None:
         assert kit.normal_lines('const u = "https://x.dev";\n') == ['const u = "https://x.dev";']
 
     def test_import_of_a_renamed_file_matches_but_another_package_does_not(self) -> None:
         kebab = kit.normal_lines('import { T } from "@/theme/theme-provider";')
         assert kebab == kit.normal_lines('import { T } from "@/theme/ThemeProvider";')
+        lazy = kit.normal_lines('lazy(() => import("@/theme/theme-provider"));')
+        assert lazy == kit.normal_lines('lazy(() => import("@/theme/ThemeProvider"));')
         assert kit.normal_lines('import a from "a-b";') != kit.normal_lines('import a from "ab";')
 
 
@@ -98,6 +109,16 @@ class TestAccepted:
         assert drifted(kit_repo, twin) == []
         later = {"src/components/system/StatusChip.tsx": CHIP.replace("text-ink", "text-err")}
         assert len(drifted(kit_repo, later)) == 1
+        kit_repo.write(
+            f"{kit.KIT_SRC}/components/system/status-chip.tsx", CHIP.replace("text-ink", "text-ok")
+        )
+        assert len(drifted(kit_repo, twin)) == 1
+
+    def test_accepted_line_that_moves_is_reported_again(self, kit_repo: Repo) -> None:
+        name = "src/components/system/StatusChip.tsx"
+        kit_repo.write(f"{kit.KIT_SRC}/components/system/status-chip.tsx", "a\nb\nc\nd\n")
+        self.accept(kit_repo, drifted(kit_repo, {name: "a\nnew\nb\nc\nd\n"})[0].diff)
+        assert len(drifted(kit_repo, {name: "a\nb\nc\nnew\nd\n"})) == 1
 
     @pytest.mark.parametrize(
         "text", ["app: console\n", "- app: console\n", "- {app: a, file: b, diff: c, reason: ''}\n"]
@@ -130,8 +151,50 @@ class TestSweep:
         asked = []
         monkeypatch.setattr(sweep, "dead_links", lambda *_: [])
         monkeypatch.setattr(sweep, "list_public_repos", lambda _: [])
-        monkeypatch.setattr(sweep, "download_archive", lambda app: asked.append(app) or archive({}))
+        same = archive({"src/components/system/StatusChip.tsx": CHIP})
+        monkeypatch.setattr(sweep, "download_archive", lambda app: asked.append(app) or same)
         found: list[sweep.Finding] = []
-        _gather(kit_repo.root, entries, set(), date(2026, 12, 23), found)
+        _gather(kit_repo.root, entries, set(), set(), date(2026, 12, 23), found)
         assert asked == [APP]
         assert found == []
+
+
+class TestSweepFailures:
+    @pytest.fixture
+    def sweep_apps(self, kit_repo: Repo, monkeypatch: pytest.MonkeyPatch) -> Repo:
+        """Set up a sweep with one stale entry and two apps, the first of which has drifted."""
+        kit_repo.catalog("old-tool", checked="2026-01-01")
+        kit_repo.catalog(kit.KIT_ENTRY, used_by=["a-app", "b-app"])
+        kit_repo.index()
+        monkeypatch.setattr(sweep, "dead_links", lambda *_: [])
+        monkeypatch.setattr(sweep, "list_public_repos", lambda _: [])
+        return kit_repo
+
+    @pytest.mark.parametrize("second", [b"<html>", b"", archive({"src/a.ts": "a"})[:40], None])
+    def test_unreadable_app_exits_2_after_the_findings_before_it(
+        self, sweep_apps: Repo, monkeypatch: pytest.MonkeyPatch, second: bytes | None
+    ) -> None:
+        def download(app: str) -> bytes:
+            if app == "a-app":
+                return archive({"src/components/system/StatusChip.tsx": "other\n"})
+            if second is None:
+                raise OSError("unreachable")
+            return second
+
+        monkeypatch.setattr(sweep, "download_archive", download)
+        code, output = sweep_apps.run("sweep", "--today", "2026-12-23")
+        assert code == 2, output
+        assert "old-tool" in output
+        assert "a-app: components/system/status-chip.tsx" in output
+
+    @pytest.mark.parametrize(
+        "text", ["- app: [unclosed\n", "- {app: [a], file: b, diff: c, reason: d}\n", "app: a\n"]
+    )
+    def test_malformed_accepted_file_exits_2_after_the_stale_report(
+        self, sweep_apps: Repo, text: str
+    ) -> None:
+        sweep_apps.write(kit.ACCEPTED_FILE, text)
+        code, output = sweep_apps.run("sweep", "--today", "2026-12-23")
+        assert code == 2, output
+        assert "old-tool" in output
+        assert "Traceback" not in output

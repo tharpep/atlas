@@ -4,7 +4,7 @@ import hashlib
 import io
 import re
 import tarfile
-from collections.abc import Callable
+import zlib
 from dataclasses import dataclass
 from difflib import unified_diff
 from pathlib import Path, PurePosixPath
@@ -19,10 +19,11 @@ SUFFIXES = (".ts", ".tsx")
 TEST_SUFFIXES = (".test.ts", ".test.tsx")
 ACCEPTED_KEYS = {"app", "file", "diff", "reason"}
 BLOCK_COMMENT_RE = re.compile(
-    r"^\s*(\{\s*)?/\*(?:(?!\*/).)*\*/(\s*\})?[ \t]*$", re.MULTILINE | re.DOTALL
+    r"^[ \t]*(?:\{\s*/\*(?:(?!\*/).)*\*/\s*\}|/\*(?:(?!\*/).)*\*/)[ \t]*$",
+    re.MULTILINE | re.DOTALL,
 )
 LINE_COMMENT_RE = re.compile(r"^\s*//.*$", re.MULTILINE)
-IMPORT_RE = re.compile(r"""(\bfrom\s+["'])([^"']+)(["'])""")
+IMPORT_RE = re.compile(r"""(\b(?:from\s+|import\(\s*)["'])([^"']+)(["'])""")
 
 
 @dataclass(frozen=True)
@@ -62,11 +63,11 @@ def drift(app: str, kit: dict[str, str], twins: dict[str, str]) -> list[Drift]:
         twin = by_key.get(twin_key(path))
         if twin is None:
             continue
-        rows = unified_diff(normal_lines(kit[path]), normal_lines(twin), lineterm="", n=0)
-        changed = [row for row in list(rows)[2:] if row[0] in "+-"]
-        if changed:
-            digest = hashlib.sha256("\n".join(changed).encode()).hexdigest()[:12]
-            found.append(Drift(app, path, len(changed), digest))
+        rows = unified_diff(normal_lines(kit[path]), normal_lines(twin), lineterm="", n=1)
+        shown = [row for row in list(rows)[2:] if not row.startswith("@@")]
+        if shown:
+            digest = hashlib.sha256("\n".join(shown).encode()).hexdigest()[:12]
+            found.append(Drift(app, path, sum(row[0] in "+-" for row in shown), digest))
     return found
 
 
@@ -81,8 +82,9 @@ def load_accepted(root: Path) -> set[tuple[str, str, str]]:
     for row in rows:
         if not isinstance(row, dict) or set(row) != ACCEPTED_KEYS or not all(row.values()):
             raise ValueError(f"{ACCEPTED_FILE}: each row needs app, file, diff and reason")
-        if not isinstance(row["diff"], str):
-            raise ValueError(f"{ACCEPTED_FILE}: quote the diff id {row['diff']}")
+        for key, value in row.items():
+            if not isinstance(value, str):
+                raise ValueError(f"{ACCEPTED_FILE}: quote the {key} {value}")
     return {(row["app"], row["file"], row["diff"]) for row in rows}
 
 
@@ -96,8 +98,7 @@ def kit_files(root: Path) -> dict[str, str]:
     }
 
 
-def archive_files(archive: bytes) -> dict[str, str]:
-    """Read src/ from a GitHub tarball, whose paths start with one folder named for the commit."""
+def _read_archive(archive: bytes) -> dict[str, str]:
     files = {}
     with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
         for member in tar:
@@ -110,9 +111,17 @@ def archive_files(archive: bytes) -> dict[str, str]:
     return files
 
 
-def find_drift(root: Path, apps: list[str], fetch: Callable[[str], bytes]) -> list[Drift]:
-    """Compare every app with the kit and drop the differences already accepted."""
-    kit = kit_files(root)
-    accepted = load_accepted(root)
-    found = [d for app in sorted(apps) for d in drift(app, kit, archive_files(fetch(app)))]
+def app_drift(
+    app: str, archive: bytes, kit: dict[str, str], accepted: set[tuple[str, str, str]]
+) -> list[Drift]:
+    """Compare one app's tarball with the kit, minus the differences already accepted."""
+    try:
+        files = _read_archive(archive)
+    except (tarfile.TarError, EOFError, zlib.error) as exc:
+        raise ValueError(f"{app}: its download is not a readable archive: {exc}") from exc
+    if not {twin_key(path) for path in files} & {twin_key(path) for path in kit}:
+        raise ValueError(
+            f"{app}: no file under {APP_SRC}/ matches the kit, so nothing was compared"
+        )
+    found = drift(app, kit, files)
     return [d for d in found if (d.app, d.file, d.diff) not in accepted]
