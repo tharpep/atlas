@@ -49,7 +49,7 @@ describe.each([
   });
 
   it.each(["ok", "warn", "err"])("%s reads on its own 10%% tint", (name) => {
-    for (const ground of grounds.slice(0, 2)) {
+    for (const ground of grounds) {
       expect(contrast(token(name), tinted(token(name), ground, 0.1))).toBeGreaterThanOrEqual(AA_BODY_TEXT);
     }
   });
