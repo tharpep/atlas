@@ -5,8 +5,8 @@ checked: 2026-12-24
 tags: [ui, skills]
 ---
 
-Five agents improved the same app screen under the same `DESIGN.md`. The one with no design skill
-ranked first with both blind reviewers.
+An agent with only the project's `DESIGN.md` improved an app screen more than four agents that also
+used a UI skill pack, in the view of both blind reviewers.
 
 Average total out of 50 from the two reviewers: no skill 42.5, Impeccable 39.5, UI UX Pro Max 39.5,
 Emil Kowalski's skills 34.5, unslop 33.5, the live page 19. All five versions cleared the live page's
@@ -16,5 +16,5 @@ One run per version, on one list-and-detail screen, with one model building and 
 reviewer saw about two thirds of the screenshots. The gap between the top three is small. Untested: a
 new page, a project with no `DESIGN.md`, and motion work.
 
-Write the `DESIGN.md` and enforce it with lint first. Then give an agent the screen, worst-case data
-and a script that measures contrast, tap targets and overflow. Add a skill pack for a named gap.
+Write the `DESIGN.md` first. Then give an agent the screen, worst-case data and a script that measures
+contrast, tap targets and overflow, as every version here had. Add a skill pack for a named gap.

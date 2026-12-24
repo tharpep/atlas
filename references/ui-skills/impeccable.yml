@@ -7,7 +7,8 @@ status: reference
 license: Apache-2.0
 checked: 2026-12-24
 take: >-
-  A design skill with critique, polish and layout commands. It has a mode for app screens. In a
-  trial on a screen that already had a DESIGN.md it scored just below no skill at all. The plugin
-  adds hooks and downloads a program; the skill text works without them.
+  A design skill with critique, polish and layout commands. It has a mode for app screens. In
+  a trial on a screen that already had a DESIGN.md it scored just below no skill at all. The
+  plugin adds hooks, and the skill calls a program that ships with it or downloads once;
+  without the program it falls back to its written guides, which is how it was tried.
 applies_to: [console]

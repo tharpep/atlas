@@ -7,7 +7,7 @@ status: bookmark
 license: MIT
 checked: 2026-12-24
 take: >-
-  23 text-only skills on motion, gestures and phone feel, plus break-ui, which feeds a screen
-  worst-case data. Pick single skills for a named problem. As a general guide for one app
-  screen, three of them scored below no skill.
+  23 text-only skills, most of them on motion, gestures and phone feel. One of them, break-ui,
+  feeds a screen worst-case data. Pick single skills for a named problem. Three used together
+  as a general guide for one app screen scored below no skill.
 applies_to: [console]
