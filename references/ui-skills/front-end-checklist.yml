@@ -1,0 +1,12 @@
+id: front-end-checklist
+title: Front-End Checklist
+url: https://github.com/thedaviddias/Front-End-Checklist
+kind: skill-pack
+topics: [ui-skills, skills]
+status: bookmark
+license: MIT
+checked: 2026-12-24
+take: >-
+  A long list of checks for a page before launch. Read, not tried. Its plugin sends code to a
+  remote server, so read the list on the site.
+applies_to: [console]

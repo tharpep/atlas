@@ -1,0 +1,20 @@
+---
+title: UI skill packs may add little to a DESIGN.md
+status: trying
+checked: 2026-12-24
+tags: [ui, skills]
+---
+
+Five agents improved the same app screen under the same `DESIGN.md`. The one with no design skill
+ranked first with both blind reviewers.
+
+Average total out of 50 from the two reviewers: no skill 42.5, Impeccable 39.5, UI UX Pro Max 39.5,
+Emil Kowalski's skills 34.5, unslop 33.5, the live page 19. All five versions cleared the live page's
+contrast and tap-target failures.
+
+One run per version, on one list-and-detail screen, with one model building and one judging, and each
+reviewer saw about two thirds of the screenshots. The gap between the top three is small. Untested: a
+new page, a project with no `DESIGN.md`, and motion work.
+
+Write the `DESIGN.md` and enforce it with lint first. Then give an agent the screen, worst-case data
+and a script that measures contrast, tap targets and overflow. Add a skill pack for a named gap.

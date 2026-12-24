@@ -25,12 +25,14 @@ pointer-works-better-when-it-says-what-is-there
 remotion-web-export-drops-some-css
 shadcn-add-yes-still-prompts
 trigger-phrases-are-enough-to-load-a-skill
+ui-skill-packs-may-add-little-to-a-design-md
 ## agents
 agent-workflow-memory: AWM induces reusable routines from past runs and supplies them to guide later ones
 agentdiet: AgentDiet removes waste from an agent's trajectory during the run
 agents-md-efficiency: Studies instruction files against agent runtime and token use
 asi-programmatic-skills: ASI induces, verifies and reuses program-based skills
 awesome-claude-code: Skills, hooks, commands and workflows for Claude Code
+awesome-claude-plugins: The 100 most-starred Claude Code plugin repos
 claude-api-docs: Official API docs
 claude-code-docs: Official docs for Claude Code, covering subagents, hooks and workflows
 claude-cookbooks: Anthropic's API recipes as notebooks
@@ -106,6 +108,8 @@ kibo-ui: Kanban, Gantt, table and tree components for shadcn
 registry-directory: Cross-registry search for shadcn components, run apart from shadcn
 reui: Large shadcn registry with a free data grid and paid Pro blocks
 shadcn-registry-directory: Directory of community shadcn registries, with a health score for each
+## ui-skills
+impeccable: A design skill with critique, polish and layout commands
 ## visuals
 baymard-line-length: Baymard's research on body-text line length
 github-primer: GitHub's design system

@@ -1,0 +1,12 @@
+id: hallmark
+title: Hallmark
+url: https://github.com/Nutlope/hallmark
+kind: skill-pack
+topics: [ui-skills, skills]
+status: bookmark
+license: MIT
+checked: 2026-12-24
+take: >-
+  For new pages. Read, not tried. Its own text says to leave an existing design alone unless
+  the request names it.
+applies_to: [console]

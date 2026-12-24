@@ -1,0 +1,13 @@
+id: impeccable
+title: Impeccable
+url: https://github.com/pbakaus/impeccable
+kind: skill-pack
+topics: [ui-skills, skills]
+status: reference
+license: Apache-2.0
+checked: 2026-12-24
+take: >-
+  A design skill with critique, polish and layout commands. It has a mode for app screens. In a
+  trial on a screen that already had a DESIGN.md it scored just below no skill at all. The plugin
+  adds hooks and downloads a program; the skill text works without them.
+applies_to: [console]

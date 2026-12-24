@@ -1,0 +1,12 @@
+id: taste-skill
+title: Taste Skill
+url: https://github.com/Leonxlnx/taste-skill
+kind: skill-pack
+topics: [ui-skills, skills]
+status: bookmark
+license: MIT
+checked: 2026-12-24
+take: >-
+  For a new site, landing page or dashboard from a blank page. Read, not tried. It brings a
+  stop hook and many scripts, so read those before installing.
+applies_to: [console]

@@ -1,0 +1,13 @@
+id: ui-ux-pro-max
+title: UI UX Pro Max
+url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+kind: skill-pack
+topics: [ui-skills, skills]
+status: bookmark
+license: MIT
+checked: 2026-12-24
+take: >-
+  Searchable tables of interface rules, styles and palettes. The rule tables caught unsaved
+  edits and vague delete buttons; the style and palette parts compete with a DESIGN.md. It
+  scored just below no skill.
+applies_to: [console]

@@ -1,0 +1,12 @@
+id: unslop
+title: unslop
+url: https://github.com/heydamir/unslop
+kind: skill-pack
+topics: [ui-skills, skills]
+status: bookmark
+license: CC-BY-4.0
+checked: 2026-12-24
+take: >-
+  An audit and nine passes for a page that looks machine-made. On a screen with a DESIGN.md it
+  scored lowest of four packs, and its advice on direction and visuals did not apply.
+applies_to: [console]

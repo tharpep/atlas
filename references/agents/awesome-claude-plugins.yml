@@ -1,0 +1,11 @@
+id: awesome-claude-plugins
+title: Awesome Claude Plugins
+url: https://github.com/quemsah/awesome-claude-plugins
+kind: list
+topics: [agents, skills]
+status: reference
+checked: 2026-12-24
+take: >-
+  The 100 most-starred Claude Code plugin repos. A script refreshes it daily. It ranks popularity,
+  not quality, so read a repo's skill text and hooks before installing it.
+applies_to: [agent-config]
