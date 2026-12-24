@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -51,6 +51,18 @@ describe.each([
   it.each(["ok", "warn", "err"])("%s reads on its own 10%% tint", (name) => {
     for (const ground of grounds) {
       expect(contrast(token(name), tinted(token(name), ground, 0.1))).toBeGreaterThanOrEqual(AA_BODY_TEXT);
+    }
+  });
+
+  it("destructive controls read on their strongest tint, on the page, a card and a dialog's footer", () => {
+    const ui = path.resolve(import.meta.dirname, "../../src/components/ui");
+    const tints = readdirSync(ui).flatMap((file) =>
+      [...readFileSync(path.join(ui, file), "utf8").matchAll(/bg-destructive\/(\d+)/g)].map((m) => Number(m[1]) / 100),
+    );
+    const [bg, surface, raised] = grounds;
+    expect(tints.length).toBeGreaterThan(0);
+    for (const ground of [bg, surface, tinted(raised, surface, 0.5)]) {
+      expect(contrast(token("err"), tinted(token("err"), ground, Math.max(...tints)))).toBeGreaterThanOrEqual(AA_BODY_TEXT);
     }
   });
 });
