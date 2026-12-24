@@ -1,0 +1,13 @@
+id: modern-web-guidance
+title: Modern Web Guidance
+url: https://github.com/GoogleChrome/modern-web-guidance
+kind: skill-pack
+topics: [ui-skills, skills]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-24
+take: >-
+  Google Chrome's current web practice, looked up through a command downloaded on each run.
+  Read, not tried. Its trigger claims all HTML and CSS work, so use it as a reference, not an
+  always-on plugin.
+applies_to: [console]

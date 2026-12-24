@@ -1,0 +1,13 @@
+id: emil-kowalski-skills
+title: Emil Kowalski's skills
+url: https://github.com/emilkowalski/skills
+kind: skill-pack
+topics: [ui-skills, skills]
+status: bookmark
+license: MIT
+checked: 2026-12-24
+take: >-
+  23 text-only skills, most of them on motion, gestures and phone feel. One of them, break-ui,
+  feeds a screen worst-case data. Pick single skills for a named problem. Three used together
+  as a general guide for one app screen scored below no skill.
+applies_to: [console]
