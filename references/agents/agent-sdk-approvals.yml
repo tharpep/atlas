@@ -6,6 +6,7 @@ topics: [agents, phone]
 status: bookmark
 checked: 2026-12-27
 take: >-
-  A job can stop midway to ask, exit, and resume when answered. This suits approvals from a
-  phone. Suggested: borrow the idea.
+  Anthropic's guide to approvals and questions in the Agent SDK. A job can stop midway to ask,
+  exit, and resume when answered. This suits approvals from a phone. Read, not tried: borrow the
+  idea.
 applies_to: [agent-stack]

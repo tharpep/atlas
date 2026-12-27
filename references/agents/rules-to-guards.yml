@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Counts broken rules in transcripts, then writes a blocking hook and replays it on past calls.
-  Its sample results are invented, so measure your own. Suggested: try it.
+  Its sample results are invented, so measure your own. Read, not tried: worth a try.
 applies_to: [agent-config]

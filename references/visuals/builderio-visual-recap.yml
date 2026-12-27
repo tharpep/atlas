@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Turns a change into a page of annotated diffs, diagrams and a file map. Copy the recap layout
-  for showing what a finished card did. Suggested: borrow the idea.
+  for showing what a finished card did. Read, not tried: borrow the idea.
 applies_to: [console]

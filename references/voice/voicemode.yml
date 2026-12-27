@@ -7,6 +7,6 @@ status: bookmark
 license: MIT
 checked: 2026-12-27
 take: >-
-  Two-way speech with Claude Code using local models. No wake word is documented. Suggested: try
-  it.
+  Two-way speech with Claude Code using local models. No wake word is documented. Read, not
+  tried: worth a try.
 applies_to: [agent-config]

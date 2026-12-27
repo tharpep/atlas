@@ -7,5 +7,5 @@ status: skip
 checked: 2026-12-27
 take: >-
   Records the screen and audio locally for search. Rejected: it records everything, takes up to 3
-  GB of memory, and its licence is commercial.
+  GB of memory, and its licence is commercial. Read, not tried.
 applies_to: [sazed-chat]

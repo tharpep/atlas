@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Components that draw an agent's steps and simple charts in place of text. Check for a Base UI
-  version first. Suggested: try it.
+  version first. Read, not tried: worth a try.
 applies_to: [console]

@@ -6,6 +6,6 @@ topics: [ui-skills, evals]
 status: bookmark
 checked: 2026-12-27
 take: >-
-  Of eight design skills, only two clearly changed the output every time: frontend-design and
-  taste-skill. Each ran once on a small model. Suggested: borrow the idea.
+  A blog test of eight Claude design skills. Only frontend-design and taste-skill clearly changed
+  the output every time. Each ran once on a small model. Read, not tried: borrow the idea.
 applies_to: [console, agent-config]

@@ -7,5 +7,5 @@ status: bookmark
 checked: 2026-12-27
 take: >-
   A public diary feed and a CSV export let an assistant know what someone watched. The API is not
-  open to personal projects, so the feed and export are the way in. Suggested: try it.
+  open to personal projects, so the feed and export are the way in. Read, not tried: worth a try.
 applies_to: [sazed-chat]

@@ -2,7 +2,7 @@ id: free-for-dev
 title: free-for-dev
 url: https://github.com/ripienaar/free-for-dev
 kind: list
-topics: [services, homelab]
+topics: [services, homelab, lists]
 status: reference
 checked: 2026-12-27
 take: >-

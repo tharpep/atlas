@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   React cards to accept or reject each part of a change and to approve once or always. Its phone
-  layout is not checked. Suggested: borrow the idea.
+  layout is not checked. Read, not tried: borrow the idea.
 applies_to: [console]

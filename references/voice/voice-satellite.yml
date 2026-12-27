@@ -8,5 +8,5 @@ license: AGPL-3.0
 checked: 2026-12-27
 take: >-
   Turns an Android device or browser into a voice satellite with a custom wake word. Detection
-  runs on the device. Suggested: try it.
+  runs on the device. Read, not tried: worth a try.
 applies_to: [sazed-chat]

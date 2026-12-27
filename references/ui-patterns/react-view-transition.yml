@@ -7,5 +7,6 @@ status: bookmark
 checked: 2026-12-27
 take: >-
   Built-in enter, exit, move and shared-element animation, stable in React 19.3. Only transition
-  updates animate, and iPhone Safari has had problems, so test there. Suggested: try it.
+  updates animate, and iPhone Safari has had problems, so test there. Read, not tried: worth a
+  try.
 applies_to: [console]

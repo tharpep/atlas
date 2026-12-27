@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Searches Google Flights and sweeps dates up to 93 days. It is unofficial and can break. Check
-  whether the airline site's own price alerts are enough first. Suggested: try it.
+  whether the airline site's own price alerts are enough first. Read, not tried: worth a try.
 applies_to: [sazed-chat]

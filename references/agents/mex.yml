@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Ties each note to a file or symbol and flags the note when that thing is gone. The check needs
-  no model. Its accuracy figures are its own. Suggested: borrow the idea.
+  no model. Its accuracy figures are its own. Read, not tried: borrow the idea.
 applies_to: [agent-config]

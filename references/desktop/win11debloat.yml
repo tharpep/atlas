@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Removes preinstalled Windows apps and ads, mostly with a way back. No speed measurements found.
-  Suggested: wait.
-applies_to: [learning]
+  Read, not tried: wait.
+applies_to: []

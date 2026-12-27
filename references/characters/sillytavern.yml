@@ -7,6 +7,6 @@ status: bookmark
 license: AGPL-3.0
 checked: 2026-12-27
 take: >-
-  Character cards and lorebooks define a persona in files. Copy the two formats. Suggested:
-  borrow the idea.
+  A chat front end for role-play characters. Character cards and lorebooks define a persona in
+  files. Copy the two formats. Read, not tried: borrow the idea.
 applies_to: [sazed-chat]

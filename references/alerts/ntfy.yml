@@ -8,5 +8,5 @@ license: Apache-2.0
 checked: 2026-12-27
 take: >-
   Push messages with up to three buttons that act without opening anything. Its iPhone support
-  has known gaps. Suggested: wait.
+  has known gaps. Read, not tried: wait.
 applies_to: [homelab-services, console]

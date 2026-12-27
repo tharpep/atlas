@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   A server flag that unloads an idle model and reloads it when asked. It may make a separate
-  model swapper unnecessary. Suggested: wait.
+  model swapper unnecessary. Read, not tried: wait.
 applies_to: [agent-stack]

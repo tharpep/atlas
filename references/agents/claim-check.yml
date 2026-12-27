@@ -6,5 +6,6 @@ topics: [agents, verification]
 status: bookmark
 checked: 2026-12-27
 take: >-
-  Finds "tests pass" claims that no passing run backs. Windows is not listed. Suggested: try it.
+  Finds "tests pass" claims that no passing run backs. Windows is not listed. Read, not tried:
+  worth a try.
 applies_to: [agent-config]

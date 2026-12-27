@@ -8,5 +8,5 @@ license: AGPL-3.0
 checked: 2026-12-27
 take: >-
   One tracker for films, books and games, with imports, an API and an MCP server. The film import
-  is days old and one person maintains it. Suggested: wait.
+  is days old and one person maintains it. Read, not tried: wait.
 applies_to: [homelab-services]

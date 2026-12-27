@@ -8,5 +8,5 @@ checked: 2026-12-27
 take: >-
   Lists agents with their state and what they wait for, as JSON. Poll it to correct stale session
   rows in a dashboard. The docs disagree on whether interactive sessions are listed, so test
-  first. Suggested: borrow the idea.
+  first. Read, not tried: borrow the idea.
 applies_to: [console]

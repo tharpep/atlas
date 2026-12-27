@@ -8,5 +8,5 @@ license: Apache-2.0
 checked: 2026-12-27
 take: >-
   Lets agents recall past decisions from a local store. Add it only if plain transcript search
-  falls short. Telemetry is on unless turned off. Suggested: wait.
+  falls short. Telemetry is on unless turned off. Read, not tried: wait.
 applies_to: [agent-config]

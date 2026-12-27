@@ -6,6 +6,7 @@ topics: [agents]
 status: bookmark
 checked: 2026-12-27
 take: >-
-  Starts every session from a progress file, the git log and a feature list. Use the pattern to
-  pick a project back up without its chat. Suggested: borrow the idea.
+  Anthropic's guide to agents that work across many sessions. Starts every session from a
+  progress file, the git log and a feature list. Use the pattern to pick a project back up
+  without its chat. Read, not tried: borrow the idea.
 applies_to: [agent-config, project-planning]

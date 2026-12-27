@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   An encrypted phone app for several coding agents. It overlaps Claude Code's own Remote Control.
-  Suggested: wait.
+  Read, not tried: wait.
 applies_to: [console]

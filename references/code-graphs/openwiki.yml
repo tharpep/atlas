@@ -7,6 +7,6 @@ status: bookmark
 license: MIT
 checked: 2026-12-27
 take: >-
-  Writes a wiki for a repo with diagrams that update as the code changes. Try it on one repo
-  before relying on it. It works with a local model. Suggested: try it.
+  Writes a wiki for a repo with diagrams that update as the code changes. Its README says it can
+  use a local model. Read, not tried: worth a try.
 applies_to: [project-planning]

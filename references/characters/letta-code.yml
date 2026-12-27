@@ -7,6 +7,7 @@ status: bookmark
 license: Apache-2.0
 checked: 2026-12-27
 take: >-
-  Keeps agent memory in git and reworks it between chats. Copy the nightly pass for a character
-  that changes while away. Suggested: borrow the idea.
+  A coding agent with long-term memory. Keeps agent memory in git and reworks it between chats.
+  Copy the nightly pass for a character that changes while away. Read, not tried: borrow the
+  idea.
 applies_to: [sazed-chat]

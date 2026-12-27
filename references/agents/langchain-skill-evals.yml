@@ -6,6 +6,7 @@ topics: [agents, evals, skills]
 status: bookmark
 checked: 2026-12-27
 take: >-
-  About 20 similar skills misfired where 12 did not. Reports 82 percent completion with skills
-  and 9 without, but gives no task count. Suggested: borrow the idea.
+  A LangChain post on measuring whether skills help. About 20 similar skills misfired where a set
+  of 12 did not. Reports 82 percent completion with skills and 9 without, but gives no task
+  count. Read, not tried: borrow the idea.
 applies_to: [agent-config]

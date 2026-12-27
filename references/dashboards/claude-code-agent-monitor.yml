@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Shows running agents as a tree of parents and children. Copy the tree for a live panel that
-  lists sessions flat. Suggested: borrow the idea.
+  lists sessions flat. Read, not tried: borrow the idea.
 applies_to: [console]

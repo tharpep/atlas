@@ -7,7 +7,7 @@ status: bookmark
 license: AGPL-3.0
 checked: 2026-12-27
 take: >-
-  Saves a link, keeps the page's text, tags it and makes it searchable. Build that into a notes
-  app first, since a second store splits search. It has phone apps and an MCP server. Suggested:
-  borrow the idea.
+  Saves a link, keeps the page's text, tags it and makes it searchable. Build this into an
+  existing notes app rather than run it, since a second store splits search. It has phone apps
+  and an MCP server. Read, not tried: borrow the idea.
 applies_to: [vault]

@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Makes one HTML page that puts someone back into a project. The project-recap command is the
-  useful one. Run it when a session ends. Suggested: try it.
+  useful one. Run it when a session ends. Read, not tried: worth a try.
 applies_to: [console, project-planning]

@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Draws a project's history from its agent transcripts and checks it against the commits. It runs
-  offline on Windows. Suggested: try it.
+  offline on Windows. Read, not tried: worth a try.
 applies_to: [project-planning]

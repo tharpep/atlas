@@ -7,5 +7,5 @@ status: bookmark
 checked: 2026-12-27
 take: >-
   A small model decides when to speak and the large one only writes. It ran in 14 ms on a laptop.
-  No code is linked. Suggested: borrow the idea.
+  No code is linked. Read, not tried: borrow the idea.
 applies_to: [sazed-chat]

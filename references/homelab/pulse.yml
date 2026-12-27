@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   A Proxmox dashboard with disk alerts per guest and image-update badges. Copy those two into
-  your own page: running it takes 1 GB of memory. Suggested: borrow the idea.
+  your own page: running it takes 1 GB of memory. Read, not tried: borrow the idea.
 applies_to: [homelab-services, console]

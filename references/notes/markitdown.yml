@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   Turns PDF, Office, HTML and video links into Markdown. Run it when something is saved, so the
-  contents are searchable. Suggested: try it.
+  contents are searchable. Read, not tried: worth a try.
 applies_to: [vault, knowledge-base]

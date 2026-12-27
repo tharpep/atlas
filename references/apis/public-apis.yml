@@ -2,7 +2,7 @@ id: public-apis
 title: public-apis
 url: https://github.com/public-apis/public-apis
 kind: list
-topics: [apis, finance, news]
+topics: [apis, finance, news, lists]
 status: reference
 checked: 2026-12-27
 take: >-

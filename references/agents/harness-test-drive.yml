@@ -6,6 +6,6 @@ topics: [agents, evals]
 status: bookmark
 checked: 2026-12-27
 take: >-
-  Scores agents on hidden tests made from your own commits. It costs plan usage, so wait for a
-  real choice to make. Suggested: wait.
+  Scores agents on hidden tests made from your own commits. It costs plan usage. Read, not tried:
+  wait.
 applies_to: [agent-stack]

@@ -8,5 +8,5 @@ license: GPL-3.0
 checked: 2026-12-27
 take: >-
   A Sunshine fork whose virtual display matches each client's resolution. No release since August
-  2025. Suggested: wait.
+  2025. Read, not tried: wait.
 applies_to: [homelab-services]

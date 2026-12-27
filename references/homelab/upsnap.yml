@@ -8,5 +8,5 @@ license: MIT
 checked: 2026-12-27
 take: >-
   A web button that wakes a sleeping PC from an always-on machine. A custom command can shut it
-  down. Waking needs support in the PC's firmware. Suggested: try it.
+  down. Waking needs support in the PC's firmware. Read, not tried: worth a try.
 applies_to: [homelab-services]

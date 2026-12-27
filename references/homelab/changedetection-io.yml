@@ -8,5 +8,5 @@ license: Apache-2.0
 checked: 2026-12-27
 take: >-
   Watches web pages and sends an alert when one changes. Plain fetching is lighter than its
-  browser mode, which has a reported memory leak. Suggested: try it.
+  browser mode, which has a reported memory leak. Read, not tried: worth a try.
 applies_to: [homelab-services]

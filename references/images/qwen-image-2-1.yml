@@ -7,5 +7,6 @@ status: bookmark
 checked: 2026-12-27
 take: >-
   Edits a picture by instruction and takes up to ten reference images for style. It needs about
-  16 GB of video memory. The licence is for research use. Suggested: try it.
+  16 GB of video memory. The licence is for research use, so do not build on it. Read, not tried:
+  worth a try.
 applies_to: [console]
