@@ -1,0 +1,12 @@
+id: fli
+title: fli
+url: https://github.com/punitarani/fli
+kind: library
+topics: [travel, python]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Searches Google Flights and sweeps dates up to 93 days. It is unofficial and can break. Check
+  whether the airline site's own price alerts are enough first. Suggested: try it.
+applies_to: [sazed-chat]

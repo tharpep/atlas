@@ -1,0 +1,12 @@
+id: glance
+title: Glance
+url: https://github.com/glanceapp/glance
+kind: app
+topics: [dashboards, news]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  A dashboard of feeds, weather and markets in one small program. Copy its widget layouts for a
+  visual brief. Suggested: borrow the idea.
+applies_to: [console]

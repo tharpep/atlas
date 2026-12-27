@@ -1,0 +1,12 @@
+id: healthchecks
+title: Healthchecks.io
+url: https://healthchecks.io/pricing/
+kind: service
+topics: [homelab, alerts]
+status: bookmark
+license: BSD-3-Clause
+checked: 2026-12-27
+take: >-
+  Sends an alert when a machine stops checking in, from outside the home. A cron job with one
+  curl line is enough, and 20 checks are free. Suggested: try it.
+applies_to: [homelab-services]

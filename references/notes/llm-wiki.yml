@@ -1,0 +1,11 @@
+id: llm-wiki
+title: LLM Wiki pattern
+url: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+kind: guide
+topics: [notes, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  An agent keeps an index page, an append-only log and checks for stale pages. Near a hundred
+  sources, the index is enough without vectors. Suggested: borrow the idea.
+applies_to: [vault]

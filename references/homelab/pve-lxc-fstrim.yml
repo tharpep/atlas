@@ -1,0 +1,13 @@
+id: pve-lxc-fstrim
+title: Proxmox container trim script
+url: https://github.com/community-scripts/ProxmoxVE/blob/main/tools/pve/fstrim.sh
+kind: tool
+topics: [homelab]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Returns space that containers deleted to the shared disk pool. The script asks questions, so
+  schedule the plain trim command instead. People report mixed results: measure before and after.
+  Suggested: try it.
+applies_to: [homelab-services]

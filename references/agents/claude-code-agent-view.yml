@@ -1,0 +1,12 @@
+id: claude-code-agent-view
+title: Claude Code agent view
+url: https://code.claude.com/docs/en/agent-view
+kind: tool
+topics: [agents, dashboards]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Lists agents with their state and what they wait for, as JSON. Poll it to correct stale session
+  rows in a dashboard. The docs disagree on whether interactive sessions are listed, so test
+  first. Suggested: borrow the idea.
+applies_to: [console]

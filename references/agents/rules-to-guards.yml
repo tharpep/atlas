@@ -1,0 +1,12 @@
+id: rules-to-guards
+title: rules-to-guards
+url: https://github.com/RyanAlberts/best-of-Agent-Harnesses/tree/main/skills/rules-to-guards
+kind: tool
+topics: [agents, hooks]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Counts broken rules in transcripts, then writes a blocking hook and replays it on past calls.
+  Its sample results are invented, so measure your own. Suggested: try it.
+applies_to: [agent-config]

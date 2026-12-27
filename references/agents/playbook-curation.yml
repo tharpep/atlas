@@ -1,0 +1,11 @@
+id: playbook-curation
+title: Randomized playbook curation
+url: https://arxiv.org/abs/2610.18427
+kind: paper
+topics: [agents, memory, evals]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Switches stored lessons on and off at random and keeps the ones that help. Curated lessons
+  scored 66.9, all of them 55.5 and none 54.1. Suggested: borrow the idea.
+applies_to: [agent-stack]

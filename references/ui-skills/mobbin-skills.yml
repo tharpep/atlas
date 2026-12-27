@@ -1,0 +1,12 @@
+id: mobbin-skills
+title: Mobbin skills
+url: https://github.com/mobbin/skills
+kind: service
+topics: [ui-skills]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Real app screens as design references inside a coding agent. Needs a paid plan. Suggested:
+  wait.
+applies_to: [console]

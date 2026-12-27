@@ -1,0 +1,13 @@
+id: agentsview
+title: agentsview
+url: https://github.com/kenn-io/agentsview
+kind: app
+topics: [agents, search]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Makes past coding-agent sessions searchable in a live local web view. It reads the session
+  files already on disk and runs on Windows. Try it before building transcript search. Suggested:
+  try it.
+applies_to: [console, agent-config]

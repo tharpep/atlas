@@ -1,0 +1,12 @@
+id: memos
+title: Memos
+url: https://github.com/usememos/memos
+kind: app
+topics: [notes, self-hosting]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  One box and a timeline: write first, file later. It has tags and a web clipper. Suggested:
+  borrow the idea.
+applies_to: [vault]

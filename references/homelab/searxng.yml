@@ -1,0 +1,12 @@
+id: searxng
+title: SearXNG
+url: https://github.com/searxng/searxng
+kind: service
+topics: [homelab, search]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  Self-hosted search over many engines. Worth running only when a paid search API's cost or
+  limits bite. Suggested: wait.
+applies_to: [homelab-services]

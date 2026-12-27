@@ -1,0 +1,12 @@
+id: openclaw-heartbeat
+title: OpenClaw heartbeat
+url: https://docs.openclaw.ai/gateway/heartbeat
+kind: guide
+topics: [proactive, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  One scheduled check that stays silent unless something matters, inside set hours. One team
+  switched off a 30-minute version for messaging unprompted and burning tokens, so gate it with
+  plain code. Suggested: borrow the idea.
+applies_to: [sazed-chat]

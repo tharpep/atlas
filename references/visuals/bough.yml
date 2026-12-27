@@ -1,0 +1,12 @@
+id: bough
+title: bough
+url: https://github.com/nickelsec/bough
+kind: tool
+topics: [visuals, agents]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Draws a project's history from its agent transcripts and checks it against the commits. It runs
+  offline on Windows. Suggested: try it.
+applies_to: [project-planning]

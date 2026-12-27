@@ -1,0 +1,12 @@
+id: trek
+title: TREK
+url: https://github.com/liketrek/TREK
+kind: app
+topics: [travel, self-hosting]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  A trip planner with bookings, budget, packing and offline use. Its image is over 500 MB. Leave
+  its MCP server off: it has 453 tools. Suggested: try it.
+applies_to: [homelab-services]

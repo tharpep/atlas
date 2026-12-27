@@ -1,0 +1,12 @@
+id: askew-mcp
+title: askew-mcp
+url: https://github.com/Dominic-DK/askew-mcp
+kind: tool
+topics: [phone, mcp]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  An agent runs shortcuts on a locked iPhone through a third-party relay. The phone app has a
+  waitlist. Suggested: wait.
+applies_to: [sazed-chat]

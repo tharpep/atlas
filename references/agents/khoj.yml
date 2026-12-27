@@ -1,0 +1,12 @@
+id: khoj
+title: Khoj
+url: https://github.com/khoj-ai/khoj
+kind: app
+topics: [agents, notes]
+status: skip
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  A self-hosted assistant over personal notes. Rejected: it is in maintenance mode and its hosted
+  version closed.
+applies_to: [sazed-chat]

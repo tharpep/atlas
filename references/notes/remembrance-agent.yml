@@ -1,0 +1,11 @@
+id: remembrance-agent
+title: Remembrance Agent
+url: https://www.bradleyrhodes.com/Papers/remembrance.html
+kind: paper
+topics: [notes, search]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Shows related notes while someone writes, so saved things come back unasked. A 1996 idea that
+  embeddings made cheap. Its own test had many false positives. Suggested: borrow the idea.
+applies_to: [vault]

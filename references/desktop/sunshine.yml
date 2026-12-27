@@ -1,0 +1,12 @@
+id: sunshine
+title: Sunshine
+url: https://github.com/LizardByte/Sunshine
+kind: service
+topics: [desktop, media]
+status: bookmark
+license: GPL-3.0
+checked: 2026-12-27
+take: >-
+  Streams a gaming PC to a handheld, phone or TV. Pair it with a wake button so it starts from a
+  sleeping PC. Suggested: try it.
+applies_to: [homelab-services]

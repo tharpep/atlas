@@ -1,0 +1,11 @@
+id: awesome-agent-memory
+title: TeleAI-UAGI/Awesome-Agent-Memory
+url: https://github.com/TeleAI-UAGI/Awesome-Agent-Memory
+kind: list
+topics: [lists, agents, memory]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Memory systems, benchmarks and papers. Read in full on 2026-12-27: 1,292 entries, of which 126
+  looked useful.
+applies_to: [agent-stack]

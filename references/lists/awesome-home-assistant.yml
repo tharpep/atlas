@@ -1,0 +1,11 @@
+id: awesome-home-assistant
+title: frenck/awesome-home-assistant
+url: https://github.com/frenck/awesome-home-assistant
+kind: list
+topics: [lists, smart-home]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Add-ons, cards and guides for Home Assistant. Read in full on 2026-12-27: 400 entries, of which
+  28 looked useful.
+applies_to: [homelab-services]

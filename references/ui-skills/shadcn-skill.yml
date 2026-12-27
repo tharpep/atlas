@@ -1,0 +1,12 @@
+id: shadcn-skill
+title: shadcn/ui skill
+url: https://ui.shadcn.com/docs/skills
+kind: tool
+topics: [ui-skills, skills]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Teaches a coding agent the real component APIs by reading the app's own config. Suggested: try
+  it.
+applies_to: [console, agent-config]

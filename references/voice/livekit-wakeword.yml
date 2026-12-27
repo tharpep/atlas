@@ -1,0 +1,12 @@
+id: livekit-wakeword
+title: LiveKit WakeWord
+url: https://github.com/livekit/livekit-wakeword
+kind: library
+topics: [voice]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  Trains a custom wake word on a graphics card and detects it on a processor. It needs a LiveKit
+  Cloud account. Suggested: try it.
+applies_to: [sazed-chat]

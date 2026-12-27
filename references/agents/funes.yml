@@ -1,0 +1,12 @@
+id: funes
+title: funes
+url: https://github.com/huggingface/funes
+kind: tool
+topics: [agents, memory]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  Lets agents recall past decisions from a local store. Add it only if plain transcript search
+  falls short. Telemetry is on unless turned off. Suggested: wait.
+applies_to: [agent-config]

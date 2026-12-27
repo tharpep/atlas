@@ -1,0 +1,11 @@
+id: awesome-agent-native-services
+title: haoruilee/awesome-agent-native-services
+url: https://github.com/haoruilee/awesome-agent-native-services
+kind: list
+topics: [lists, services, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Services built for agents, such as mail and browsers. Read in full on 2026-12-27: 458 entries,
+  of which 60 looked useful.
+applies_to: [agent-stack]

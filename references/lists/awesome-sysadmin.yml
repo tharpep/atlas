@@ -1,0 +1,11 @@
+id: awesome-sysadmin
+title: awesome-foss/awesome-sysadmin
+url: https://github.com/awesome-foss/awesome-sysadmin
+kind: list
+topics: [lists, homelab]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Open-source system administration tools. Read in full on 2026-12-27: 373 entries, of which 26
+  looked useful.
+applies_to: [homelab-services]

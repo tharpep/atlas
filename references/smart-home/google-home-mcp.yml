@@ -1,0 +1,11 @@
+id: google-home-mcp
+title: Google Home MCP
+url: https://developers.home.google.com/mcp/home/release-notes
+kind: service
+topics: [smart-home, mcp]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Google's own MCP server for home devices and automations. It is in early access and needs a
+  paid Home plan. Suggested: wait.
+applies_to: [homelab-services]

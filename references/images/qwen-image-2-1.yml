@@ -1,0 +1,11 @@
+id: qwen-image-2-1
+title: Qwen-Image-2.1
+url: https://huggingface.co/Qwen/Qwen-Image-2.1
+kind: tool
+topics: [images]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Edits a picture by instruction and takes up to ten reference images for style. It needs about
+  16 GB of video memory. The licence is for research use. Suggested: try it.
+applies_to: [console]

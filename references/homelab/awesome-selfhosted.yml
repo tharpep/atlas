@@ -4,7 +4,8 @@ url: https://github.com/awesome-selfhosted/awesome-selfhosted
 kind: list
 topics: [homelab, self-hosting]
 status: reference
-checked: 2026-11-20
+checked: 2026-12-27
 take: >-
-  The catalogue of services to run on the homelab.
+  The catalogue of services to run on the homelab. Read in full on 2026-12-27: 1,426 entries, of
+  which 115 looked useful.
 applies_to: [homelab-services]

@@ -1,0 +1,12 @@
+id: home-assistant
+title: Home Assistant
+url: https://www.home-assistant.io/installation/linux
+kind: app
+topics: [smart-home, homelab]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  One place for lights, outlets and TVs from many brands. Its virtual machine needs 2 GB of
+  memory and about 32 GB of disk. Expect small, steady upkeep. Suggested: try it.
+applies_to: [homelab-services]

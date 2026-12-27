@@ -1,0 +1,11 @@
+id: kde-connect
+title: KDE Connect
+url: https://github.com/KDE/kdeconnect-kde
+kind: app
+topics: [phone, desktop]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  An Android device sets the PC's volume and shares clipboard and files. The iPhone app works
+  only while open. Suggested: try it.
+applies_to: [console]

@@ -1,0 +1,13 @@
+id: karakeep
+title: Karakeep
+url: https://github.com/karakeep-app/karakeep
+kind: app
+topics: [notes, self-hosting]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  Saves a link, keeps the page's text, tags it and makes it searchable. Build that into a notes
+  app first, since a second store splits search. It has phone apps and an MCP server. Suggested:
+  borrow the idea.
+applies_to: [vault]

@@ -1,0 +1,11 @@
+id: agent-sdk-approvals
+title: Claude Agent SDK approvals
+url: https://code.claude.com/docs/en/agent-sdk/user-input
+kind: guide
+topics: [agents, phone]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  A job can stop midway to ask, exit, and resume when answered. This suits approvals from a
+  phone. Suggested: borrow the idea.
+applies_to: [agent-stack]

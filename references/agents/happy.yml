@@ -1,0 +1,12 @@
+id: happy
+title: Happy
+url: https://github.com/slopus/happy
+kind: app
+topics: [agents, phone]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  An encrypted phone app for several coding agents. It overlaps Claude Code's own Remote Control.
+  Suggested: wait.
+applies_to: [console]

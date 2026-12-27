@@ -1,0 +1,11 @@
+id: harness-test-drive
+title: harness-test-drive
+url: https://github.com/RyanAlberts/best-of-Agent-Harnesses/tree/main/skills/harness-test-drive
+kind: tool
+topics: [agents, evals]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Scores agents on hidden tests made from your own commits. It costs plan usage, so wait for a
+  real choice to make. Suggested: wait.
+applies_to: [agent-stack]

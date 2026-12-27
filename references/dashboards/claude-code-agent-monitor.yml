@@ -1,0 +1,12 @@
+id: claude-code-agent-monitor
+title: Claude Code Agent Monitor
+url: https://github.com/hoangsonww/Claude-Code-Agent-Monitor
+kind: app
+topics: [dashboards, agents]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Shows running agents as a tree of parents and children. Copy the tree for a live panel that
+  lists sessions flat. Suggested: borrow the idea.
+applies_to: [console]

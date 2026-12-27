@@ -1,0 +1,12 @@
+id: shadcn-trace-charts
+title: shadcn Trace and charts
+url: https://ui.shadcn.com/docs/components/radix/trace
+kind: library
+topics: [ui-registries, dashboards]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Components that draw an agent's steps and simple charts in place of text. Check for a Base UI
+  version first. Suggested: try it.
+applies_to: [console]

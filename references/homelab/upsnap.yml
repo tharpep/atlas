@@ -1,0 +1,12 @@
+id: upsnap
+title: UpSnap
+url: https://github.com/seriousm4x/UpSnap
+kind: app
+topics: [homelab, networking]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  A web button that wakes a sleeping PC from an always-on machine. A custom command can shut it
+  down. Waking needs support in the PC's firmware. Suggested: try it.
+applies_to: [homelab-services]

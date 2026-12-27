@@ -4,7 +4,8 @@ url: https://github.com/hesreallyhim/awesome-claude-code
 kind: list
 topics: [agents, skills, hooks]
 status: reference
-checked: 2026-11-20
+checked: 2026-12-27
 take: >-
-  Skills, hooks, commands and workflows for Claude Code. Not linked from the awesome index.
+  Skills, hooks, commands and workflows for Claude Code. Not linked from the awesome index. Read
+  in full on 2026-12-27: 242 entries, of which 53 looked useful.
 applies_to: [agent-config]

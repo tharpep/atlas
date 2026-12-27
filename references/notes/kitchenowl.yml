@@ -1,0 +1,12 @@
+id: kitchenowl
+title: KitchenOwl
+url: https://github.com/TomBursch/kitchenowl
+kind: app
+topics: [notes, household]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  A shared grocery list fed by recipes that works partly offline. Copy the list that keeps
+  working inside the store. Suggested: borrow the idea.
+applies_to: [vault]

@@ -1,0 +1,11 @@
+id: siri-agent-shortcut
+title: Siri agent shortcut template
+url: https://github.com/enescingoz/awesome-n8n-templates/blob/HEAD/Other_Integrations_and_Use_Cases/Siri%20AI%20Agent_%20Apple%20Shortcuts%20powered%20voice%20template.json
+kind: guide
+topics: [voice, phone]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  A phone shortcut takes dictation, posts it to a web address and speaks the reply. Point it at a
+  private assistant. Suggested: borrow the idea.
+applies_to: [sazed-chat]

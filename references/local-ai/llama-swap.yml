@@ -1,0 +1,12 @@
+id: llama-swap
+title: llama-swap
+url: https://github.com/mostlygeek/llama-swap
+kind: tool
+topics: [local-ai]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Loads and unloads local models on demand. One request frees the graphics card, which suits
+  yielding to a game. Suggested: wait.
+applies_to: [agent-stack]

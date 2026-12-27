@@ -1,0 +1,11 @@
+id: interruption-budget
+title: Ask Less, Ask Better
+url: https://arxiv.org/abs/2610.24411
+kind: paper
+topics: [proactive, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Caps an agent at one to three questions. Attention cost fell 36 to 73 percent, measured on
+  customer-service questions and not on notifications. Suggested: borrow the idea.
+applies_to: [sazed-chat]

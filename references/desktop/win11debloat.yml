@@ -1,0 +1,12 @@
+id: win11debloat
+title: Win11Debloat
+url: https://github.com/Raphire/Win11Debloat
+kind: tool
+topics: [desktop]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Removes preinstalled Windows apps and ads, mostly with a way back. No speed measurements found.
+  Suggested: wait.
+applies_to: [learning]

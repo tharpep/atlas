@@ -1,0 +1,12 @@
+id: comfyui
+title: ComfyUI
+url: https://github.com/Comfy-Org/ComfyUI
+kind: app
+topics: [images]
+status: bookmark
+license: GPL-3.0
+checked: 2026-12-27
+take: >-
+  Saves each image style as a workflow that a local API can run. It replaces paid style apps on a
+  PC with a good graphics card. Suggested: try it.
+applies_to: [console]

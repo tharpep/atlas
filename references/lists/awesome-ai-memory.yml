@@ -1,0 +1,11 @@
+id: awesome-ai-memory
+title: IAAR-Shanghai/Awesome-AI-Memory
+url: https://github.com/IAAR-Shanghai/Awesome-AI-Memory
+kind: list
+topics: [lists, agents, memory]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Papers and systems on memory for models. Long and mostly papers. Read in full on 2026-12-27:
+  1,909 entries, of which 97 looked useful.
+applies_to: [agent-stack]

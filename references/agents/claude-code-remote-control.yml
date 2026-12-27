@@ -1,0 +1,12 @@
+id: claude-code-remote-control
+title: Claude Code Remote Control
+url: https://code.claude.com/docs/en/remote-control
+kind: service
+topics: [agents, phone]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Steers a coding session on the PC from a phone and sends a push when it needs a decision. The
+  session's process must stay running. A presence file can silence pushes while someone is at the
+  PC. Suggested: try it.
+applies_to: [console]

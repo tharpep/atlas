@@ -1,0 +1,11 @@
+id: ticketmaster-discovery
+title: Ticketmaster Discovery API
+url: https://developer.ticketmaster.com/products-and-docs/apis/getting-started/
+kind: service
+topics: [events, apis]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Events by artist and city, with 5,000 calls a day. A nightly check can push new shows only.
+  Suggested: try it.
+applies_to: [sazed-chat]

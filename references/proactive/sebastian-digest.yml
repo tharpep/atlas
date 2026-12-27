@@ -1,0 +1,11 @@
+id: sebastian-digest
+title: Sebastian, a family assistant
+url: https://ataary.com/meet-sebastian-how-i-built-a-self-learning-ai-assistant-on-openclaw/
+kind: guide
+topics: [proactive, news]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  A news digest from chosen sources in seven categories, where a second model grades the
+  summaries. It drops dead links before sending. Suggested: borrow the idea.
+applies_to: [sazed-chat]

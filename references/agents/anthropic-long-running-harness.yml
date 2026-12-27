@@ -1,0 +1,11 @@
+id: anthropic-long-running-harness
+title: Effective harnesses for long-running agents
+url: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+kind: guide
+topics: [agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Starts every session from a progress file, the git log and a feature list. Use the pattern to
+  pick a project back up without its chat. Suggested: borrow the idea.
+applies_to: [agent-config, project-planning]

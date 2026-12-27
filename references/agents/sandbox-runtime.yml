@@ -1,0 +1,12 @@
+id: sandbox-runtime
+title: Sandbox Runtime
+url: https://github.com/anthropics/sandbox-runtime
+kind: tool
+topics: [agents, sandbox]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  Boxes a whole coding-agent process, hooks and MCP servers included, with the network denied by
+  default. It is in beta and needs Linux or WSL2. Suggested: try it.
+applies_to: [agent-stack]

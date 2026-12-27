@@ -1,0 +1,11 @@
+id: awesome-oss-alternatives
+title: RunaCapital/awesome-oss-alternatives
+url: https://github.com/RunaCapital/awesome-oss-alternatives
+kind: list
+topics: [lists, self-hosting]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Open-source versions of paid business software. Not updated since 2025. Read in full on
+  2026-12-27: 218 entries, of which 15 looked useful.
+applies_to: [homelab-services]

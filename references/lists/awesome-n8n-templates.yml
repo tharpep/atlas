@@ -1,0 +1,11 @@
+id: awesome-n8n-templates
+title: enescingoz/awesome-n8n-templates
+url: https://github.com/enescingoz/awesome-n8n-templates
+kind: list
+topics: [lists, services]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Ready workflows for mail, chat and alerts. Read them as ideas for scheduled jobs. Read in full
+  on 2026-12-27: 279 entries, of which 17 looked useful.
+applies_to: [sazed-chat]

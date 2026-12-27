@@ -4,7 +4,8 @@ url: https://github.com/punkpeye/awesome-mcp-servers
 kind: list
 topics: [mcp, agents]
 status: reference
-checked: 2026-11-20
+checked: 2026-12-27
 take: >-
-  MCP servers by category. Not linked from the awesome index.
+  MCP servers by category. Not linked from the awesome index. Read in full on 2026-12-27: 5,097
+  entries, of which 482 looked useful.
 applies_to: [agent-stack]

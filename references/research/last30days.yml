@@ -1,0 +1,13 @@
+id: last30days
+title: last30days
+url: https://github.com/mvanhorn/last30days-skill
+kind: tool
+topics: [research, skills]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Writes a cited brief on what people say about a topic across forums and code hosts. It beats
+  normal search for community opinion and loses on news. It installs an extra package and can
+  read browser cookies if allowed. Suggested: try it.
+applies_to: [agent-config]

@@ -1,0 +1,12 @@
+id: paseo
+title: Paseo
+url: https://github.com/getpaseo/paseo
+kind: app
+topics: [agents, phone]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  Phone and desktop clients for several coding agents over a private network. It overlaps Claude
+  Code's own Remote Control. Suggested: wait.
+applies_to: [console]

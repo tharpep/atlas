@@ -1,0 +1,12 @@
+id: letta-code
+title: Letta Code
+url: https://github.com/letta-ai/letta-code
+kind: tool
+topics: [characters, agents, memory]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  Keeps agent memory in git and reworks it between chats. Copy the nightly pass for a character
+  that changes while away. Suggested: borrow the idea.
+applies_to: [sazed-chat]

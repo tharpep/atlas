@@ -1,0 +1,12 @@
+id: crit
+title: crit
+url: https://github.com/tomasz-tomczyk/crit
+kind: tool
+topics: [agents, ui-patterns]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Comments on a line of a plan, a diff or a running page go straight to the agent. Copy it into a
+  plan view. It has no sign-in. Suggested: borrow the idea.
+applies_to: [console]

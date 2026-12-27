@@ -1,0 +1,11 @@
+id: awesome-agent-config
+title: Mizoreww/awesome-agent-config
+url: https://github.com/Mizoreww/awesome-agent-config
+kind: list
+topics: [lists, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Shared configuration for Claude Code and Codex. Read in full on 2026-12-27: 22 entries, of
+  which 3 looked useful.
+applies_to: [agent-config]
