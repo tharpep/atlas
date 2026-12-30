@@ -161,7 +161,7 @@ function decimals(value: number, money: boolean, exact: boolean): Intl.NumberFor
   if (Number.isInteger(value)) return { maximumFractionDigits: 0 };
   if (size < (money ? 0.01 : 0.001)) return { maximumSignificantDigits: 2 };
   if (money && size >= 1000 && !exact) return { maximumFractionDigits: 0 };
-  if (money) return { minimumFractionDigits: 2, maximumFractionDigits: exact ? 4 : 2 };
+  if (money) return { minimumFractionDigits: 2, maximumFractionDigits: exact && size < 1 ? 4 : 2 };
   return { maximumFractionDigits: exact || size < 1 ? 3 : size < 100 ? 1 : 0 };
 }
 
