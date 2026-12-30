@@ -39,11 +39,11 @@ const PRODUCTS: WidgetData = {
 const STOCK: WidgetData = {
   kind: "records",
   by: "Item",
-  columns: [{ label: "Left", end: true }, { label: "Used a week", end: true }, { label: "Lasts", end: true }],
+  columns: [{ label: "Left", end: true }, { label: "To restock", unit: "$" }, { label: "Lasts", end: true }],
   rows: [
-    { title: "Oat milk", description: "9 cartons left", value: "2 days left", state: { label: "Order now", tone: "err" }, cells: ["9 cartons", "24 cartons", "2 days"] },
-    { title: "House espresso beans", description: "14 kg left", value: "6 days left", state: { label: "Order soon", tone: "warn" }, cells: ["14 kg", "15 kg", "6 days"] },
-    { title: "Paper cups, 12 oz", description: "900 cups left", value: "9 days left", cells: ["900 cups", "640 cups", "9 days"] },
+    { title: "Oat milk", description: "9 cartons left", value: "2 days left", state: { label: "Order now", tone: "err" }, cells: ["9 cartons", 86.4, "2 days"] },
+    { title: "House espresso beans", description: "14 kg left", value: "6 days left", state: { label: "Order soon", tone: "warn" }, cells: ["14 kg", 312, "6 days"] },
+    { title: "Paper cups, 12 oz", description: "900 cups left", value: "9 days left", cells: ["900 cups", 74.25, "9 days"] },
   ],
 };
 

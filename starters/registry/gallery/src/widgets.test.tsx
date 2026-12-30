@@ -72,6 +72,14 @@ describe("a line", () => {
     expect(host.querySelector("figure")?.getAttribute("aria-label")).toBe("Stock. Lowest $2, Tue. Highest $9, Wed. Latest $7, Thu.");
   });
 
+  it("leaves a gap for an unknown point and marks one that stands alone", () => {
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(600);
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(200);
+    draw({ data: { kind: "series", points: [1, 2, null, 3, null, 4, 5].map((value, day) => ({ label: String(day), value })) } });
+    expect(host.querySelectorAll(".recharts-area-dots circle")).toHaveLength(1);
+    expect(host.querySelector(".recharts-area-curve")?.getAttribute("d")?.match(/M/g)).toHaveLength(3);
+  });
+
   it("says so when no point is known", () => {
     expect(draw({ data: { kind: "series", points: [{ label: "Mon", value: null }] } })).toBe("Nothing to show.");
   });
@@ -135,6 +143,12 @@ describe("a table", () => {
   it("shows both periods of a figure", () => {
     draw({ as: "table", data: { kind: "stats", period: "Nov", stats: [{ label: "Sales", value: 20, unit: "$", before: 10 }, { label: "State", value: "Open" }] } });
     expect(cells()).toEqual([["Sales", "$10", "$20"], ["State", "–", "Open"]]);
+  });
+
+  it("shows the earlier figures when their period has no name", () => {
+    draw({ as: "table", data: { kind: "stats", stats: [{ label: "Sales", value: 20, before: 10 }] } });
+    expect([...host.querySelectorAll("th")].map((head) => head.textContent)).toEqual(["Figure", "Before", "Amount"]);
+    expect(cells()).toEqual([["Sales", "10", "20"]]);
   });
 
   it("marks a missing cell", () => {

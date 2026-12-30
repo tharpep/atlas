@@ -96,15 +96,17 @@ export function Grid({ by, columns, rows }: GridData) {
 
 export function toGrid(data: WidgetData): GridData {
   if (data.kind === "records") return data;
-  if (data.kind === "stats")
+  if (data.kind === "stats") {
+    const compared = data.period || data.stats.some((stat) => typeof stat.before === "number");
     return {
       by: "Figure",
-      columns: [...(data.period ? [{ label: data.period, end: true }] : []), { label: "Amount", end: true }],
+      columns: [...(compared ? [{ label: data.period || "Before", end: true }] : []), { label: "Amount", end: true }],
       rows: data.stats.map((stat) => ({
         title: stat.label,
-        cells: [...(data.period ? [stat.before ?? null] : []), stat.value].map((value) => formatValue(value, stat.unit, EXACT)),
+        cells: [...(compared ? [stat.before ?? null] : []), stat.value].map((value) => formatValue(value, stat.unit, EXACT)),
       })),
     };
+  }
   const items = data.kind === "series" ? [...data.points].reverse() : data.items;
   return {
     by: data.by ?? (data.kind === "series" ? "When" : "Name"),

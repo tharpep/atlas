@@ -160,7 +160,8 @@ function decimals(value: number, money: boolean, exact: boolean): Intl.NumberFor
   const size = Math.abs(value);
   if (Number.isInteger(value)) return { maximumFractionDigits: 0 };
   if (size < (money ? 0.01 : 0.001)) return { maximumSignificantDigits: 2 };
-  if (money) return size >= 1000 && !exact ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+  if (money && size >= 1000 && !exact) return { maximumFractionDigits: 0 };
+  if (money) return { minimumFractionDigits: 2, maximumFractionDigits: exact ? 4 : 2 };
   return { maximumFractionDigits: exact || size < 1 ? 3 : size < 100 ? 1 : 0 };
 }
 
@@ -175,9 +176,10 @@ function formatNumber(value: number, unit: string, { compactFrom = 1_000_000, ex
 }
 
 function formatPercent(value: number, exact: boolean): string {
-  const nearlyAll = value > 99 && value < 100;
+  const size = Math.abs(value);
+  const nearlyAll = size > 99 && size < 100;
   const number = nearlyAll
-    ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(Math.min(value, exact ? 99.999 : 99.99))
+    ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(Math.sign(value) * Math.min(size, exact ? 99.999 : 99.99))
     : formatNumber(value, "", { exact });
   return `${number}%`;
 }

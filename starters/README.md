@@ -38,10 +38,12 @@ drawing, and `as="table"` shows any kind as a table.
 | `records` | A list | `columns`, and `rows` with a `title` and one cell for each column |
 
 - Send amounts as numbers with a `unit`. The widgets write "$18,420" and "42 GB", and a table never
-  shortens them. Send years and order numbers as text.
+  shortens 1,234,567 to 1.2M. Send years and order numbers as text.
 - Send a figure's `before` and name its `period`. The widget works out "Up 9% from Nov 1–28".
 - Give a record a `description` and a `value` for the list. A list shows the cells when it has neither.
-- `null` works as a missing optional field, and as a figure nobody knows.
+- `readWidgetData` takes `null` as a missing optional field, though a plain JSON Schema tool will not.
+  As a `value` it means nobody knows the figure. As a `before` it says "No figure for Nov 1–28", so
+  leave `before` out when there is nothing to compare.
 - Send `empty` to choose the words for no data.
 - Data that does not fit shows a message on screen. The console names the first broken field.
 - `WIDGET_DATA` in `src/lib/widget-data.ts` holds the four JSON Schemas, with the optional fields.
