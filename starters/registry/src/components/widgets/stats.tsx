@@ -1,5 +1,9 @@
+import { TriangleAlert } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 import { changeOf, formatValue, type WidgetDataOf } from "@/lib/widget-data";
+
+const KEEP_TOGETHER = "\u2060–\u2060";
 
 export function Stats({ stats, period }: Pick<WidgetDataOf<"stats">, "stats" | "period">) {
   return (
@@ -9,10 +13,18 @@ export function Stats({ stats, period }: Pick<WidgetDataOf<"stats">, "stats" | "
         return (
           <div key={index} className="flex min-w-0 flex-col gap-0.5">
             <dt className="text-meta text-ink-2">{stat.label}</dt>
-            <dd className="text-heading font-medium [overflow-wrap:anywhere] text-ink tabular-nums">
-              {typeof stat.value === "number" ? formatValue(stat.value, stat.unit) : stat.value}
-            </dd>
-            {change && <dd className={cn("text-caption", change.worse ? "text-err" : "text-muted-foreground")}>{change.text}</dd>}
+            <dd className="text-heading font-medium [overflow-wrap:anywhere] text-ink tabular-nums">{formatValue(stat.value, stat.unit)}</dd>
+            {change && (
+              <dd className={cn("text-caption", change.worse ? "text-err" : "text-muted-foreground")}>
+                {change.worse && (
+                  <>
+                    <TriangleAlert className="mr-1 inline size-3 align-[-0.125em]" aria-hidden="true" />
+                    <span className="sr-only">Worse: </span>
+                  </>
+                )}
+                {change.text.replaceAll("–", KEEP_TOGETHER)}
+              </dd>
+            )}
           </div>
         );
       })}

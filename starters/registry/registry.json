@@ -209,7 +209,7 @@
       "name": "json-schema-lib",
       "type": "registry:lib",
       "title": "JSON Schema lib",
-      "description": "One schema for a data shape: FromSchema gives its TypeScript type, findProblem names the first place a value breaks it, and the schema itself goes to a model server as it is.",
+      "description": "One schema for a data shape: FromSchema gives its TypeScript type, and findProblem names the first place a value breaks it.",
       "files": [
         {
           "path": "src/lib/json-schema.ts",
@@ -869,6 +869,7 @@
       "title": "Widgets",
       "description": "Widget draws any of the four kinds of widget data as key figures, a line, bars, a list or a table. It says so when there is nothing to show or the data does not fit.",
       "dependencies": [
+        "lucide-react",
         "recharts@3.11.3"
       ],
       "registryDependencies": [

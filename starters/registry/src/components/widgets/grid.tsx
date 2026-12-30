@@ -8,14 +8,9 @@ import { More, shownFirst, StateWord } from "./parts";
 
 type GridData = Pick<WidgetDataOf<"records">, "columns" | "rows" | "by">;
 type Column = GridData["columns"][number];
-type Cell = GridData["rows"][number]["cells"][number];
 
 const SHOWN = 8;
-
-function cellText(cell: Cell | undefined, column: Column): string {
-  if (cell === undefined || cell === null || cell === "") return "–";
-  return typeof cell === "number" ? formatValue(cell, column.unit) : cell;
-}
+const EXACT = { exact: true };
 
 function PhoneRow({ row, columns }: { row: GridData["rows"][number]; columns: Column[] }) {
   const last = columns.length - 1;
@@ -25,7 +20,7 @@ function PhoneRow({ row, columns }: { row: GridData["rows"][number]; columns: Co
         <span className="min-w-0 text-body font-medium [overflow-wrap:anywhere] text-ink">{row.title}</span>
         {last >= 0 && (
           <span className="max-w-1/2 shrink-0 text-right text-body text-ink tabular-nums">
-            <span className="text-meta text-muted-foreground">{columns[last].label}</span> {cellText(row.cells[last], columns[last])}
+            <span className="text-meta text-muted-foreground">{columns[last].label}</span> {formatValue(row.cells[last], columns[last].unit, EXACT)}
           </span>
         )}
       </span>
@@ -35,7 +30,7 @@ function PhoneRow({ row, columns }: { row: GridData["rows"][number]; columns: Co
           {columns.slice(0, last).map((column, index) => (
             <div key={index} className="flex gap-1.5">
               <dt className="shrink-0 text-muted-foreground">{column.label}</dt>
-              <dd className="text-ink tabular-nums">{cellText(row.cells[index], column)}</dd>
+              <dd className="text-ink tabular-nums">{formatValue(row.cells[index], column.unit, EXACT)}</dd>
             </div>
           ))}
         </dl>
@@ -44,7 +39,7 @@ function PhoneRow({ row, columns }: { row: GridData["rows"][number]; columns: Co
   );
 }
 
-export function Grid({ by = "Name", columns, rows }: GridData) {
+export function Grid({ by, columns, rows }: GridData) {
   const phone = useIsMobile();
   const [all, setAll] = useState(false);
   const shown = all ? rows : shownFirst(rows, SHOWN);
@@ -54,8 +49,8 @@ export function Grid({ by = "Name", columns, rows }: GridData) {
     return (
       <>
         <div className="flex flex-col divide-y divide-line">
-          {shown.map((row) => (
-            <PhoneRow key={row.id} row={row} columns={columns} />
+          {shown.map((row, index) => (
+            <PhoneRow key={index} row={row} columns={columns} />
           ))}
         </div>
         {more}
@@ -68,7 +63,7 @@ export function Grid({ by = "Name", columns, rows }: GridData) {
       <Table>
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead className="pl-3 md:pl-4">{by}</TableHead>
+            <TableHead className="pl-3 md:pl-4">{by ?? "Name"}</TableHead>
             {columns.map((column, index) => (
               <TableHead key={index} className={cn("last:pr-3 md:last:pr-4", toEnd[index] && "text-right")}>
                 {column.label}
@@ -77,17 +72,17 @@ export function Grid({ by = "Name", columns, rows }: GridData) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {shown.map((row) => (
-            <TableRow key={row.id}>
+          {shown.map((row, index) => (
+            <TableRow key={index}>
               <TableCell className="min-w-32 pl-3 [overflow-wrap:anywhere] whitespace-normal md:pl-4">
                 <span className="flex flex-wrap items-baseline gap-x-3">
                   {row.title}
                   {row.state && <StateWord state={row.state} />}
                 </span>
               </TableCell>
-              {columns.map((column, index) => (
-                <TableCell key={index} className={cn("last:pr-3 md:last:pr-4", toEnd[index] && "text-right tabular-nums")}>
-                  {cellText(row.cells[index], column)}
+              {columns.map((column, cell) => (
+                <TableCell key={cell} className={cn("last:pr-3 md:last:pr-4", toEnd[cell] && "text-right tabular-nums")}>
+                  {formatValue(row.cells[cell], column.unit, EXACT)}
                 </TableCell>
               ))}
             </TableRow>
@@ -105,16 +100,15 @@ export function toGrid(data: WidgetData): GridData {
     return {
       by: "Figure",
       columns: [...(data.period ? [{ label: data.period, end: true }] : []), { label: "Amount", end: true }],
-      rows: data.stats.map((stat, index) => ({
-        id: String(index),
+      rows: data.stats.map((stat) => ({
         title: stat.label,
-        cells: [...(data.period ? [stat.before ?? null] : []), stat.value].map((value) => (typeof value === "number" ? formatValue(value, stat.unit) : value)),
+        cells: [...(data.period ? [stat.before ?? null] : []), stat.value].map((value) => formatValue(value, stat.unit, EXACT)),
       })),
     };
   const items = data.kind === "series" ? [...data.points].reverse() : data.items;
   return {
     by: data.by ?? (data.kind === "series" ? "When" : "Name"),
     columns: [{ label: data.measure ?? "Amount", unit: data.unit }],
-    rows: items.map((item, index) => ({ id: String(index), title: item.label, cells: [item.value] })),
+    rows: items.map((item) => ({ title: item.label, cells: [item.value] })),
   };
 }

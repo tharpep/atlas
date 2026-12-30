@@ -7,7 +7,7 @@ import type { WidgetDataOf } from "@/lib/widget-data";
 
 type Row = WidgetDataOf<"records">["rows"][number];
 
-const row = (id: number, tone?: "ok" | "err"): Row => ({ id: String(id), title: `Row ${id}`, cells: [id], ...(tone && { state: { label: tone, tone } }) });
+const row = (id: number, tone?: "ok" | "err"): Row => ({ title: `Row ${id}`, cells: [id], ...(tone && { state: { label: tone, tone } }) });
 const records = (rows: Row[]) => ({ kind: "records", columns: [{ label: "Left", unit: "GB" }], rows });
 
 let host: HTMLElement;
@@ -20,12 +20,13 @@ function draw(props: Omit<WidgetProps, "label">) {
 
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  host = document.createElement("div");
+  host = document.body.appendChild(document.createElement("div"));
   root = createRoot(host);
 });
 
 afterEach(() => {
   act(() => root.unmount());
+  host.remove();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -55,12 +56,50 @@ describe("Widget", () => {
   });
 });
 
+describe("figures", () => {
+  it("marks a worse figure with a word and a colour, and a better one with neither", () => {
+    const stat = (value: number) => ({ kind: "stats", period: "Nov", stats: [{ label: "Refunds", value, before: 6, better: "down" }] });
+    expect(draw({ data: stat(9) })).toBe("Refunds9Worse: Up 50% from Nov");
+    expect(host.querySelector(".text-err")).not.toBeNull();
+    expect(draw({ data: stat(3) })).toBe("Refunds3Down 50% from Nov");
+    expect(host.querySelector(".text-err")).toBeNull();
+  });
+});
+
+describe("a line", () => {
+  it("is described in words, past any gap", () => {
+    draw({ data: { kind: "series", unit: "$", points: [["Mon", 5], ["Tue", 2], ["Wed", 9], ["Thu", 7], ["Fri", null]].map(([label, value]) => ({ label, value })) } });
+    expect(host.querySelector("figure")?.getAttribute("aria-label")).toBe("Stock. Lowest $2, Tue. Highest $9, Wed. Latest $7, Thu.");
+  });
+
+  it("says so when no point is known", () => {
+    expect(draw({ data: { kind: "series", points: [{ label: "Mon", value: null }] } })).toBe("Nothing to show.");
+  });
+});
+
+describe("a list", () => {
+  it("shows the cells only when a row has no words of its own", () => {
+    const data = (extra: Partial<Row>) => ({ kind: "records", columns: [{ label: "Left" }, { label: "Size", unit: "GB" }], rows: [{ title: "Disk", cells: [9, 2], ...extra }] });
+    expect(draw({ data: data({}) })).toBe("DiskLeft 9, Size 2 GB");
+    expect(draw({ data: data({ value: "Low" }) })).toBe("DiskLow");
+    expect(draw({ data: data({ description: "Fine" }) })).toBe("DiskFine");
+  });
+});
+
 describe("a long list", () => {
   it("folds after five and opens on a tap", () => {
     expect(draw({ data: records(Array.from({ length: 9 }, (_, i) => row(i))) })).toContain("4 more");
     act(() => host.querySelector("button")!.click());
     expect(host.textContent).toContain("Row 8");
     expect(host.textContent).not.toContain("more");
+    expect(document.activeElement?.textContent).toBe("All shown");
+  });
+
+  it("folds bars after five, short amounts included", () => {
+    const items = Array.from({ length: 7 }, (_, i) => ({ label: `Bar ${i}`, value: i ? 12_400 : 1_240_000 }));
+    const text = draw({ data: { kind: "categories", unit: "$", items } });
+    expect(text).toContain("2 more");
+    expect(text).toContain("$12.4K");
   });
 
   it("never folds a row that needs attention, and folds one that is fine", () => {
@@ -80,13 +119,26 @@ describe("a table", () => {
     expect(cells()).toEqual([["Tue", "$2"], ["Mon", "$1"]]);
   });
 
+  it("shows exact amounts for categories, lined up on the right", () => {
+    draw({ as: "table", data: { kind: "categories", unit: "$", items: [{ label: "Beans", value: 1234567.5 }, { label: "Food", value: null }] } });
+    expect(cells()).toEqual([["Beans", "$1,234,567.50"], ["Food", "–"]]);
+    expect([...host.querySelectorAll("tr > :last-child")].every((cell) => cell.classList.contains("text-right"))).toBe(true);
+  });
+
+  it("leads with the last column on a phone", () => {
+    vi.spyOn(window, "matchMedia").mockImplementation((query) => ({ matches: true, media: query, addEventListener() {}, removeEventListener() {} }) as unknown as MediaQueryList);
+    const text = draw({ as: "table", data: { kind: "records", columns: [{ label: "Left", unit: "GB" }, { label: "Lasts" }], rows: [{ title: "Disk", cells: [9, "2 days"] }] } });
+    expect(host.querySelector("table")).toBeNull();
+    expect(text).toBe("DiskLasts 2 daysLeft9 GB");
+  });
+
   it("shows both periods of a figure", () => {
     draw({ as: "table", data: { kind: "stats", period: "Nov", stats: [{ label: "Sales", value: 20, unit: "$", before: 10 }, { label: "State", value: "Open" }] } });
     expect(cells()).toEqual([["Sales", "$10", "$20"], ["State", "–", "Open"]]);
   });
 
   it("marks a missing cell", () => {
-    draw({ as: "table", data: records([row(1), { ...row(2), cells: [] }, { ...row(3), cells: [null] }]) });
-    expect(cells()).toEqual([["Row 1", "1 GB"], ["Row 2", "–"], ["Row 3", "–"]]);
+    draw({ as: "table", data: records([row(1), { ...row(2), cells: [null] }]) });
+    expect(cells()).toEqual([["Row 1", "1 GB"], ["Row 2", "–"]]);
   });
 });

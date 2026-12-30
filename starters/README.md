@@ -35,13 +35,17 @@ drawing, and `as="table"` shows any kind as a table.
 | `stats` | Key figures | `stats`, each with a `label` and `value` |
 | `series` | A line | `points`, oldest first, each with a `label` and `value` |
 | `categories` | Bars | `items`, each with a `label` and `value` |
-| `records` | A list | `columns`, and `rows` with an `id`, a `title` and one cell for each column |
+| `records` | A list | `columns`, and `rows` with a `title` and one cell for each column |
 
-- Send raw numbers with a `unit`. The widgets write "$18,420" and "42 GB".
-- Send a figure's `before` and the `period` it belongs to. The widget works out "Up 9% from Nov 1–28".
+- Send amounts as numbers with a `unit`. The widgets write "$18,420" and "42 GB", and a table never
+  shortens them. Send years and order numbers as text.
+- Send a figure's `before` and name its `period`. The widget works out "Up 9% from Nov 1–28".
+- Give a record a `description` and a `value` for the list. A list shows the cells when it has neither.
+- `null` works as a missing optional field, and as a figure nobody knows.
 - Send `empty` to choose the words for no data.
-- Data that breaks its schema shows a message on screen. The console names the first broken field.
+- Data that does not fit shows a message on screen. The console names the first broken field.
 - `WIDGET_DATA` in `src/lib/widget-data.ts` holds the four JSON Schemas, with the optional fields.
+  `readWidgetData` checks them, plus what a schema cannot say, such as one cell for each column.
 - The caller draws the heading, the border, and the loading and failed-request states.
 
 The app starter's `widgets` answer is separate. It is a small catalog for widgets an app writes itself.

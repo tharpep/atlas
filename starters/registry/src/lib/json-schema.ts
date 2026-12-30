@@ -26,7 +26,7 @@ export type FromSchema<S> = S extends { readonly enum: readonly (infer E)[] }
     : S extends { readonly type: "object"; readonly properties: infer P; readonly required: readonly (infer R)[] }
       ? Flat<
           { -readonly [K in keyof P as K extends R ? K : never]: FromSchema<P[K]> } & {
-            -readonly [K in keyof P as K extends R ? never : K]?: FromSchema<P[K]>;
+            -readonly [K in keyof P as K extends R ? never : K]?: FromSchema<P[K]> | null;
           }
         >
       : S extends { readonly type: readonly (infer T)[] }
@@ -61,10 +61,13 @@ export function findProblem(schema: JsonSchema, value: unknown, at = "data"): st
     if (!isRecord(value)) return `${at} should be an object`;
     for (const [key, property] of Object.entries(schema.properties)) {
       const child = `${at}.${key}`;
-      if (value[key] !== undefined) {
-        const problem = findProblem(property, value[key], child);
-        if (problem) return problem;
-      } else if (schema.required.includes(key)) return `${child} is missing`;
+      const required = schema.required.includes(key);
+      if (value[key] === undefined || (value[key] === null && !required)) {
+        if (required) return `${child} is missing`;
+        continue;
+      }
+      const problem = findProblem(property, value[key], child);
+      if (problem) return problem;
     }
     return null;
   }

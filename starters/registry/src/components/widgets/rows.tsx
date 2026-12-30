@@ -1,26 +1,40 @@
 import { useState } from "react";
 
 import { ListRow } from "@/components/system/list";
-import type { WidgetDataOf } from "@/lib/widget-data";
+import { formatValue, type WidgetDataOf } from "@/lib/widget-data";
 import { More, shownFirst, StateWord } from "./parts";
 
-const SHOWN = 5;
+type Records = WidgetDataOf<"records">;
 
-export function Rows({ rows }: Pick<WidgetDataOf<"records">, "rows">) {
+const SHOWN = 5;
+const FIGURE = "block max-w-40 text-right [overflow-wrap:anywhere] whitespace-normal desk:max-w-72";
+
+function cellsLine(row: Records["rows"][number], columns: Records["columns"]): string {
+  return columns.map((column, index) => `${column.label} ${formatValue(row.cells[index], column.unit, { exact: true })}`).join(", ");
+}
+
+export function Rows({ columns, rows }: Pick<Records, "columns" | "rows">) {
   const [all, setAll] = useState(false);
   const shown = all ? rows : shownFirst(rows, SHOWN);
   return (
     <>
       <div className="flex flex-col divide-y divide-line">
-        {shown.map((row) => (
+        {shown.map((row, index) => (
           <ListRow
-            key={row.id}
+            key={index}
             flush
             wrap
             title={row.title}
             description={row.description}
-            value={row.value}
-            meta={row.state && <StateWord state={row.state} />}
+            detail={row.description || row.value ? undefined : cellsLine(row, columns)}
+            value={row.value && <span className={FIGURE}>{row.value}</span>}
+            meta={
+              row.state && (
+                <span className={FIGURE}>
+                  <StateWord state={row.state} />
+                </span>
+              )
+            }
           />
         ))}
       </div>

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { readWidgetData, WIDGETS, type WidgetData, type WidgetName } from "@/lib/widget-data";
+import { readWidgetData, type WidgetData, type WidgetName } from "@/lib/widget-data";
 import { Bars } from "./bars";
 import { Grid, toGrid } from "./grid";
 import { Line } from "./line";
@@ -19,7 +19,7 @@ function isEmpty(data: WidgetData): boolean {
     case "stats":
       return data.stats.length === 0;
     case "series":
-      return data.points.length === 0;
+      return data.points.every((point) => point.value === null);
     case "categories":
       return data.items.length === 0;
     case "records":
@@ -36,7 +36,7 @@ function usual(data: WidgetData, label: string) {
     case "categories":
       return <Bars items={data.items} unit={data.unit} />;
     case "records":
-      return <Rows rows={data.rows} />;
+      return <Rows columns={data.columns} rows={data.rows} />;
   }
 }
 
@@ -55,7 +55,6 @@ export function Widget({ label, data: value, as }: WidgetProps) {
     );
   if (isEmpty(data)) return <Empty>{data.empty ?? "Nothing to show."}</Empty>;
 
-  const allowed: readonly WidgetName[] = WIDGETS[data.kind];
-  if (as === "table" && allowed.includes(as)) return <Grid {...toGrid(data)} />;
+  if (as === "table") return <Grid {...toGrid(data)} />;
   return usual(data, label);
 }
