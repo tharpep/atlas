@@ -1,0 +1,11 @@
+id: runaway-guard
+title: runaway-guard
+url: https://github.com/RyanAlberts/best-of-Agent-Harnesses/tree/main/skills/runaway-guard
+kind: tool
+topics: [agents, hooks]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Blocks loops and streaks of failures in a coding agent. Its own replay of 14,663 calls never
+  tripped the loop rule. Read, not tried: wait.
+applies_to: [agent-stack]

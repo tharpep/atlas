@@ -1,0 +1,11 @@
+id: cheap-trigger
+title: "Do we need an LLM to decide when to act?"
+url: https://arxiv.org/abs/2605.30152
+kind: paper
+topics: [proactive, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  A small model decides when to speak and the large one only writes. It ran in 14 ms on a laptop.
+  No code is linked. Read, not tried: borrow the idea.
+applies_to: [sazed-chat]

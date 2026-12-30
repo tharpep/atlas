@@ -1,0 +1,12 @@
+id: alpha-vantage-mcp
+title: Alpha Vantage MCP
+url: https://github.com/alphavantage/alpha_vantage_mcp
+kind: tool
+topics: [finance, mcp]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Official tools for quotes, news and company data with a free key. Its daily limit is not
+  stated. Read, not tried: wait.
+applies_to: [finance]

@@ -1,0 +1,11 @@
+id: screenpipe
+title: screenpipe
+url: https://github.com/screenpipe/screenpipe
+kind: app
+topics: [agents, memory]
+status: skip
+checked: 2026-12-27
+take: >-
+  Records the screen and audio locally for search. Rejected: it records everything, takes up to 3
+  GB of memory, and its licence is commercial. Read, not tried.
+applies_to: [sazed-chat]

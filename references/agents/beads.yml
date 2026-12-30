@@ -1,0 +1,11 @@
+id: beads
+title: beads
+url: https://github.com/gastownhall/beads
+kind: tool
+topics: [agents, memory]
+status: skip
+checked: 2026-12-27
+take: >-
+  An issue tracker for coding agents. Rejected: it would be a second tracker beside an existing
+  board. Read, not tried.
+applies_to: [agent-stack]

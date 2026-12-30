@@ -1,0 +1,12 @@
+id: disk-space-watchdog
+title: n8n disk space watchdog
+url: https://github.com/enescingoz/awesome-n8n-templates/blob/HEAD/devops/disk-space-watchdog.json
+kind: guide
+topics: [homelab, alerts]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  An n8n workflow that watches disk space. It alerts at 80 and 90 percent, and only when the
+  level changes. It saves its state before sending, so a failed send is lost: do it the other way
+  round. Read, not tried: borrow the idea.
+applies_to: [homelab-services]

@@ -1,0 +1,12 @@
+id: intention-store
+title: Typed intention store
+url: https://arxiv.org/abs/2609.01272
+kind: paper
+topics: [agents, notes]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Code tracks each "come back when" item and the model handles only the wording. The abstract
+  reports a small model going from 4.2 to 66.2 F1. No code is published. Read, not tried: borrow
+  the idea.
+applies_to: [vault, sazed-chat]

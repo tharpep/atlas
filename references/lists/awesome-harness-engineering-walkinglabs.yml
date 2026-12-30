@@ -1,0 +1,11 @@
+id: awesome-harness-engineering-walkinglabs
+title: walkinglabs/awesome-harness-engineering
+url: https://github.com/walkinglabs/awesome-harness-engineering
+kind: list
+topics: [lists, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Guides and tools for harness engineering. Read in full on 2026-12-27: 187 entries, of which 28
+  looked useful.
+applies_to: [agent-stack]

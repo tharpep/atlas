@@ -1,0 +1,11 @@
+id: awesome-local-llm
+title: rafska/awesome-local-llm
+url: https://github.com/rafska/awesome-local-llm
+kind: list
+topics: [lists, local-ai]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Engines, tools and guides for local models. Read in full on 2026-12-27: 337 entries, of which
+  48 looked useful.
+applies_to: [agent-stack]

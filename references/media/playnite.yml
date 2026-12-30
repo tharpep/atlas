@@ -1,0 +1,12 @@
+id: playnite
+title: Playnite
+url: https://github.com/JosefNemec/Playnite
+kind: app
+topics: [media, desktop]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  One library for games from every PC launcher. It tracks playtime only for games started through
+  it. Read, not tried: worth a try.
+applies_to: []

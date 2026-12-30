@@ -1,0 +1,12 @@
+id: nightshift
+title: Nightshift
+url: https://github.com/orwa-mahmoud/nightshift
+kind: tool
+topics: [agents]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Runs a list of tasks overnight, resumes after usage limits and leaves receipts. Its results are
+  self-reported. Read, not tried: borrow the idea.
+applies_to: [agent-stack]

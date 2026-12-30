@@ -1,0 +1,13 @@
+id: process-map
+title: process-map
+url: https://github.com/titorovic/process-map
+kind: tool
+topics: [visuals, dashboards]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Draws a plan as stages done, now and ahead, with a "needed from you" box. Copy the layout only:
+  the repo is days old. It also shows decisions beside the options that lost. Read, not tried:
+  borrow the idea.
+applies_to: [console]

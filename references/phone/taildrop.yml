@@ -1,0 +1,11 @@
+id: taildrop
+title: Taildrop
+url: https://tailscale.com/docs/features/taildrop
+kind: tool
+topics: [phone, networking]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Sends files between your own devices on a Tailscale network, from the share sheet or
+  right-click. It is in alpha. Phone shortcuts can call it. Read, not tried: worth a try.
+applies_to: [console]

@@ -2,10 +2,11 @@ id: public-apis
 title: public-apis
 url: https://github.com/public-apis/public-apis
 kind: list
-topics: [apis, finance, news]
+topics: [apis, finance, news, lists]
 status: reference
-checked: 2026-11-20
+checked: 2026-12-27
 take: >-
   Free APIs in tables with auth, HTTPS and CORS columns. Filter the auth column for "No". Its MCP
-  servers table is unvetted.
+  servers table is unvetted. Read in full on 2026-12-27: 2,982 entries, of which 65 looked
+  useful.
 applies_to: [finance, sazed-chat]

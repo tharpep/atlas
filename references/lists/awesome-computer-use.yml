@@ -1,0 +1,11 @@
+id: awesome-computer-use
+title: 12britz/awesome-computer-use
+url: https://github.com/12britz/awesome-computer-use
+kind: list
+topics: [lists, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Projects that let a model see and control a screen. Read in full on 2026-12-27: 148 entries, of
+  which 19 looked useful.
+applies_to: [agent-stack]

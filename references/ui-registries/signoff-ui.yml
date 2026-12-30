@@ -1,0 +1,12 @@
+id: signoff-ui
+title: signoff-ui
+url: https://signoff-ui.vercel.app
+kind: library
+topics: [ui-registries, agents]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  React cards to accept or reject each part of a change and to approve once or always. Its phone
+  layout is not checked. Read, not tried: borrow the idea.
+applies_to: [console]

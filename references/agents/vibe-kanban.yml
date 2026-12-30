@@ -1,0 +1,11 @@
+id: vibe-kanban
+title: vibe-kanban
+url: https://github.com/BloopAI/vibe-kanban
+kind: app
+topics: [agents, dashboards]
+status: skip
+checked: 2026-12-27
+take: >-
+  A board for running coding agents. Rejected: its company shut down in April 2026. Read, not
+  tried.
+applies_to: [console]

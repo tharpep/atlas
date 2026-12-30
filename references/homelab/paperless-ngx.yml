@@ -1,0 +1,12 @@
+id: paperless-ngx
+title: Paperless-ngx
+url: https://github.com/paperless-ngx/paperless-ngx
+kind: app
+topics: [homelab, self-hosting]
+status: bookmark
+license: GPL-3.0
+checked: 2026-12-27
+take: >-
+  A searchable archive for scanned receipts and papers. Documents are stored unencrypted, and it
+  needs disk to spare. Read, not tried: wait.
+applies_to: [homelab-services]

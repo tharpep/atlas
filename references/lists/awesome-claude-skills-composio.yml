@@ -1,0 +1,11 @@
+id: awesome-claude-skills-composio
+title: ComposioHQ/awesome-claude-skills
+url: https://github.com/ComposioHQ/awesome-claude-skills
+kind: list
+topics: [lists, agents, skills]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Skills for Claude, many tied to one vendor's connectors. Read in full on 2026-12-27: 187
+  entries, of which 10 looked useful.
+applies_to: [agent-config]

@@ -1,0 +1,11 @@
+id: awesome-proxmox-ve
+title: Corsinvest/awesome-proxmox-ve
+url: https://github.com/Corsinvest/awesome-proxmox-ve
+kind: list
+topics: [lists, homelab]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Tools, scripts and guides for Proxmox. Read in full on 2026-12-27: 296 entries, of which 35
+  looked useful.
+applies_to: [homelab-services]

@@ -1,0 +1,12 @@
+id: pinpoint
+title: Pinpoint
+url: https://github.com/gowtham012/pinpoint
+kind: tool
+topics: [ui-patterns, agents]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Click an element, say what is wrong, and the agent gets the selector, styles and a screenshot.
+  Copy it as a way to file a card from an app. Read, not tried: borrow the idea.
+applies_to: [console]

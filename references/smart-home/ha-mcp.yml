@@ -1,0 +1,12 @@
+id: ha-mcp
+title: HA-MCP
+url: https://github.com/homeassistant-ai/ha-mcp
+kind: tool
+topics: [smart-home, mcp]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Lets an agent build home automations and dashboards, with read-only and approval modes. Read,
+  not tried: worth a try.
+applies_to: [homelab-services]

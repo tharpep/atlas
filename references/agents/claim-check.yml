@@ -1,0 +1,11 @@
+id: claim-check
+title: claim-check
+url: https://github.com/RyanAlberts/best-of-Agent-Harnesses/tree/main/skills/claim-check
+kind: tool
+topics: [agents, verification]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Finds "tests pass" claims that no passing run backs. Windows is not listed. Read, not tried:
+  worth a try.
+applies_to: [agent-config]

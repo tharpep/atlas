@@ -1,0 +1,12 @@
+id: basic-memory
+title: Basic Memory
+url: https://github.com/basicmachines-co/basic-memory
+kind: tool
+topics: [notes, memory]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  Markdown notes with tagged facts, typed links and hybrid search. Copy the note convention, not
+  the server. Read, not tried: borrow the idea.
+applies_to: [vault]

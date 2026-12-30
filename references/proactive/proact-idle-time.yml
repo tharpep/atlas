@@ -1,0 +1,11 @@
+id: proact-idle-time
+title: Anticipate and Learn
+url: https://arxiv.org/abs/2605.25971
+kind: paper
+topics: [proactive, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  An agent uses idle time to predict needs and gather evidence. Prepare a brief while nothing
+  else runs. Read, not tried: borrow the idea.
+applies_to: [sazed-chat]

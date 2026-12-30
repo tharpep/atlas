@@ -1,0 +1,11 @@
+id: awesome-tauri
+title: tauri-apps/awesome-tauri
+url: https://github.com/tauri-apps/awesome-tauri
+kind: list
+topics: [lists, desktop]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Apps, plugins and resources for Tauri. Read in full on 2026-12-27: 111 entries, of which 3
+  looked useful.
+applies_to: [console]

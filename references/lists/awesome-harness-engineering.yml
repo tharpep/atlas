@@ -1,0 +1,11 @@
+id: awesome-harness-engineering
+title: ai-boost/awesome-harness-engineering
+url: https://github.com/ai-boost/awesome-harness-engineering
+kind: list
+topics: [lists, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Tools, patterns, evals and memory for agent harnesses. One of the strongest agent lists. Read
+  in full on 2026-12-27: 682 entries, of which 111 looked useful.
+applies_to: [agent-stack]

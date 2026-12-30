@@ -1,0 +1,12 @@
+id: openwiki
+title: OpenWiki
+url: https://github.com/langchain-ai/openwiki
+kind: tool
+topics: [code-graphs, visuals]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Writes a wiki for a repo with diagrams that update as the code changes. Its README says it can
+  use a local model. Read, not tried: worth a try.
+applies_to: [project-planning]

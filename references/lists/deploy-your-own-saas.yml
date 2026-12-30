@@ -1,0 +1,11 @@
+id: deploy-your-own-saas
+title: Atarity/deploy-your-own-saas
+url: https://github.com/Atarity/deploy-your-own-saas
+kind: list
+topics: [lists, homelab, self-hosting]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Single-user versions of paid services. Read in full on 2026-12-27: 152 entries, of which 22
+  looked useful.
+applies_to: [homelab-services]

@@ -1,0 +1,12 @@
+id: adaptive-lighting
+title: Adaptive Lighting
+url: https://github.com/basnijholt/adaptive-lighting
+kind: tool
+topics: [smart-home]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  Light colour and brightness follow the sun, and a manual change pauses it. Needs Home Assistant
+  and colour bulbs. Read, not tried: worth a try.
+applies_to: [homelab-services]

@@ -1,0 +1,12 @@
+id: design-md-lint
+title: DESIGN.md linter
+url: https://github.com/google-labs-code/design.md
+kind: tool
+topics: [design-systems]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  Checks a DESIGN.md file for contrast and broken token names. In alpha. Read, not tried: worth a
+  try.
+applies_to: [console]

@@ -1,0 +1,13 @@
+id: qmd
+title: QMD
+url: https://github.com/tobi/qmd
+kind: tool
+topics: [notes, search]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Keyword, vector and reranked search over Markdown files. Copy the ranking behind an existing
+  search tool: one long-term user found agents kept using grep until a rule stopped them. Its
+  models take about 2 GB. Read, not tried: borrow the idea.
+applies_to: [vault, knowledge-base]

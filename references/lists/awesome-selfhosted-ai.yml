@@ -1,0 +1,11 @@
+id: awesome-selfhosted-ai
+title: glincker/awesome-selfhosted-ai
+url: https://github.com/glincker/awesome-selfhosted-ai
+kind: list
+topics: [lists, homelab, agents]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Self-hosted models, chat apps, agents and search. Read in full on 2026-12-27: 336 entries, of
+  which 67 looked useful.
+applies_to: [homelab-services]

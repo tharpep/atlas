@@ -1,0 +1,12 @@
+id: paper-explainer
+title: Paper to interactive explainer
+url: https://github.com/Arindam200/awesome-ai-apps/tree/main/advance_ai_agents/paper_to_interactive_explainer
+kind: tool
+topics: [study, visuals]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Builds an interactive lesson from a paper and tests its controls in a browser. Copy the check:
+  the page is driven before it is shown. Read, not tried: borrow the idea.
+applies_to: [learning]

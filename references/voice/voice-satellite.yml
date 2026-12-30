@@ -1,0 +1,12 @@
+id: voice-satellite
+title: Voice Satellite
+url: https://github.com/jxlarrea/voice-satellite-card-integration
+kind: tool
+topics: [voice, smart-home]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  Turns an Android device or browser into a voice satellite with a custom wake word. Detection
+  runs on the device. Read, not tried: worth a try.
+applies_to: [sazed-chat]

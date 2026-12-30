@@ -1,0 +1,11 @@
+id: awesome-homelab
+title: Minh141120/awesome-homelab
+url: https://github.com/Minh141120/awesome-homelab
+kind: list
+topics: [lists, homelab]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Free tools, configs and guides for a homelab. Read in full on 2026-12-27: 275 entries, of which
+  38 looked useful.
+applies_to: [homelab-services]

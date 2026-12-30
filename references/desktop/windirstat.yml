@@ -1,0 +1,12 @@
+id: windirstat
+title: WinDirStat
+url: https://github.com/windirstat/windirstat
+kind: app
+topics: [desktop]
+status: bookmark
+license: GPL-3.0
+checked: 2026-12-27
+take: >-
+  Draws what fills a Windows drive and finds duplicates. Run it elevated for a faster scan. Read,
+  not tried: worth a try.
+applies_to: []

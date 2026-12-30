@@ -1,0 +1,12 @@
+id: impact-is-not-invalidation
+title: Impact Is Not Invalidation
+url: https://arxiv.org/abs/2609.25130
+kind: paper
+topics: [agents, memory]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  A paper on detecting stale agent memory. Asks whether a stored claim is still true, not whether
+  the code near it changed. The abstract reports precision of 0.71 to 0.97 against about 0.3. Not
+  peer reviewed. Read, not tried: borrow the idea.
+applies_to: [agent-config]

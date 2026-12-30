@@ -1,0 +1,12 @@
+id: ios-vocal-shortcuts
+title: iPhone Vocal Shortcuts
+url: https://support.apple.com/guide/iphone/use-vocal-shortcuts-iph7f242ea2c/ios
+kind: tool
+topics: [voice, phone]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  A phrase of your own runs a phone shortcut without saying Siri. It could post to a private
+  assistant with nothing to host. Whether it works on a locked phone is not confirmed. Read, not
+  tried: worth a try.
+applies_to: [sazed-chat]

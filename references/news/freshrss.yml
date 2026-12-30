@@ -1,0 +1,12 @@
+id: freshrss
+title: FreshRSS
+url: https://github.com/FreshRSS/FreshRSS
+kind: app
+topics: [news, self-hosting]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  Stores news feeds and serves them over an API. An assistant can pull from it and write one
+  sorted digest. Read, not tried: worth a try.
+applies_to: [sazed-chat]

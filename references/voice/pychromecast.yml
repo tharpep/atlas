@@ -1,0 +1,13 @@
+id: pychromecast
+title: PyChromecast
+url: https://github.com/home-assistant-libs/pychromecast
+kind: library
+topics: [voice, smart-home, python]
+status: bookmark
+license: MIT
+checked: 2026-12-27
+take: >-
+  Plays audio on Cast devices from Python. That could give an assistant a voice in the house
+  without a smart-home platform. Not confirmed on Google Home speakers. Read, not tried: worth a
+  try.
+applies_to: [sazed-chat]

@@ -1,0 +1,12 @@
+id: speech-to-phrase
+title: Speech-to-Phrase
+url: https://github.com/OHF-Voice/speech-to-phrase
+kind: tool
+topics: [voice, smart-home]
+status: bookmark
+license: Apache-2.0
+checked: 2026-12-27
+take: >-
+  Recognises a fixed set of home commands offline on weak hardware. It cannot take dictation.
+  Read, not tried: worth a try.
+applies_to: [homelab-services]

@@ -1,0 +1,11 @@
+id: ryot
+title: Ryot
+url: https://github.com/IgnisDA/ryot
+kind: app
+topics: [media, self-hosting]
+status: skip
+checked: 2026-12-27
+take: >-
+  A tracker for films, books and more. Rejected: it moved to the Elastic licence, and its
+  recommendations are in the paid tier. Read, not tried.
+applies_to: [homelab-services]

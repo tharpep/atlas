@@ -1,0 +1,12 @@
+id: claude-code-plugin-evals
+title: Claude Code plugin evals and config checks
+url: https://code.claude.com/docs/en/plugin-evals
+kind: tool
+topics: [agents, evals]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Scores a plugin's skills by running tasks with and without them. The built-in doctor and
+  prompt-audit commands also find unused skills and stale instructions. Read, not tried: worth a
+  try.
+applies_to: [agent-config]

@@ -1,0 +1,11 @@
+id: awesome-generative-ui
+title: narrowin/awesome-generative-ui
+url: https://github.com/narrowin/awesome-generative-ui
+kind: list
+topics: [lists, ui-patterns]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Interfaces that a model draws while it runs. Read in full on 2026-12-27: 105 entries, of which
+  10 looked useful.
+applies_to: [console]

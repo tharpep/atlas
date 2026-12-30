@@ -1,0 +1,11 @@
+id: steam-web-api
+title: Steam Web API
+url: https://partner.steamgames.com/doc/webapi/IPlayerService
+kind: service
+topics: [media, apis]
+status: bookmark
+checked: 2026-12-27
+take: >-
+  Owned and recently played games as data, with a free key. One gateway route would let an
+  assistant see play. Read, not tried: borrow the idea.
+applies_to: [sazed-chat]

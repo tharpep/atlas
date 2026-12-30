@@ -1,0 +1,12 @@
+id: renovate
+title: Renovate
+url: https://github.com/renovatebot/renovate
+kind: service
+topics: [homelab, services]
+status: bookmark
+license: AGPL-3.0
+checked: 2026-12-27
+take: >-
+  Opens a pull request when a dependency or image has an update. The free hosted app puts no load
+  on a homelab. Read, not tried: worth a try.
+applies_to: [homelab-services]
