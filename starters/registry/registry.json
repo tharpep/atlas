@@ -206,6 +206,33 @@
       ]
     },
     {
+      "name": "json-schema-lib",
+      "type": "registry:lib",
+      "title": "JSON Schema lib",
+      "description": "One schema for a data shape: FromSchema gives its TypeScript type, findProblem names the first place a value breaks it, and the schema itself goes to a model server as it is.",
+      "files": [
+        {
+          "path": "src/lib/json-schema.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "widget-data-lib",
+      "type": "registry:lib",
+      "title": "Widget data lib",
+      "description": "The four kinds of data the widgets draw (stats, series, categories, records), each with a JSON Schema, the widgets that can draw it, and the number and change wording.",
+      "registryDependencies": [
+        "tharpep/atlas/json-schema-lib"
+      ],
+      "files": [
+        {
+          "path": "src/lib/widget-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -833,6 +860,62 @@
           "path": "src/components/system/status-pill.tsx",
           "type": "registry:component",
           "target": "@components/system/status-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "widgets",
+      "type": "registry:component",
+      "title": "Widgets",
+      "description": "Widget draws any of the four kinds of widget data as key figures, a line, bars, a list or a table. It says so when there is nothing to show or the data does not fit.",
+      "dependencies": [
+        "recharts@3.11.3"
+      ],
+      "registryDependencies": [
+        "tharpep/atlas/pryce-base",
+        "tharpep/atlas/utils",
+        "tharpep/atlas/tone",
+        "tharpep/atlas/list",
+        "tharpep/atlas/chart",
+        "tharpep/atlas/table",
+        "tharpep/atlas/use-is-mobile",
+        "tharpep/atlas/widget-data-lib"
+      ],
+      "files": [
+        {
+          "path": "src/components/widgets/bars.tsx",
+          "type": "registry:component",
+          "target": "@components/widgets/bars.tsx"
+        },
+        {
+          "path": "src/components/widgets/grid.tsx",
+          "type": "registry:component",
+          "target": "@components/widgets/grid.tsx"
+        },
+        {
+          "path": "src/components/widgets/line.tsx",
+          "type": "registry:component",
+          "target": "@components/widgets/line.tsx"
+        },
+        {
+          "path": "src/components/widgets/parts.tsx",
+          "type": "registry:component",
+          "target": "@components/widgets/parts.tsx"
+        },
+        {
+          "path": "src/components/widgets/rows.tsx",
+          "type": "registry:component",
+          "target": "@components/widgets/rows.tsx"
+        },
+        {
+          "path": "src/components/widgets/stats.tsx",
+          "type": "registry:component",
+          "target": "@components/widgets/stats.tsx"
+        },
+        {
+          "path": "src/components/widgets/widget.tsx",
+          "type": "registry:component",
+          "target": "@components/widgets/widget.tsx"
         }
       ]
     },

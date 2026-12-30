@@ -57,6 +57,7 @@ import { useVisiblePoll } from "@/hooks/use-visible-poll";
 import { hexToHsl, hslToHex, isHex, normalizeHex } from "@/lib/color";
 import { filterRows, sortRows } from "@/lib/data-table";
 import { cn } from "@/lib/utils";
+import { JsonSchemaLibDemo, WidgetDataLibDemo, WidgetsDemo } from "./widget-demos";
 
 const BUTTON_VARIANTS = ["default", "outline", "ghost", "secondary", "destructive", "link"] as const;
 const BUTTON_SIZES = ["xs", "sm", "default", "lg"] as const;
@@ -639,6 +640,8 @@ export const demos: Record<string, () => ReactNode> = {
   "confirm-dialog": () => <ConfirmDemo />,
   "data-table": () => <DataTableDemo />,
   "data-table-lib": () => <DataTableLibDemo />,
+  "json-schema-lib": () => <JsonSchemaLibDemo />,
+  "widget-data-lib": () => <WidgetDataLibDemo />,
   "dropdown-menu": () => (
     <DropdownMenu>
       <DropdownMenuTrigger className={buttonVariants({ variant: "outline" })}>
@@ -803,6 +806,7 @@ export const demos: Record<string, () => ReactNode> = {
       ))}
     </div>
   ),
+  widgets: () => <WidgetsDemo />,
   "use-visible-poll": () => <VisiblePollDemo />,
   "use-is-mobile": () => <IsMobileDemo />,
   theme: () => <ThemeDemo />,
